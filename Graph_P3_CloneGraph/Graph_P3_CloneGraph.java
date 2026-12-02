@@ -1,6 +1,7 @@
 package Graph_P3_CloneGraph;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -90,5 +91,22 @@ public class Graph_P3_CloneGraph {
             }
         }
         return seen.size();
+    }
+
+    public static void main(String[] args) {
+        Graph_P3_CloneGraph solver = new Graph_P3_CloneGraph();
+        Node n1 = new Node(1);
+        Node n2 = new Node(2);
+        Node n3 = new Node(3);
+        Node n4 = new Node(4);
+        n1.neighbors.addAll(Arrays.asList(n2, n4));
+        n2.neighbors.addAll(Arrays.asList(n1, n3));
+        n3.neighbors.addAll(Arrays.asList(n2, n4));
+        n4.neighbors.addAll(Arrays.asList(n1, n3));
+
+        Node dfsCopy = solver.cloneGraphDFS(n1);
+        Node bfsCopy = solver.cloneGraphBFS(n1);
+        System.out.println("DFS clone distinct ref: " + (dfsCopy != n1) + ", nodes: " + solver.countNodes(dfsCopy));
+        System.out.println("BFS clone distinct ref: " + (bfsCopy != n1) + ", nodes: " + solver.countNodes(bfsCopy));
     }
 }
