@@ -23,6 +23,7 @@ public class Graph_P1_NumberOfIslands {
         return numIslandsDFS(grid);
     }
 
+    // Approach 1: DFS flood fill marks visited land cells as '0' in-place
     public int numIslandsDFS(char[][] grid) {
         int rows = grid.length;
         int cols = grid[0].length;
@@ -49,6 +50,7 @@ public class Graph_P1_NumberOfIslands {
         }
     }
 
+    // Approach 2: Iterative BFS avoids deep recursion stacks on large grids
     public int numIslandsBFS(char[][] grid) {
         if (grid == null || grid.length == 0 || grid[0].length == 0) {
             return 0;
@@ -62,6 +64,7 @@ public class Graph_P1_NumberOfIslands {
             for (int c = 0; c < cols; c++) {
                 if (grid[r][c] == '1') {
                     islands++;
+                    // Mark visited upon enqueueing to prevent duplicate queue insertions
                     grid[r][c] = '0';
                     queue.offer(new int[]{r, c});
 
@@ -82,6 +85,7 @@ public class Graph_P1_NumberOfIslands {
         return islands;
     }
 
+    // Approach 3: Union-Find preserves original grid while merging adjacent land components
     public int numIslandsUnionFind(char[][] grid) {
         if (grid == null || grid.length == 0 || grid[0].length == 0) {
             return 0;
