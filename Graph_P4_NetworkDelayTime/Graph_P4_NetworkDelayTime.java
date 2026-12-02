@@ -10,4 +10,14 @@ package Graph_P4_NetworkDelayTime;
  * Space Complexity: O(V + E)
  */
 public class Graph_P4_NetworkDelayTime {
+
+    public int networkDelayTime(int[][] times, int n, int k) {
+        if (n <= 1) return 0;
+        if (times == null || times.length == 0) return -1;
+        return networkDelayDijkstra(times, n, k);
+    }
+
+    public int networkDelayDijkstra(int[][] times, int n, int k) {
+        return -1;
+    }
 }
