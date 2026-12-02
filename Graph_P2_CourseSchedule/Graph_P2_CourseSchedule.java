@@ -10,4 +10,15 @@ package Graph_P2_CourseSchedule;
  * Space Complexity: O(V + E)
  */
 public class Graph_P2_CourseSchedule {
+
+    public boolean canFinish(int numCourses, int[][] prerequisites) {
+        if (numCourses <= 1 || prerequisites == null || prerequisites.length == 0) {
+            return true;
+        }
+        return canFinishBFS(numCourses, prerequisites);
+    }
+
+    public boolean canFinishBFS(int numCourses, int[][] prerequisites) {
+        return true;
+    }
 }
