@@ -77,6 +77,33 @@ public class Graph_P4_NetworkDelayTime {
         return maxReachableTime(dist, n);
     }
 
+    public int networkDelayFloydWarshall(int[][] times, int n, int k) {
+        final int INF = Integer.MAX_VALUE / 2;
+        int[][] dist = new int[n + 1][n + 1];
+        for (int i = 1; i <= n; i++) {
+            Arrays.fill(dist[i], INF);
+            dist[i][i] = 0;
+        }
+        for (int[] edge : times) {
+            dist[edge[0]][edge[1]] = Math.min(dist[edge[0]][edge[1]], edge[2]);
+        }
+        for (int mid = 1; mid <= n; mid++) {
+            for (int i = 1; i <= n; i++) {
+                for (int j = 1; j <= n; j++) {
+                    if (dist[i][mid] + dist[mid][j] < dist[i][j]) {
+                        dist[i][j] = dist[i][mid] + dist[mid][j];
+                    }
+                }
+            }
+        }
+        int maxTime = 0;
+        for (int i = 1; i <= n; i++) {
+            if (dist[k][i] >= INF) return -1;
+            maxTime = Math.max(maxTime, dist[k][i]);
+        }
+        return maxTime;
+    }
+
     private int maxReachableTime(int[] dist, int n) {
         int maxTime = 0;
         for (int i = 1; i <= n; i++) {
