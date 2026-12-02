@@ -23,4 +23,15 @@ public class Graph_P3_CloneGraph {
             this.neighbors = new ArrayList<>();
         }
     }
+
+    public Node cloneGraph(Node node) {
+        if (node == null) {
+            return null;
+        }
+        return cloneGraphDFS(node);
+    }
+
+    public Node cloneGraphDFS(Node node) {
+        return null;
+    }
 }
