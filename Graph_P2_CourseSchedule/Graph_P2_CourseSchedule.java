@@ -1,5 +1,10 @@
 package Graph_P2_CourseSchedule;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
 /**
  * LeetCode 207: Course Schedule
  *
@@ -19,6 +24,41 @@ public class Graph_P2_CourseSchedule {
     }
 
     public boolean canFinishBFS(int numCourses, int[][] prerequisites) {
-        return true;
+        List<List<Integer>> adj = buildAdjacencyList(numCourses, prerequisites);
+        int[] indegree = new int[numCourses];
+        for (int[] edge : prerequisites) {
+            indegree[edge[0]]++;
+        }
+
+        Queue<Integer> queue = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (indegree[i] == 0) {
+                queue.offer(i);
+            }
+        }
+
+        int processed = 0;
+        while (!queue.isEmpty()) {
+            int course = queue.poll();
+            processed++;
+            for (int next : adj.get(course)) {
+                indegree[next]--;
+                if (indegree[next] == 0) {
+                    queue.offer(next);
+                }
+            }
+        }
+        return processed == numCourses;
+    }
+
+    private List<List<Integer>> buildAdjacencyList(int numCourses, int[][] prerequisites) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < numCourses; i++) {
+            adj.add(new ArrayList<>());
+        }
+        for (int[] edge : prerequisites) {
+            adj.get(edge[1]).add(edge[0]);
+        }
+        return adj;
     }
 }
