@@ -55,6 +55,29 @@ public class Graph_P4_NetworkDelayTime {
             }
         }
 
+        return maxReachableTime(dist, n);
+    }
+
+    public int networkDelayBellmanFord(int[][] times, int n, int k) {
+        int[] dist = new int[n + 1];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        dist[k] = 0;
+
+        for (int i = 1; i < n; i++) {
+            boolean updated = false;
+            for (int[] edge : times) {
+                int u = edge[0], v = edge[1], w = edge[2];
+                if (dist[u] != Integer.MAX_VALUE && dist[u] + w < dist[v]) {
+                    dist[v] = dist[u] + w;
+                    updated = true;
+                }
+            }
+            if (!updated) break;
+        }
+        return maxReachableTime(dist, n);
+    }
+
+    private int maxReachableTime(int[] dist, int n) {
         int maxTime = 0;
         for (int i = 1; i <= n; i++) {
             if (dist[i] == Integer.MAX_VALUE) return -1;
