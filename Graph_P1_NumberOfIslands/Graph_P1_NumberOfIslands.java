@@ -148,4 +148,25 @@ public class Graph_P1_NumberOfIslands {
             return count;
         }
     }
+
+    private static char[][] copyGrid(char[][] grid) {
+        char[][] copy = new char[grid.length][];
+        for (int i = 0; i < grid.length; i++) {
+            copy[i] = grid[i].clone();
+        }
+        return copy;
+    }
+
+    public static void main(String[] args) {
+        Graph_P1_NumberOfIslands solver = new Graph_P1_NumberOfIslands();
+        char[][] grid1 = {
+            {'1', '1', '0', '0', '0'},
+            {'1', '1', '0', '0', '0'},
+            {'0', '0', '1', '0', '0'},
+            {'0', '0', '0', '1', '1'}
+        };
+        System.out.println("DFS Islands: " + solver.numIslandsDFS(copyGrid(grid1)));
+        System.out.println("BFS Islands: " + solver.numIslandsBFS(copyGrid(grid1)));
+        System.out.println("UF Islands:  " + solver.numIslandsUnionFind(copyGrid(grid1)));
+    }
 }
