@@ -1,7 +1,9 @@
 package Graph_P3_CloneGraph;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * LeetCode 133: Clone Graph
@@ -32,6 +34,19 @@ public class Graph_P3_CloneGraph {
     }
 
     public Node cloneGraphDFS(Node node) {
-        return null;
+        if (node == null) return null;
+        return dfs(node, new HashMap<>());
+    }
+
+    private Node dfs(Node node, Map<Node, Node> visited) {
+        if (visited.containsKey(node)) {
+            return visited.get(node);
+        }
+        Node copy = new Node(node.val);
+        visited.put(node, copy);
+        for (Node neighbor : node.neighbors) {
+            copy.neighbors.add(dfs(neighbor, visited));
+        }
+        return copy;
     }
 }
