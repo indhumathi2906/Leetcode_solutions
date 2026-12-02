@@ -111,5 +111,6 @@ public class Graph_P3_CloneGraph {
         Node bfsCopy = solver.cloneGraphBFS(n1);
         System.out.println("DFS clone distinct ref: " + (dfsCopy != n1) + ", nodes: " + solver.countNodes(dfsCopy));
         System.out.println("BFS clone distinct ref: " + (bfsCopy != n1) + ", nodes: " + solver.countNodes(bfsCopy));
+        System.out.println("Null graph clone:       " + solver.cloneGraph(null));
     }
 }
