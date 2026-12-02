@@ -2,10 +2,12 @@ package Graph_P3_CloneGraph;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 
 /**
  * LeetCode 133: Clone Graph
@@ -71,5 +73,22 @@ public class Graph_P3_CloneGraph {
             }
         }
         return visited.get(node);
+    }
+
+    public int countNodes(Node start) {
+        if (start == null) return 0;
+        Set<Node> seen = new HashSet<>();
+        Queue<Node> queue = new LinkedList<>();
+        seen.add(start);
+        queue.offer(start);
+        while (!queue.isEmpty()) {
+            Node curr = queue.poll();
+            for (Node next : curr.neighbors) {
+                if (seen.add(next)) {
+                    queue.offer(next);
+                }
+            }
+        }
+        return seen.size();
     }
 }
