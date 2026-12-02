@@ -81,4 +81,71 @@ public class Graph_P1_NumberOfIslands {
         }
         return islands;
     }
+
+    public int numIslandsUnionFind(char[][] grid) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
+            return 0;
+        }
+        int rows = grid.length;
+        int cols = grid[0].length;
+        UnionFind uf = new UnionFind(grid);
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c] == '1') {
+                    int id = r * cols + c;
+                    if (r + 1 < rows && grid[r + 1][c] == '1') uf.union(id, (r + 1) * cols + c);
+                    if (c + 1 < cols && grid[r][c + 1] == '1') uf.union(id, r * cols + (c + 1));
+                }
+            }
+        }
+        return uf.getCount();
+    }
+
+    private static class UnionFind {
+        private final int[] parent;
+        private final int[] rank;
+        private int count;
+
+        UnionFind(char[][] grid) {
+            int rows = grid.length;
+            int cols = grid[0].length;
+            parent = new int[rows * cols];
+            rank = new int[rows * cols];
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    if (grid[r][c] == '1') {
+                        int id = r * cols + c;
+                        parent[id] = id;
+                        count++;
+                    }
+                }
+            }
+        }
+
+        int find(int x) {
+            if (parent[x] != x) {
+                parent[x] = find(parent[x]);
+            }
+            return parent[x];
+        }
+
+        void union(int x, int y) {
+            int rx = find(x);
+            int ry = find(y);
+            if (rx != ry) {
+                if (rank[rx] > rank[ry]) parent[ry] = rx;
+                else if (rank[rx] < rank[ry]) parent[rx] = ry;
+                else {
+                    parent[ry] = rx;
+                    rank[rx]++;
+                }
+                count--;
+            }
+        }
+
+        int getCount() {
+            return count;
+        }
+    }
 }
