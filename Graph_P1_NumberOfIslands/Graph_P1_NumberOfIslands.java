@@ -169,8 +169,15 @@ public class Graph_P1_NumberOfIslands {
             {'0', '0', '1', '0', '0'},
             {'0', '0', '0', '1', '1'}
         };
-        System.out.println("DFS Islands: " + solver.numIslandsDFS(copyGrid(grid1)));
-        System.out.println("BFS Islands: " + solver.numIslandsBFS(copyGrid(grid1)));
-        System.out.println("UF Islands:  " + solver.numIslandsUnionFind(copyGrid(grid1)));
+        char[][] grid2 = {
+            {'1', '1', '1', '1', '0'},
+            {'1', '1', '0', '1', '0'},
+            {'1', '1', '0', '0', '0'},
+            {'0', '0', '0', '0', '0'}
+        };
+        System.out.println("Test 1 DFS: " + solver.numIslandsDFS(copyGrid(grid1)));
+        System.out.println("Test 1 BFS: " + solver.numIslandsBFS(copyGrid(grid1)));
+        System.out.println("Test 1 UF:  " + solver.numIslandsUnionFind(copyGrid(grid1)));
+        System.out.println("Test 2 DFS: " + solver.numIslandsDFS(copyGrid(grid2)));
     }
 }
