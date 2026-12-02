@@ -1,5 +1,11 @@
 package Graph_P4_NetworkDelayTime;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.PriorityQueue;
+
 /**
  * LeetCode 743: Network Delay Time
  *
@@ -18,6 +24,42 @@ public class Graph_P4_NetworkDelayTime {
     }
 
     public int networkDelayDijkstra(int[][] times, int n, int k) {
-        return -1;
+        List<List<int[]>> graph = new ArrayList<>();
+        for (int i = 0; i <= n; i++) {
+            graph.add(new ArrayList<>());
+        }
+        for (int[] edge : times) {
+            graph.get(edge[0]).add(new int[]{edge[1], edge[2]});
+        }
+
+        int[] dist = new int[n + 1];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        dist[k] = 0;
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));
+        pq.offer(new int[]{k, 0});
+
+        while (!pq.isEmpty()) {
+            int[] curr = pq.poll();
+            int u = curr[0];
+            int d = curr[1];
+            if (d > dist[u]) continue;
+
+            for (int[] edge : graph.get(u)) {
+                int v = edge[0];
+                int w = edge[1];
+                if (dist[u] + w < dist[v]) {
+                    dist[v] = dist[u] + w;
+                    pq.offer(new int[]{v, dist[v]});
+                }
+            }
+        }
+
+        int maxTime = 0;
+        for (int i = 1; i <= n; i++) {
+            if (dist[i] == Integer.MAX_VALUE) return -1;
+            maxTime = Math.max(maxTime, dist[i]);
+        }
+        return maxTime;
     }
 }
