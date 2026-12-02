@@ -1,6 +1,7 @@
 package Graph_P2_CourseSchedule;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -24,6 +25,10 @@ public class Graph_P2_CourseSchedule {
     }
 
     public boolean canFinishBFS(int numCourses, int[][] prerequisites) {
+        return getCourseOrder(numCourses, prerequisites).length == numCourses;
+    }
+
+    public int[] getCourseOrder(int numCourses, int[][] prerequisites) {
         List<List<Integer>> adj = buildAdjacencyList(numCourses, prerequisites);
         int[] indegree = new int[numCourses];
         for (int[] edge : prerequisites) {
@@ -37,10 +42,11 @@ public class Graph_P2_CourseSchedule {
             }
         }
 
-        int processed = 0;
+        int[] order = new int[numCourses];
+        int idx = 0;
         while (!queue.isEmpty()) {
             int course = queue.poll();
-            processed++;
+            order[idx++] = course;
             for (int next : adj.get(course)) {
                 indegree[next]--;
                 if (indegree[next] == 0) {
@@ -48,7 +54,7 @@ public class Graph_P2_CourseSchedule {
                 }
             }
         }
-        return processed == numCourses;
+        return idx == numCourses ? order : new int[0];
     }
 
     public boolean canFinishDFS(int numCourses, int[][] prerequisites) {
