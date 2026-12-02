@@ -38,6 +38,7 @@ public class Graph_P3_CloneGraph {
         return cloneGraphDFS(node);
     }
 
+    // Approach 1: DFS with original-to-clone map prevents infinite recursion on undirected cycles
     public Node cloneGraphDFS(Node node) {
         if (node == null) return null;
         return dfs(node, new HashMap<>());
@@ -48,6 +49,7 @@ public class Graph_P3_CloneGraph {
             return visited.get(node);
         }
         Node copy = new Node(node.val);
+        // Register clone before recursing into neighbors to break cycles
         visited.put(node, copy);
         for (Node neighbor : node.neighbors) {
             copy.neighbors.add(dfs(neighbor, visited));
@@ -55,6 +57,7 @@ public class Graph_P3_CloneGraph {
         return copy;
     }
 
+    // Approach 2: Iterative BFS clones nodes upon discovery and wires edges level-by-level
     public Node cloneGraphBFS(Node node) {
         if (node == null) return null;
         Map<Node, Node> visited = new HashMap<>();
