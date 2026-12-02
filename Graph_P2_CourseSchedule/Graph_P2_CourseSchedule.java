@@ -88,4 +88,11 @@ public class Graph_P2_CourseSchedule {
         }
         return adj;
     }
+
+    public static void main(String[] args) {
+        Graph_P2_CourseSchedule solver = new Graph_P2_CourseSchedule();
+        System.out.println("Test 1 BFS (DAG):   " + solver.canFinishBFS(4, new int[][]{{1, 0}, {2, 0}, {3, 1}, {3, 2}}));
+        System.out.println("Test 1 Order:       " + Arrays.toString(solver.getCourseOrder(4, new int[][]{{1, 0}, {2, 0}, {3, 1}, {3, 2}})));
+        System.out.println("Test 2 DFS (Cycle): " + solver.canFinishDFS(2, new int[][]{{1, 0}, {0, 1}}));
+    }
 }
