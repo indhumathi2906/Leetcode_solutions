@@ -24,6 +24,7 @@ public class Graph_P2_CourseSchedule {
         return canFinishBFS(numCourses, prerequisites);
     }
 
+    // Approach 1: Kahn's BFS topological sort processes zero-indegree prerequisites first
     public boolean canFinishBFS(int numCourses, int[][] prerequisites) {
         return getCourseOrder(numCourses, prerequisites).length == numCourses;
     }
@@ -57,6 +58,7 @@ public class Graph_P2_CourseSchedule {
         return idx == numCourses ? order : new int[0];
     }
 
+    // Approach 2: DFS 3-color state array (0 = unvisited, 1 = visiting, 2 = visited/safe)
     public boolean canFinishDFS(int numCourses, int[][] prerequisites) {
         List<List<Integer>> adj = buildAdjacencyList(numCourses, prerequisites);
         int[] state = new int[numCourses];
@@ -69,12 +71,12 @@ public class Graph_P2_CourseSchedule {
     }
 
     private boolean hasCycle(int node, List<List<Integer>> adj, int[] state) {
-        state[node] = 1;
+        state[node] = 1; // Mark node on active recursion stack
         for (int next : adj.get(node)) {
-            if (state[next] == 1) return true;
+            if (state[next] == 1) return true; // Back-edge indicates a directed cycle
             if (state[next] == 0 && hasCycle(next, adj, state)) return true;
         }
-        state[node] = 2;
+        state[node] = 2; // All outgoing dependencies verified cycle-free
         return false;
     }
 
