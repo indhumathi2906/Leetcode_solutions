@@ -23,6 +23,7 @@ public class Graph_P4_NetworkDelayTime {
         return networkDelayDijkstra(times, n, k);
     }
 
+    // Approach 1: Dijkstra's algorithm for non-negative edge weights
     public int networkDelayDijkstra(int[][] times, int n, int k) {
         List<List<int[]>> graph = new ArrayList<>();
         for (int i = 0; i <= n; i++) {
@@ -43,6 +44,7 @@ public class Graph_P4_NetworkDelayTime {
             int[] curr = pq.poll();
             int u = curr[0];
             int d = curr[1];
+            // Skip stale priority queue entries superseded by a shorter path
             if (d > dist[u]) continue;
 
             for (int[] edge : graph.get(u)) {
@@ -58,6 +60,7 @@ public class Graph_P4_NetworkDelayTime {
         return maxReachableTime(dist, n);
     }
 
+    // Approach 2: Bellman-Ford relaxes all edges up to n - 1 rounds with early exit
     public int networkDelayBellmanFord(int[][] times, int n, int k) {
         int[] dist = new int[n + 1];
         Arrays.fill(dist, Integer.MAX_VALUE);
@@ -77,6 +80,7 @@ public class Graph_P4_NetworkDelayTime {
         return maxReachableTime(dist, n);
     }
 
+    // Approach 3: Floyd-Warshall computes all-pairs shortest distances in O(V^3)
     public int networkDelayFloydWarshall(int[][] times, int n, int k) {
         final int INF = Integer.MAX_VALUE / 2;
         int[][] dist = new int[n + 1][n + 1];
