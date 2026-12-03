@@ -23,6 +23,7 @@ public class Graph_P5_RottingOranges {
         return orangesRottingMultiSourceBFS(copyGrid(grid));
     }
 
+    // Approach 1: Multi-source BFS starts from all initially rotten oranges simultaneously
     public int orangesRottingMultiSourceBFS(int[][] grid) {
         int rows = grid.length;
         int cols = grid[0].length;
@@ -42,6 +43,7 @@ public class Graph_P5_RottingOranges {
         if (freshCount == 0) return 0;
 
         int minutes = 0;
+        // Stop early once all fresh oranges have rotted to avoid counting an extra empty wave
         while (!queue.isEmpty() && freshCount > 0) {
             int size = queue.size();
             for (int i = 0; i < size; i++) {
@@ -61,6 +63,7 @@ public class Graph_P5_RottingOranges {
         return freshCount == 0 ? minutes : -1;
     }
 
+    // Approach 2: O(1) extra space wave propagation encodes minute offset into cell values (>= 2)
     public int orangesRottingInPlaceWave(int[][] grid) {
         int rows = grid.length;
         int cols = grid[0].length;
