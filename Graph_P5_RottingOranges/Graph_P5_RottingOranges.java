@@ -10,4 +10,15 @@ package Graph_P5_RottingOranges;
  * Space Complexity: O(M * N)
  */
 public class Graph_P5_RottingOranges {
+
+    public int orangesRotting(int[][] grid) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
+            return 0;
+        }
+        return orangesRottingMultiSourceBFS(grid);
+    }
+
+    public int orangesRottingMultiSourceBFS(int[][] grid) {
+        return 0;
+    }
 }
