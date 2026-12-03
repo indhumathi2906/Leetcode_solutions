@@ -1,17 +1,20 @@
 class Solution {
     public int minAddToMakeValid(String s) {
-        int open = 0, add = 0;
-        for (char c : s.toCharArray()) {
-            if (c == '(') {
+        int open=0,add=0;
+        for(char ch:s.toCharArray()){
+            if(ch=='('){
                 open++;
-            } else {
-                if (open > 0) {
+
+            }else{
+                if(open>0){
                     open--;
-                } else {
+                }
+                else{
                     add++;
                 }
             }
         }
-        return add + open;
+        return open+add;
+        
     }
 }
