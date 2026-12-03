@@ -112,8 +112,10 @@ public class Graph_P5_RottingOranges {
         Graph_P5_RottingOranges solver = new Graph_P5_RottingOranges();
         int[][] grid1 = {{2, 1, 1}, {1, 1, 0}, {0, 1, 1}};
         int[][] grid2 = {{2, 1, 1}, {0, 1, 1}, {1, 0, 1}};
+        int[][] grid3 = {{0, 2}};
         System.out.println("Test 1 BFS:  " + solver.orangesRotting(grid1));
         System.out.println("Test 1 Wave: " + solver.orangesRottingInPlaceWave(copyGrid(grid1)));
         System.out.println("Test 2 BFS:  " + solver.orangesRotting(grid2));
+        System.out.println("Test 3 BFS:  " + solver.orangesRotting(grid3));
     }
 }
