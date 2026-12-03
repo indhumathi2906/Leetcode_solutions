@@ -20,7 +20,7 @@ public class Graph_P5_RottingOranges {
         if (grid == null || grid.length == 0 || grid[0].length == 0) {
             return 0;
         }
-        return orangesRottingMultiSourceBFS(grid);
+        return orangesRottingMultiSourceBFS(copyGrid(grid));
     }
 
     public int orangesRottingMultiSourceBFS(int[][] grid) {
@@ -95,5 +95,13 @@ public class Graph_P5_RottingOranges {
             }
         }
         return changed;
+    }
+
+    private static int[][] copyGrid(int[][] grid) {
+        int[][] copy = new int[grid.length][];
+        for (int i = 0; i < grid.length; i++) {
+            copy[i] = grid[i].clone();
+        }
+        return copy;
     }
 }
