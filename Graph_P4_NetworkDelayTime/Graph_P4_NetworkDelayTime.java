@@ -120,8 +120,9 @@ public class Graph_P4_NetworkDelayTime {
     public static void main(String[] args) {
         Graph_P4_NetworkDelayTime solver = new Graph_P4_NetworkDelayTime();
         int[][] times = {{2, 1, 1}, {2, 3, 1}, {3, 4, 1}};
-        System.out.println("Dijkstra:       " + solver.networkDelayDijkstra(times, 4, 2));
-        System.out.println("Bellman-Ford:   " + solver.networkDelayBellmanFord(times, 4, 2));
-        System.out.println("Floyd-Warshall: " + solver.networkDelayFloydWarshall(times, 4, 2));
+        System.out.println("Test 1 Dijkstra:       " + solver.networkDelayDijkstra(times, 4, 2));
+        System.out.println("Test 1 Bellman-Ford:   " + solver.networkDelayBellmanFord(times, 4, 2));
+        System.out.println("Test 1 Floyd-Warshall: " + solver.networkDelayFloydWarshall(times, 4, 2));
+        System.out.println("Test 2 Unreachable:    " + solver.networkDelayTime(new int[][]{{1, 2, 1}}, 2, 2));
     }
 }
