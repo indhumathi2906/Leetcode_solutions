@@ -1,5 +1,8 @@
 package Graph_P5_RottingOranges;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 /**
  * LeetCode 994: Rotting Oranges
  *
@@ -11,6 +14,8 @@ package Graph_P5_RottingOranges;
  */
 public class Graph_P5_RottingOranges {
 
+    private static final int[][] DIRECTIONS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
     public int orangesRotting(int[][] grid) {
         if (grid == null || grid.length == 0 || grid[0].length == 0) {
             return 0;
@@ -19,6 +24,40 @@ public class Graph_P5_RottingOranges {
     }
 
     public int orangesRottingMultiSourceBFS(int[][] grid) {
-        return 0;
+        int rows = grid.length;
+        int cols = grid[0].length;
+        Queue<int[]> queue = new LinkedList<>();
+        int freshCount = 0;
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c] == 2) {
+                    queue.offer(new int[]{r, c});
+                } else if (grid[r][c] == 1) {
+                    freshCount++;
+                }
+            }
+        }
+
+        if (freshCount == 0) return 0;
+
+        int minutes = 0;
+        while (!queue.isEmpty() && freshCount > 0) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                int[] cell = queue.poll();
+                for (int[] dir : DIRECTIONS) {
+                    int nr = cell[0] + dir[0];
+                    int nc = cell[1] + dir[1];
+                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == 1) {
+                        grid[nr][nc] = 2;
+                        freshCount--;
+                        queue.offer(new int[]{nr, nc});
+                    }
+                }
+            }
+            minutes++;
+        }
+        return freshCount == 0 ? minutes : -1;
     }
 }
