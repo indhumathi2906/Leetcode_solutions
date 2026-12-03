@@ -60,4 +60,40 @@ public class Graph_P5_RottingOranges {
         }
         return freshCount == 0 ? minutes : -1;
     }
+
+    public int orangesRottingInPlaceWave(int[][] grid) {
+        int rows = grid.length;
+        int cols = grid[0].length;
+        int timestamp = 2;
+
+        while (propagateWave(grid, rows, cols, timestamp)) {
+            timestamp++;
+        }
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c] == 1) return -1;
+            }
+        }
+        return timestamp - 2;
+    }
+
+    private boolean propagateWave(int[][] grid, int rows, int cols, int timestamp) {
+        boolean changed = false;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c] == timestamp) {
+                    for (int[] dir : DIRECTIONS) {
+                        int nr = r + dir[0];
+                        int nc = c + dir[1];
+                        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == 1) {
+                            grid[nr][nc] = timestamp + 1;
+                            changed = true;
+                        }
+                    }
+                }
+            }
+        }
+        return changed;
+    }
 }
