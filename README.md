@@ -19,7 +19,23 @@ A collection of 7 Data Structures and Algorithms (DSA) problems organized sequen
 A curated collection of 7 Dynamic Programming on Arrays problems with step-by-step commit progression (9 commits per problem) and a combined solution file.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Graph Algorithms Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 foundational Graph Algorithms problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **Graph P1** | [200. Number of Islands](https://leetcode.com/problems/number-of-islands/) | [`Graph_P1_NumberOfIslands/Graph_P1_NumberOfIslands.java`](./Graph_P1_NumberOfIslands/Graph_P1_NumberOfIslands.java) | DFS, BFS, Union-Find |
+| **Graph P2** | [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | [`Graph_P2_CourseSchedule/Graph_P2_CourseSchedule.java`](./Graph_P2_CourseSchedule/Graph_P2_CourseSchedule.java) | Kahn's BFS, 3-Color DFS |
+| **Graph P3** | [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | [`Graph_P3_CloneGraph/Graph_P3_CloneGraph.java`](./Graph_P3_CloneGraph/Graph_P3_CloneGraph.java) | DFS + Map, BFS + Map |
+| **Graph P4** | [743. Network Delay Time](https://leetcode.com/problems/network-delay-time/) | [`Graph_P4_NetworkDelayTime/Graph_P4_NetworkDelayTime.java`](./Graph_P4_NetworkDelayTime/Graph_P4_NetworkDelayTime.java) | Dijkstra, Bellman-Ford, Floyd-Warshall |
+| **Graph P5** | [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | [`Graph_P5_RottingOranges/Graph_P5_RottingOranges.java`](./Graph_P5_RottingOranges/Graph_P5_RottingOranges.java) | Multi-Source BFS, In-Place Wave |
+
+- **Combined Master Java File:** [`Graph_Algorithms_Solutions.java`](./Graph_Algorithms_Solutions.java)
+- **Full Documentation & Guide:** [`Graph_Algorithms_Collection.md`](./Graph_Algorithms_Collection.md)
+
+---|---|---|---|
 | **DP P1** | [70. Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | [`DP_Array_P1_ClimbingStairs/DP_Array_P1_ClimbingStairs.java`](./DP_Array_P1_ClimbingStairs/DP_Array_P1_ClimbingStairs.java) | Memoization, Tabulation, $O(1)$ Space |
 | **DP P2** | [198. House Robber](https://leetcode.com/problems/house-robber/) | [`DP_Array_P2_HouseRobber/DP_Array_P2_HouseRobber.java`](./DP_Array_P2_HouseRobber/DP_Array_P2_HouseRobber.java) | Memoization, Tabulation, $O(1)$ Space |
 | **DP P3** | [152. Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | [`DP_Array_P3_MaximumProductSubarray/DP_Array_P3_MaximumProductSubarray.java`](./DP_Array_P3_MaximumProductSubarray/DP_Array_P3_MaximumProductSubarray.java) | Dual DP Tables, $O(1)$ Space |
