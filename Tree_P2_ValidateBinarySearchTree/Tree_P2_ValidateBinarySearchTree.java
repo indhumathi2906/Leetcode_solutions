@@ -35,6 +35,7 @@ public class Tree_P2_ValidateBinarySearchTree {
         return isValidBSTBounds(root);
     }
 
+    // Approach 1: Use 64-bit long bounds so Integer.MIN_VALUE and Integer.MAX_VALUE nodes pass cleanly
     public boolean isValidBSTBounds(TreeNode root) {
         return validateBounds(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
@@ -46,6 +47,7 @@ public class Tree_P2_ValidateBinarySearchTree {
                 && validateBounds(node.right, node.val, maxVal);
     }
 
+    // Approach 2: Inorder traversal of a valid BST produces strictly increasing values
     public boolean isValidBSTInorderIterative(TreeNode root) {
         Deque<TreeNode> stack = new ArrayDeque<>();
         TreeNode curr = root;
@@ -66,6 +68,7 @@ public class Tree_P2_ValidateBinarySearchTree {
         return true;
     }
 
+    // Approach 3: Morris traversal completes full pass to restore all temporary threads before returning
     public boolean isValidBSTMorris(TreeNode root) {
         TreeNode curr = root;
         Integer prev = null;
