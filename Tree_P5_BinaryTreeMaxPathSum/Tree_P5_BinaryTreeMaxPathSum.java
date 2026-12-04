@@ -33,6 +33,19 @@ public class Tree_P5_BinaryTreeMaxPathSum {
     }
 
     public int maxPathSumPostOrder(TreeNode root) {
-        return 0;
+        int[] globalMax = new int[]{Integer.MIN_VALUE};
+        maxGain(root, globalMax);
+        return globalMax[0];
+    }
+
+    private int maxGain(TreeNode node, int[] globalMax) {
+        if (node == null) return 0;
+        int leftGain = Math.max(0, maxGain(node.left, globalMax));
+        int rightGain = Math.max(0, maxGain(node.right, globalMax));
+
+        int archSum = node.val + leftGain + rightGain;
+        globalMax[0] = Math.max(globalMax[0], archSum);
+
+        return node.val + Math.max(leftGain, rightGain);
     }
 }
