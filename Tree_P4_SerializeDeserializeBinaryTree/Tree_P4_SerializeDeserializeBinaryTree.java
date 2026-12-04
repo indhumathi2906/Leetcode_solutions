@@ -26,4 +26,23 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
             this.right = right;
         }
     }
+
+    private static final String NULL_MARKER = "#";
+    private static final String DELIMITER = ",";
+
+    public String serialize(TreeNode root) {
+        if (root == null) return NULL_MARKER;
+        return serializeDFS(root);
+    }
+
+    public String serializeDFS(TreeNode root) {
+        return NULL_MARKER;
+    }
+
+    public TreeNode deserialize(String data) {
+        if (data == null || data.isEmpty() || data.equals(NULL_MARKER)) {
+            return null;
+        }
+        return null;
+    }
 }
