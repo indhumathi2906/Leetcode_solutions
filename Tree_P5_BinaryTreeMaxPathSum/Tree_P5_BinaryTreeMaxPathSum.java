@@ -26,4 +26,13 @@ public class Tree_P5_BinaryTreeMaxPathSum {
             this.right = right;
         }
     }
+
+    public int maxPathSum(TreeNode root) {
+        if (root == null) return 0;
+        return maxPathSumPostOrder(root);
+    }
+
+    public int maxPathSumPostOrder(TreeNode root) {
+        return 0;
+    }
 }
