@@ -1,5 +1,14 @@
 package Tree_P2_ValidateBinarySearchTree;
 
+/**
+ * LeetCode 98: Validate Binary Search Tree
+ *
+ * Given the root of a binary tree, determine if it is a valid binary search tree (BST).
+ * Every left subtree node must be strictly less and every right subtree node strictly greater.
+ *
+ * Time Complexity: O(N)
+ * Space Complexity: O(H) where H is tree height
+ */
 public class Tree_P2_ValidateBinarySearchTree {
 
     public static class TreeNode {
