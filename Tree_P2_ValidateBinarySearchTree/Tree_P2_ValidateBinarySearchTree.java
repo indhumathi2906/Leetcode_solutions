@@ -65,4 +65,33 @@ public class Tree_P2_ValidateBinarySearchTree {
         }
         return true;
     }
+
+    public boolean isValidBSTMorris(TreeNode root) {
+        TreeNode curr = root;
+        Integer prev = null;
+        boolean valid = true;
+
+        while (curr != null) {
+            if (curr.left == null) {
+                if (prev != null && curr.val <= prev) valid = false;
+                prev = curr.val;
+                curr = curr.right;
+            } else {
+                TreeNode pred = curr.left;
+                while (pred.right != null && pred.right != curr) {
+                    pred = pred.right;
+                }
+                if (pred.right == null) {
+                    pred.right = curr;
+                    curr = curr.left;
+                } else {
+                    pred.right = null;
+                    if (prev != null && curr.val <= prev) valid = false;
+                    prev = curr.val;
+                    curr = curr.right;
+                }
+            }
+        }
+        return valid;
+    }
 }
