@@ -41,6 +41,7 @@ public class Tree_P3_LowestCommonAncestor {
         return lowestCommonAncestorRecursive(root, p, q);
     }
 
+    // Approach 1: Post-order DFS bubbles up the first split node where both sides find a target
     public TreeNode lowestCommonAncestorRecursive(TreeNode root, TreeNode p, TreeNode q) {
         if (root == null || root == p || root == q) {
             return root;
@@ -48,12 +49,14 @@ public class Tree_P3_LowestCommonAncestor {
         TreeNode left = lowestCommonAncestorRecursive(root.left, p, q);
         TreeNode right = lowestCommonAncestorRecursive(root.right, p, q);
 
+        // If p and q lie in opposite subtrees, current node is their LCA
         if (left != null && right != null) {
             return root;
         }
         return left != null ? left : right;
     }
 
+    // Approach 2: Record parent pointers until both targets are seen, then walk up to first intersection
     public TreeNode lowestCommonAncestorIterative(TreeNode root, TreeNode p, TreeNode q) {
         if (root == null) return null;
         Map<TreeNode, TreeNode> parent = new HashMap<>();
@@ -85,6 +88,7 @@ public class Tree_P3_LowestCommonAncestor {
         return q;
     }
 
+    // Approach 3: O(1) space split-point walk when the tree satisfies BST ordering
     public TreeNode lowestCommonAncestorBST(TreeNode root, TreeNode p, TreeNode q) {
         TreeNode curr = root;
         while (curr != null) {
