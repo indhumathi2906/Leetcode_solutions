@@ -35,6 +35,15 @@ public class Tree_P3_LowestCommonAncestor {
     }
 
     public TreeNode lowestCommonAncestorRecursive(TreeNode root, TreeNode p, TreeNode q) {
-        return root;
+        if (root == null || root == p || root == q) {
+            return root;
+        }
+        TreeNode left = lowestCommonAncestorRecursive(root.left, p, q);
+        TreeNode right = lowestCommonAncestorRecursive(root.right, p, q);
+
+        if (left != null && right != null) {
+            return root;
+        }
+        return left != null ? left : right;
     }
 }
