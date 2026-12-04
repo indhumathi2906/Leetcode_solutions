@@ -125,11 +125,13 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         TreeNode root1 = new TreeNode(-10,
                 new TreeNode(9),
                 new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+        TreeNode root2 = new TreeNode(1, new TreeNode(2), new TreeNode(3));
         TreeNode allNeg = new TreeNode(-3);
 
-        System.out.println("PostOrder Max: " + solver.maxPathSumPostOrder(root1));
-        System.out.println("Pure Max:      " + solver.maxPathSumPure(root1));
-        System.out.println("Iterative Max: " + solver.maxPathSumIterative(root1));
-        System.out.println("All Negative:  " + solver.maxPathSum(allNeg));
+        System.out.println("Test 1 PostOrder: " + solver.maxPathSumPostOrder(root1));
+        System.out.println("Test 1 Pure:      " + solver.maxPathSumPure(root1));
+        System.out.println("Test 1 Iterative: " + solver.maxPathSumIterative(root1));
+        System.out.println("Test 2 Positive:  " + solver.maxPathSum(root2));
+        System.out.println("Test 3 Negative:  " + solver.maxPathSum(allNeg));
     }
 }
