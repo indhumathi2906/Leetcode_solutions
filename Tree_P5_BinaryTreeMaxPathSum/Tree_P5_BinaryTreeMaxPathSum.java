@@ -27,6 +27,16 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         }
     }
 
+    private static class PathResult {
+        final int maxDownward;
+        final int maxSubtreePath;
+
+        PathResult(int maxDownward, int maxSubtreePath) {
+            this.maxDownward = maxDownward;
+            this.maxSubtreePath = maxSubtreePath;
+        }
+    }
+
     public int maxPathSum(TreeNode root) {
         if (root == null) return 0;
         return maxPathSumPostOrder(root);
@@ -47,5 +57,27 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         globalMax[0] = Math.max(globalMax[0], archSum);
 
         return node.val + Math.max(leftGain, rightGain);
+    }
+
+    public int maxPathSumPure(TreeNode root) {
+        if (root == null) return 0;
+        return solvePure(root).maxSubtreePath;
+    }
+
+    private PathResult solvePure(TreeNode node) {
+        if (node == null) {
+            return new PathResult(0, Integer.MIN_VALUE);
+        }
+        PathResult left = solvePure(node.left);
+        PathResult right = solvePure(node.right);
+
+        int bestLeft = Math.max(0, left.maxDownward);
+        int bestRight = Math.max(0, right.maxDownward);
+
+        int maxDownward = node.val + Math.max(bestLeft, bestRight);
+        int arch = node.val + bestLeft + bestRight;
+        int maxSubtreePath = Math.max(arch, Math.max(left.maxSubtreePath, right.maxSubtreePath));
+
+        return new PathResult(maxDownward, maxSubtreePath);
     }
 }
