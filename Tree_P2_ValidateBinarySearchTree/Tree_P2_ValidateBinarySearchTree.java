@@ -26,4 +26,13 @@ public class Tree_P2_ValidateBinarySearchTree {
             this.right = right;
         }
     }
+
+    public boolean isValidBST(TreeNode root) {
+        if (root == null) return true;
+        return isValidBSTBounds(root);
+    }
+
+    public boolean isValidBSTBounds(TreeNode root) {
+        return true;
+    }
 }
