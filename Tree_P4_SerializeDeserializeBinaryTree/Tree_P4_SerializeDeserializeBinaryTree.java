@@ -128,4 +128,16 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
         if (a == null || b == null || a.val != b.val) return false;
         return areIdentical(a.left, b.left) && areIdentical(a.right, b.right);
     }
+
+    public static void main(String[] args) {
+        Tree_P4_SerializeDeserializeBinaryTree codec = new Tree_P4_SerializeDeserializeBinaryTree();
+        TreeNode root = new TreeNode(1,
+                new TreeNode(2),
+                new TreeNode(3, new TreeNode(4), new TreeNode(5)));
+
+        String dfsEncoded = codec.serializeDFS(root);
+        String bfsEncoded = codec.serializeBFS(root);
+        System.out.println("DFS Roundtrip Match: " + codec.areIdentical(root, codec.deserializeDFS(dfsEncoded)));
+        System.out.println("BFS Roundtrip Match: " + codec.areIdentical(root, codec.deserializeBFS(bfsEncoded)));
+    }
 }
