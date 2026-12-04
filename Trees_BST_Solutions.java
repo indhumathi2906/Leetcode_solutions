@@ -60,4 +60,58 @@ public class Trees_BST_Solutions {
         if (left != null && right != null) return root;
         return left != null ? left : right;
     }
+
+    // 4. LeetCode 297: Serialize and Deserialize Binary Tree
+    public static String serialize(TreeNode root) {
+        StringBuilder sb = new StringBuilder();
+        buildPreorder(root, sb);
+        return sb.toString();
+    }
+
+    private static void buildPreorder(TreeNode node, StringBuilder sb) {
+        if (node == null) { sb.append("#,"); return; }
+        sb.append(node.val).append(",");
+        buildPreorder(node.left, sb);
+        buildPreorder(node.right, sb);
+    }
+
+    public static TreeNode deserialize(String data) {
+        Queue<String> tokens = new LinkedList<>(Arrays.asList(data.split(",")));
+        return parsePreorder(tokens);
+    }
+
+    private static TreeNode parsePreorder(Queue<String> tokens) {
+        String tok = tokens.poll();
+        if (tok == null || tok.equals("#")) return null;
+        TreeNode node = new TreeNode(Integer.parseInt(tok));
+        node.left = parsePreorder(tokens);
+        node.right = parsePreorder(tokens);
+        return node;
+    }
+
+    // 5. LeetCode 124: Binary Tree Maximum Path Sum
+    public static int maxPathSum(TreeNode root) {
+        int[] best = new int[]{Integer.MIN_VALUE};
+        maxGain(root, best);
+        return best[0];
+    }
+
+    private static int maxGain(TreeNode node, int[] best) {
+        if (node == null) return 0;
+        int left = Math.max(0, maxGain(node.left, best));
+        int right = Math.max(0, maxGain(node.right, best));
+        best[0] = Math.max(best[0], node.val + left + right);
+        return node.val + Math.max(left, right);
+    }
+
+    public static void main(String[] args) {
+        TreeNode left = new TreeNode(2);
+        TreeNode right = new TreeNode(6, new TreeNode(5), new TreeNode(7));
+        TreeNode bst = new TreeNode(4, left, right);
+        System.out.println("P1 Level Order:  " + levelOrder(bst));
+        System.out.println("P2 Valid BST:    " + isValidBST(bst));
+        System.out.println("P3 LCA(2, 7):    " + lowestCommonAncestor(bst, left, right.right).val);
+        System.out.println("P4 Codec Round:  " + levelOrder(deserialize(serialize(bst))));
+        System.out.println("P5 Max Path Sum: " + maxPathSum(bst));
+    }
 }
