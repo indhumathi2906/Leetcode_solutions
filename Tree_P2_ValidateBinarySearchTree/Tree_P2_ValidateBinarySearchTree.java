@@ -1,5 +1,8 @@
 package Tree_P2_ValidateBinarySearchTree;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * LeetCode 98: Validate Binary Search Tree
  *
@@ -41,5 +44,25 @@ public class Tree_P2_ValidateBinarySearchTree {
         if (node.val <= minVal || node.val >= maxVal) return false;
         return validateBounds(node.left, minVal, node.val)
                 && validateBounds(node.right, node.val, maxVal);
+    }
+
+    public boolean isValidBSTInorderIterative(TreeNode root) {
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode curr = root;
+        Integer prev = null;
+
+        while (curr != null || !stack.isEmpty()) {
+            while (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            }
+            curr = stack.pop();
+            if (prev != null && curr.val <= prev) {
+                return false;
+            }
+            prev = curr.val;
+            curr = curr.right;
+        }
+        return true;
     }
 }
