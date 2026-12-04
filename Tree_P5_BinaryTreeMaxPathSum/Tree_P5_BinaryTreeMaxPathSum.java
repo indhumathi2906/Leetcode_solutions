@@ -1,5 +1,10 @@
 package Tree_P5_BinaryTreeMaxPathSum;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 124: Binary Tree Maximum Path Sum
  *
@@ -79,5 +84,34 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         int maxSubtreePath = Math.max(arch, Math.max(left.maxSubtreePath, right.maxSubtreePath));
 
         return new PathResult(maxDownward, maxSubtreePath);
+    }
+
+    public int maxPathSumIterative(TreeNode root) {
+        if (root == null) return 0;
+        Map<TreeNode, Integer> gainMap = new HashMap<>();
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode curr = root;
+        TreeNode lastVisited = null;
+        int best = Integer.MIN_VALUE;
+
+        while (curr != null || !stack.isEmpty()) {
+            if (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            } else {
+                TreeNode peek = stack.peek();
+                if (peek.right != null && lastVisited != peek.right) {
+                    curr = peek.right;
+                } else {
+                    stack.pop();
+                    int leftGain = Math.max(0, gainMap.getOrDefault(peek.left, 0));
+                    int rightGain = Math.max(0, gainMap.getOrDefault(peek.right, 0));
+                    best = Math.max(best, peek.val + leftGain + rightGain);
+                    gainMap.put(peek, peek.val + Math.max(leftGain, rightGain));
+                    lastVisited = peek;
+                }
+            }
+        }
+        return best;
     }
 }
