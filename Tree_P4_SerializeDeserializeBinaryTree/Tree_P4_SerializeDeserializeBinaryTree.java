@@ -139,7 +139,9 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
 
         String dfsEncoded = codec.serializeDFS(root);
         String bfsEncoded = codec.serializeBFS(root);
-        System.out.println("DFS Roundtrip Match: " + codec.areIdentical(root, codec.deserializeDFS(dfsEncoded)));
-        System.out.println("BFS Roundtrip Match: " + codec.areIdentical(root, codec.deserializeBFS(bfsEncoded)));
+        System.out.println("Test 1 DFS Encoded:         " + dfsEncoded);
+        System.out.println("Test 1 DFS Roundtrip Match: " + codec.areIdentical(root, codec.deserializeDFS(dfsEncoded)));
+        System.out.println("Test 2 BFS Roundtrip Match: " + codec.areIdentical(root, codec.deserializeBFS(bfsEncoded)));
+        System.out.println("Test 3 Empty Tree:          " + codec.deserialize(codec.serialize(null)));
     }
 }
