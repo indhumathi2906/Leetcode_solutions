@@ -40,6 +40,7 @@ public class Tree_P1_BinaryTreeLevelOrderTraversal {
         return levelOrderBFS(root);
     }
 
+    // Approach 1: Snapshot queue.size() per iteration so each loop processes one tree depth
     public List<List<Integer>> levelOrderBFS(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         if (root == null) return result;
@@ -61,6 +62,7 @@ public class Tree_P1_BinaryTreeLevelOrderTraversal {
         return result;
     }
 
+    // Approach 2: Preorder DFS routes each node directly into result.get(depth)
     public List<List<Integer>> levelOrderDFS(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
         dfs(root, 0, result);
