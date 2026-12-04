@@ -114,4 +114,17 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         }
         return best;
     }
+
+    public static void main(String[] args) {
+        Tree_P5_BinaryTreeMaxPathSum solver = new Tree_P5_BinaryTreeMaxPathSum();
+        TreeNode root1 = new TreeNode(-10,
+                new TreeNode(9),
+                new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+        TreeNode allNeg = new TreeNode(-3);
+
+        System.out.println("PostOrder Max: " + solver.maxPathSumPostOrder(root1));
+        System.out.println("Pure Max:      " + solver.maxPathSumPure(root1));
+        System.out.println("Iterative Max: " + solver.maxPathSumIterative(root1));
+        System.out.println("All Negative:  " + solver.maxPathSum(allNeg));
+    }
 }
