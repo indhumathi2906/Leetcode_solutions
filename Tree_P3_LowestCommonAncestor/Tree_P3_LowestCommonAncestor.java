@@ -110,7 +110,12 @@ public class Tree_P3_LowestCommonAncestor {
         TreeNode n1 = new TreeNode(1, new TreeNode(0), new TreeNode(8));
         TreeNode root = new TreeNode(3, n5, n1);
 
-        System.out.println("Recursive LCA(5,1): " + solver.lowestCommonAncestorRecursive(root, n5, n1).val);
-        System.out.println("Iterative LCA(5,4): " + solver.lowestCommonAncestorIterative(root, n5, n4).val);
+        TreeNode bstLeft = new TreeNode(2);
+        TreeNode bstRight = new TreeNode(8);
+        TreeNode bstRoot = new TreeNode(6, bstLeft, bstRight);
+
+        System.out.println("Test 1 Recursive LCA(5,1): " + solver.lowestCommonAncestorRecursive(root, n5, n1).val);
+        System.out.println("Test 2 Iterative LCA(5,4): " + solver.lowestCommonAncestorIterative(root, n5, n4).val);
+        System.out.println("Test 3 BST LCA(2,8):       " + solver.lowestCommonAncestorBST(bstRoot, bstLeft, bstRight).val);
     }
 }
