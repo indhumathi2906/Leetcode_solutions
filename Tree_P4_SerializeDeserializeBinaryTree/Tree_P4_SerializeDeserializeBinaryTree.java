@@ -122,4 +122,10 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
         }
         return root;
     }
+
+    public boolean areIdentical(TreeNode a, TreeNode b) {
+        if (a == null && b == null) return true;
+        if (a == null || b == null || a.val != b.val) return false;
+        return areIdentical(a.left, b.left) && areIdentical(a.right, b.right);
+    }
 }
