@@ -77,4 +77,49 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
         node.right = parsePreorder(tokens);
         return node;
     }
+
+    public String serializeBFS(TreeNode root) {
+        if (root == null) return NULL_MARKER;
+        StringBuilder sb = new StringBuilder();
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+
+        while (!queue.isEmpty()) {
+            TreeNode curr = queue.poll();
+            if (curr == null) {
+                sb.append(NULL_MARKER).append(DELIMITER);
+            } else {
+                sb.append(curr.val).append(DELIMITER);
+                queue.offer(curr.left);
+                queue.offer(curr.right);
+            }
+        }
+        return sb.toString();
+    }
+
+    public TreeNode deserializeBFS(String data) {
+        if (data == null || data.isEmpty() || data.equals(NULL_MARKER)) return null;
+        String[] tokens = data.split(DELIMITER);
+        if (tokens[0].equals(NULL_MARKER)) return null;
+
+        TreeNode root = new TreeNode(Integer.parseInt(tokens[0]));
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        int idx = 1;
+
+        while (!queue.isEmpty() && idx < tokens.length) {
+            TreeNode parent = queue.poll();
+            if (!tokens[idx].equals(NULL_MARKER)) {
+                parent.left = new TreeNode(Integer.parseInt(tokens[idx]));
+                queue.offer(parent.left);
+            }
+            idx++;
+            if (idx < tokens.length && !tokens[idx].equals(NULL_MARKER)) {
+                parent.right = new TreeNode(Integer.parseInt(tokens[idx]));
+                queue.offer(parent.right);
+            }
+            idx++;
+        }
+        return root;
+    }
 }
