@@ -94,4 +94,17 @@ public class Tree_P2_ValidateBinarySearchTree {
         }
         return valid;
     }
+
+    public static void main(String[] args) {
+        Tree_P2_ValidateBinarySearchTree solver = new Tree_P2_ValidateBinarySearchTree();
+        TreeNode validTree = new TreeNode(2, new TreeNode(1), new TreeNode(3));
+        TreeNode invalidTree = new TreeNode(5,
+                new TreeNode(1),
+                new TreeNode(4, new TreeNode(3), new TreeNode(6)));
+
+        System.out.println("Valid Bounds:   " + solver.isValidBSTBounds(validTree));
+        System.out.println("Invalid Stack:  " + solver.isValidBSTInorderIterative(invalidTree));
+        System.out.println("Valid Morris:   " + solver.isValidBSTMorris(validTree));
+        System.out.println("Invalid Morris: " + solver.isValidBSTMorris(invalidTree));
+    }
 }
