@@ -1,5 +1,14 @@
 package Tree_P5_BinaryTreeMaxPathSum;
 
+/**
+ * LeetCode 124: Binary Tree Maximum Path Sum
+ *
+ * Given the root of a non-empty binary tree, return the maximum path sum of any non-empty path.
+ * A path does not need to pass through the root and cannot revisit nodes.
+ *
+ * Time Complexity: O(N)
+ * Space Complexity: O(H) recursion stack
+ */
 public class Tree_P5_BinaryTreeMaxPathSum {
 
     public static class TreeNode {
