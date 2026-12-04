@@ -82,4 +82,15 @@ public class Tree_P1_BinaryTreeLevelOrderTraversal {
         Collections.reverse(result);
         return result;
     }
+
+    public static void main(String[] args) {
+        Tree_P1_BinaryTreeLevelOrderTraversal solver = new Tree_P1_BinaryTreeLevelOrderTraversal();
+        TreeNode root = new TreeNode(3,
+                new TreeNode(9),
+                new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+
+        System.out.println("BFS:       " + solver.levelOrderBFS(root));
+        System.out.println("DFS:       " + solver.levelOrderDFS(root));
+        System.out.println("Bottom-Up: " + solver.levelOrderBottomUp(root));
+    }
 }
