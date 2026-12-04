@@ -1,5 +1,9 @@
 package Tree_P4_SerializeDeserializeBinaryTree;
 
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Queue;
+
 /**
  * LeetCode 297: Serialize and Deserialize Binary Tree
  *
@@ -36,13 +40,41 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
     }
 
     public String serializeDFS(TreeNode root) {
-        return NULL_MARKER;
+        StringBuilder sb = new StringBuilder();
+        buildPreorder(root, sb);
+        return sb.toString();
+    }
+
+    private void buildPreorder(TreeNode node, StringBuilder sb) {
+        if (node == null) {
+            sb.append(NULL_MARKER).append(DELIMITER);
+            return;
+        }
+        sb.append(node.val).append(DELIMITER);
+        buildPreorder(node.left, sb);
+        buildPreorder(node.right, sb);
     }
 
     public TreeNode deserialize(String data) {
         if (data == null || data.isEmpty() || data.equals(NULL_MARKER)) {
             return null;
         }
-        return null;
+        return deserializeDFS(data);
+    }
+
+    public TreeNode deserializeDFS(String data) {
+        Queue<String> tokens = new LinkedList<>(Arrays.asList(data.split(DELIMITER)));
+        return parsePreorder(tokens);
+    }
+
+    private TreeNode parsePreorder(Queue<String> tokens) {
+        String token = tokens.poll();
+        if (token == null || token.equals(NULL_MARKER)) {
+            return null;
+        }
+        TreeNode node = new TreeNode(Integer.parseInt(token));
+        node.left = parsePreorder(tokens);
+        node.right = parsePreorder(tokens);
+        return node;
     }
 }
