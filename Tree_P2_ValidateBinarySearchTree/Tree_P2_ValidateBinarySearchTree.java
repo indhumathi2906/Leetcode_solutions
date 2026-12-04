@@ -104,10 +104,11 @@ public class Tree_P2_ValidateBinarySearchTree {
         TreeNode invalidTree = new TreeNode(5,
                 new TreeNode(1),
                 new TreeNode(4, new TreeNode(3), new TreeNode(6)));
+        TreeNode edgeMin = new TreeNode(Integer.MIN_VALUE, null, new TreeNode(Integer.MAX_VALUE));
 
-        System.out.println("Valid Bounds:   " + solver.isValidBSTBounds(validTree));
-        System.out.println("Invalid Stack:  " + solver.isValidBSTInorderIterative(invalidTree));
-        System.out.println("Valid Morris:   " + solver.isValidBSTMorris(validTree));
-        System.out.println("Invalid Morris: " + solver.isValidBSTMorris(invalidTree));
+        System.out.println("Test 1 Valid Bounds:   " + solver.isValidBSTBounds(validTree));
+        System.out.println("Test 2 Invalid Stack:  " + solver.isValidBSTInorderIterative(invalidTree));
+        System.out.println("Test 3 Valid Morris:   " + solver.isValidBSTMorris(validTree));
+        System.out.println("Test 4 Extreme Bounds: " + solver.isValidBST(edgeMin));
     }
 }
