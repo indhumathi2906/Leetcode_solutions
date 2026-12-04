@@ -91,8 +91,9 @@ public class Tree_P1_BinaryTreeLevelOrderTraversal {
                 new TreeNode(9),
                 new TreeNode(20, new TreeNode(15), new TreeNode(7)));
 
-        System.out.println("BFS:       " + solver.levelOrderBFS(root));
-        System.out.println("DFS:       " + solver.levelOrderDFS(root));
-        System.out.println("Bottom-Up: " + solver.levelOrderBottomUp(root));
+        System.out.println("Test 1 BFS:       " + solver.levelOrderBFS(root));
+        System.out.println("Test 1 DFS:       " + solver.levelOrderDFS(root));
+        System.out.println("Test 1 Bottom-Up: " + solver.levelOrderBottomUp(root));
+        System.out.println("Test 2 Null:      " + solver.levelOrder(null));
     }
 }
