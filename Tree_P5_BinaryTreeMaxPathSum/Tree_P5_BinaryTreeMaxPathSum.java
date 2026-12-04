@@ -47,6 +47,7 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         return maxPathSumPostOrder(root);
     }
 
+    // Approach 1: Clamp negative child contributions to 0 while tracking split-arch paths globally
     public int maxPathSumPostOrder(TreeNode root) {
         int[] globalMax = new int[]{Integer.MIN_VALUE};
         maxGain(root, globalMax);
@@ -58,12 +59,15 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         int leftGain = Math.max(0, maxGain(node.left, globalMax));
         int rightGain = Math.max(0, maxGain(node.right, globalMax));
 
+        // Arch path turns at current node and cannot extend upward to parent
         int archSum = node.val + leftGain + rightGain;
         globalMax[0] = Math.max(globalMax[0], archSum);
 
+        // Return single-branch gain available for parent path extension
         return node.val + Math.max(leftGain, rightGain);
     }
 
+    // Approach 2: Side-effect-free DP returning both single-branch and best-subtree sums
     public int maxPathSumPure(TreeNode root) {
         if (root == null) return 0;
         return solvePure(root).maxSubtreePath;
@@ -86,6 +90,7 @@ public class Tree_P5_BinaryTreeMaxPathSum {
         return new PathResult(maxDownward, maxSubtreePath);
     }
 
+    // Approach 3: Iterative post-order stack avoids recursion limit on skewed trees
     public int maxPathSumIterative(TreeNode root) {
         if (root == null) return 0;
         Map<TreeNode, Integer> gainMap = new HashMap<>();
