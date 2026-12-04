@@ -98,4 +98,15 @@ public class Tree_P3_LowestCommonAncestor {
         }
         return null;
     }
+
+    public static void main(String[] args) {
+        Tree_P3_LowestCommonAncestor solver = new Tree_P3_LowestCommonAncestor();
+        TreeNode n4 = new TreeNode(4);
+        TreeNode n5 = new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), n4));
+        TreeNode n1 = new TreeNode(1, new TreeNode(0), new TreeNode(8));
+        TreeNode root = new TreeNode(3, n5, n1);
+
+        System.out.println("Recursive LCA(5,1): " + solver.lowestCommonAncestorRecursive(root, n5, n1).val);
+        System.out.println("Iterative LCA(5,4): " + solver.lowestCommonAncestorIterative(root, n5, n4).val);
+    }
 }
