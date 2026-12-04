@@ -33,6 +33,13 @@ public class Tree_P2_ValidateBinarySearchTree {
     }
 
     public boolean isValidBSTBounds(TreeNode root) {
-        return true;
+        return validateBounds(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private boolean validateBounds(TreeNode node, long minVal, long maxVal) {
+        if (node == null) return true;
+        if (node.val <= minVal || node.val >= maxVal) return false;
+        return validateBounds(node.left, minVal, node.val)
+                && validateBounds(node.right, node.val, maxVal);
     }
 }
