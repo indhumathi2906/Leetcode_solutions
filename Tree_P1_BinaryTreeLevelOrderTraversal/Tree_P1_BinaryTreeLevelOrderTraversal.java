@@ -1,6 +1,7 @@
 package Tree_P1_BinaryTreeLevelOrderTraversal;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -74,5 +75,11 @@ public class Tree_P1_BinaryTreeLevelOrderTraversal {
         result.get(depth).add(node.val);
         dfs(node.left, depth + 1, result);
         dfs(node.right, depth + 1, result);
+    }
+
+    public List<List<Integer>> levelOrderBottomUp(TreeNode root) {
+        List<List<Integer>> result = levelOrderBFS(root);
+        Collections.reverse(result);
+        return result;
     }
 }
