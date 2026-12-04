@@ -25,7 +25,23 @@ A curated collection of 7 Dynamic Programming on Arrays problems with step-by-st
 A structured collection of 5 foundational Graph Algorithms problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Trees & Binary Search Trees Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Tree and BST problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **Tree P1** | [102. Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | [`Tree_P1_BinaryTreeLevelOrderTraversal/Tree_P1_BinaryTreeLevelOrderTraversal.java`](./Tree_P1_BinaryTreeLevelOrderTraversal/Tree_P1_BinaryTreeLevelOrderTraversal.java) | BFS Queue, Depth DFS, Bottom-Up |
+| **Tree P2** | [98. Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | [`Tree_P2_ValidateBinarySearchTree/Tree_P2_ValidateBinarySearchTree.java`](./Tree_P2_ValidateBinarySearchTree/Tree_P2_ValidateBinarySearchTree.java) | Long Bounds, Inorder Stack, Morris $O(1)$ |
+| **Tree P3** | [236. Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | [`Tree_P3_LowestCommonAncestor/Tree_P3_LowestCommonAncestor.java`](./Tree_P3_LowestCommonAncestor/Tree_P3_LowestCommonAncestor.java) | Post-Order DFS, Parent Map, BST Walk |
+| **Tree P4** | [297. Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) | [`Tree_P4_SerializeDeserializeBinaryTree/Tree_P4_SerializeDeserializeBinaryTree.java`](./Tree_P4_SerializeDeserializeBinaryTree/Tree_P4_SerializeDeserializeBinaryTree.java) | Preorder Codec, BFS Codec |
+| **Tree P5** | [124. Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | [`Tree_P5_BinaryTreeMaxPathSum/Tree_P5_BinaryTreeMaxPathSum.java`](./Tree_P5_BinaryTreeMaxPathSum/Tree_P5_BinaryTreeMaxPathSum.java) | Post-Order DP, Pure Result, Iterative Stack |
+
+- **Combined Master Java File:** [`Trees_BST_Solutions.java`](./Trees_BST_Solutions.java)
+- **Full Documentation & Guide:** [`Trees_BST_Collection.md`](./Trees_BST_Collection.md)
+
+---|---|---|---|
 | **Graph P1** | [200. Number of Islands](https://leetcode.com/problems/number-of-islands/) | [`Graph_P1_NumberOfIslands/Graph_P1_NumberOfIslands.java`](./Graph_P1_NumberOfIslands/Graph_P1_NumberOfIslands.java) | DFS, BFS, Union-Find |
 | **Graph P2** | [207. Course Schedule](https://leetcode.com/problems/course-schedule/) | [`Graph_P2_CourseSchedule/Graph_P2_CourseSchedule.java`](./Graph_P2_CourseSchedule/Graph_P2_CourseSchedule.java) | Kahn's BFS, 3-Color DFS |
 | **Graph P3** | [133. Clone Graph](https://leetcode.com/problems/clone-graph/) | [`Graph_P3_CloneGraph/Graph_P3_CloneGraph.java`](./Graph_P3_CloneGraph/Graph_P3_CloneGraph.java) | DFS + Map, BFS + Map |
