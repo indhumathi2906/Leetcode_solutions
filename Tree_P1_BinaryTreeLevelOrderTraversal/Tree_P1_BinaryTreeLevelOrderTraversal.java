@@ -1,5 +1,8 @@
 package Tree_P1_BinaryTreeLevelOrderTraversal;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * LeetCode 102: Binary Tree Level Order Traversal
  *
@@ -25,5 +28,16 @@ public class Tree_P1_BinaryTreeLevelOrderTraversal {
             this.left = left;
             this.right = right;
         }
+    }
+
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        if (root == null) {
+            return new ArrayList<>();
+        }
+        return levelOrderBFS(root);
+    }
+
+    public List<List<Integer>> levelOrderBFS(TreeNode root) {
+        return new ArrayList<>();
     }
 }
