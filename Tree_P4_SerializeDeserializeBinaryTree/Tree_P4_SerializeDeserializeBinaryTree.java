@@ -39,6 +39,7 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
         return serializeDFS(root);
     }
 
+    // Approach 1: Preorder with explicit '#' sentinels uniquely determines the binary tree structure
     public String serializeDFS(TreeNode root) {
         StringBuilder sb = new StringBuilder();
         buildPreorder(root, sb);
@@ -78,6 +79,7 @@ public class Tree_P4_SerializeDeserializeBinaryTree {
         return node;
     }
 
+    // Approach 2: Level-order BFS pairs every popped parent with the next two tokens (left, right)
     public String serializeBFS(TreeNode root) {
         if (root == null) return NULL_MARKER;
         StringBuilder sb = new StringBuilder();
