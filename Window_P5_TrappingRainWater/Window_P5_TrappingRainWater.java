@@ -1,5 +1,8 @@
 package Window_P5_TrappingRainWater;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * LeetCode 42: Trapping Rain Water
  *
@@ -57,6 +60,24 @@ public class Window_P5_TrappingRainWater {
         int water = 0;
         for (int i = 0; i < n; i++) {
             water += Math.min(leftMax[i], rightMax[i]) - height[i];
+        }
+        return water;
+    }
+
+    public int trapMonotonicStack(int[] height) {
+        Deque<Integer> stack = new ArrayDeque<>();
+        int water = 0;
+
+        for (int i = 0; i < height.length; i++) {
+            while (!stack.isEmpty() && height[i] > height[stack.peek()]) {
+                int bottomIdx = stack.pop();
+                if (stack.isEmpty()) break;
+                int leftIdx = stack.peek();
+                int boundedHeight = Math.min(height[leftIdx], height[i]) - height[bottomIdx];
+                int width = i - leftIdx - 1;
+                water += boundedHeight * width;
+            }
+            stack.push(i);
         }
         return water;
     }
