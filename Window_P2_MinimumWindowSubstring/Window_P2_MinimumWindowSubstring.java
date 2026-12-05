@@ -113,8 +113,9 @@ public class Window_P2_MinimumWindowSubstring {
 
     public static void main(String[] args) {
         Window_P2_MinimumWindowSubstring solver = new Window_P2_MinimumWindowSubstring();
-        System.out.println("Ascii:    " + solver.minWindowAscii("ADOBECODEBANC", "ABC"));
-        System.out.println("Filtered: " + solver.minWindowFiltered("ADOBECODEBANC", "ABC"));
-        System.out.println("No Match: '" + solver.minWindow("a", "aa") + "'");
+        System.out.println("Test 1 Ascii:    " + solver.minWindowAscii("ADOBECODEBANC", "ABC"));
+        System.out.println("Test 1 Filtered: " + solver.minWindowFiltered("ADOBECODEBANC", "ABC"));
+        System.out.println("Test 2 Exact:    " + solver.containsExactPermutation("eidbaooo", "ab"));
+        System.out.println("Test 3 No Match: '" + solver.minWindow("a", "aa") + "'");
     }
 }
