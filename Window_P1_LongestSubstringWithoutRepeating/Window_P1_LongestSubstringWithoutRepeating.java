@@ -2,7 +2,9 @@ package Window_P1_LongestSubstringWithoutRepeating;
 
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * LeetCode 3: Longest Substring Without Repeating Characters
@@ -50,6 +52,24 @@ public class Window_P1_LongestSubstringWithoutRepeating {
                 left = lastIndex[ch] + 1;
             }
             lastIndex[ch] = right;
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
+    }
+
+    public int lengthOfLongestSubstringSet(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        Set<Character> window = new HashSet<>();
+        int left = 0;
+        int maxLen = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+            while (window.contains(ch)) {
+                window.remove(s.charAt(left));
+                left++;
+            }
+            window.add(ch);
             maxLen = Math.max(maxLen, right - left + 1);
         }
         return maxLen;
