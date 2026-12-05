@@ -23,6 +23,7 @@ public class Window_P2_MinimumWindowSubstring {
         return minWindowAscii(s, t);
     }
 
+    // Approach 1: Positive need[c] denotes remaining deficit; non-target chars remain <= 0
     public String minWindowAscii(String s, String t) {
         int[] need = new int[128];
         for (int i = 0; i < t.length(); i++) {
@@ -41,6 +42,7 @@ public class Window_P2_MinimumWindowSubstring {
             }
             need[rChar]--;
 
+            // Contract left boundary while window still satisfies every character in t
             while (missing == 0) {
                 if (right - left + 1 < bestLen) {
                     bestLen = right - left + 1;
@@ -57,6 +59,7 @@ public class Window_P2_MinimumWindowSubstring {
         return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
     }
 
+    // Approach 2: Filtered index list skips irrelevant characters when |S| >> |T|
     public String minWindowFiltered(String s, String t) {
         Map<Character, Integer> targetFreq = new HashMap<>();
         for (int i = 0; i < t.length(); i++) {
