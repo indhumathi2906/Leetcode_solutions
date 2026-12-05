@@ -20,6 +20,7 @@ public class Window_P4_ContainerWithMostWater {
         return maxAreaTwoPointers(height);
     }
 
+    // Approach 1: Advancing the taller pointer can never increase area because width shrinks
     public int maxAreaTwoPointers(int[] height) {
         int left = 0;
         int right = height.length - 1;
@@ -37,6 +38,7 @@ public class Window_P4_ContainerWithMostWater {
         return bestArea;
     }
 
+    // Approach 2: Skip consecutive lines no taller than current bottleneck minH
     public int maxAreaPruned(int[] height) {
         if (height == null || height.length < 2) return 0;
         int left = 0;
