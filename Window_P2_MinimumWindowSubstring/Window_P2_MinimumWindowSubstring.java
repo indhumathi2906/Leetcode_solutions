@@ -107,4 +107,11 @@ public class Window_P2_MinimumWindowSubstring {
         if (s.length() < t.length()) return false;
         return minWindowAscii(s, t).length() == t.length();
     }
+
+    public static void main(String[] args) {
+        Window_P2_MinimumWindowSubstring solver = new Window_P2_MinimumWindowSubstring();
+        System.out.println("Ascii:    " + solver.minWindowAscii("ADOBECODEBANC", "ABC"));
+        System.out.println("Filtered: " + solver.minWindowFiltered("ADOBECODEBANC", "ABC"));
+        System.out.println("No Match: '" + solver.minWindow("a", "aa") + "'");
+    }
 }
