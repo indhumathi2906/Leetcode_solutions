@@ -1,5 +1,8 @@
 package Window_P1_LongestSubstringWithoutRepeating;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 3: Longest Substring Without Repeating Characters
  *
@@ -18,6 +21,18 @@ public class Window_P1_LongestSubstringWithoutRepeating {
     }
 
     public int lengthOfLongestSubstringMap(String s) {
-        return 0;
+        Map<Character, Integer> lastSeen = new HashMap<>();
+        int maxLen = 0;
+        int left = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+            if (lastSeen.containsKey(ch)) {
+                left = Math.max(left, lastSeen.get(ch) + 1);
+            }
+            lastSeen.put(ch, right);
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
     }
 }
