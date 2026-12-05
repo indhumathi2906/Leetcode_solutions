@@ -60,4 +60,40 @@ public class SlidingWindow_TwoPointers_Solutions {
         }
         return res;
     }
+
+    // 4. LeetCode 11: Container With Most Water
+    public static int maxArea(int[] height) {
+        if (height == null || height.length < 2) return 0;
+        int left = 0, right = height.length - 1, best = 0;
+        while (left < right) {
+            best = Math.max(best, Math.min(height[left], height[right]) * (right - left));
+            if (height[left] < height[right]) left++;
+            else right--;
+        }
+        return best;
+    }
+
+    // 5. LeetCode 42: Trapping Rain Water
+    public static int trap(int[] height) {
+        if (height == null || height.length < 3) return 0;
+        int left = 0, right = height.length - 1, leftMax = 0, rightMax = 0, water = 0;
+        while (left < right) {
+            if (height[left] < height[right]) {
+                leftMax = Math.max(leftMax, height[left]);
+                water += leftMax - height[left++];
+            } else {
+                rightMax = Math.max(rightMax, height[right]);
+                water += rightMax - height[right--];
+            }
+        }
+        return water;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("P1 Longest Substring: " + lengthOfLongestSubstring("abcabcbb"));
+        System.out.println("P2 Min Window:        " + minWindow("ADOBECODEBANC", "ABC"));
+        System.out.println("P3 Window Max:        " + Arrays.toString(maxSlidingWindow(new int[]{1,3,-1,-3,5,3,6,7}, 3)));
+        System.out.println("P4 Max Water Area:    " + maxArea(new int[]{1,8,6,2,5,4,8,3,7}));
+        System.out.println("P5 Trapped Water:     " + trap(new int[]{0,1,0,2,1,0,1,3,2,1,2,1}));
+    }
 }
