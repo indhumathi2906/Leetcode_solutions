@@ -43,4 +43,22 @@ public class Window_P3_SlidingWindowMaximum {
         }
         return result;
     }
+
+    public int[] maxSlidingWindowBlockDP(int[] nums, int k) {
+        int n = nums.length;
+        int[] leftMax = new int[n];
+        int[] rightMax = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            leftMax[i] = (i % k == 0) ? nums[i] : Math.max(leftMax[i - 1], nums[i]);
+            int j = n - 1 - i;
+            rightMax[j] = (j == n - 1 || (j + 1) % k == 0) ? nums[j] : Math.max(rightMax[j + 1], nums[j]);
+        }
+
+        int[] result = new int[n - k + 1];
+        for (int i = 0; i <= n - k; i++) {
+            result[i] = Math.max(rightMax[i], leftMax[i + k - 1]);
+        }
+        return result;
+    }
 }
