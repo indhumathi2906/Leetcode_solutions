@@ -19,6 +19,19 @@ public class Window_P4_ContainerWithMostWater {
     }
 
     public int maxAreaTwoPointers(int[] height) {
-        return 0;
+        int left = 0;
+        int right = height.length - 1;
+        int bestArea = 0;
+
+        while (left < right) {
+            int h = Math.min(height[left], height[right]);
+            bestArea = Math.max(bestArea, h * (right - left));
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+        return bestArea;
     }
 }
