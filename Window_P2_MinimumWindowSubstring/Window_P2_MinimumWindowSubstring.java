@@ -19,6 +19,36 @@ public class Window_P2_MinimumWindowSubstring {
     }
 
     public String minWindowAscii(String s, String t) {
-        return "";
+        int[] need = new int[128];
+        for (int i = 0; i < t.length(); i++) {
+            need[t.charAt(i)]++;
+        }
+
+        int missing = t.length();
+        int left = 0;
+        int bestStart = 0;
+        int bestLen = Integer.MAX_VALUE;
+
+        for (int right = 0; right < s.length(); right++) {
+            char rChar = s.charAt(right);
+            if (need[rChar] > 0) {
+                missing--;
+            }
+            need[rChar]--;
+
+            while (missing == 0) {
+                if (right - left + 1 < bestLen) {
+                    bestLen = right - left + 1;
+                    bestStart = left;
+                }
+                char lChar = s.charAt(left);
+                need[lChar]++;
+                if (need[lChar] > 0) {
+                    missing++;
+                }
+                left++;
+            }
+        }
+        return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
     }
 }
