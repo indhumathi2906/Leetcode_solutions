@@ -10,4 +10,18 @@ package Window_P3_SlidingWindowMaximum;
  * Space Complexity: O(K) deque / O(N) block DP
  */
 public class Window_P3_SlidingWindowMaximum {
+
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k <= 0) {
+            return new int[0];
+        }
+        if (k == 1) {
+            return nums.clone();
+        }
+        return maxSlidingWindowDeque(nums, k);
+    }
+
+    public int[] maxSlidingWindowDeque(int[] nums, int k) {
+        return new int[0];
+    }
 }
