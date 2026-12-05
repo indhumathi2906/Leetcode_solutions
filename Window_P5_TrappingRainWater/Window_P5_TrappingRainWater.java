@@ -10,4 +10,15 @@ package Window_P5_TrappingRainWater;
  * Space Complexity: O(1) two pointers / O(N) prefix-suffix & stack
  */
 public class Window_P5_TrappingRainWater {
+
+    public int trap(int[] height) {
+        if (height == null || height.length < 3) {
+            return 0;
+        }
+        return trapTwoPointers(height);
+    }
+
+    public int trapTwoPointers(int[] height) {
+        return 0;
+    }
 }
