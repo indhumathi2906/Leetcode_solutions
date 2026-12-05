@@ -1,5 +1,7 @@
 package Window_P4_ContainerWithMostWater;
 
+import java.util.Arrays;
+
 /**
  * LeetCode 11: Container With Most Water
  *
@@ -68,5 +70,13 @@ public class Window_P4_ContainerWithMostWater {
             else right--;
         }
         return new int[]{bestLeft, bestRight};
+    }
+
+    public static void main(String[] args) {
+        Window_P4_ContainerWithMostWater solver = new Window_P4_ContainerWithMostWater();
+        int[] heights = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+        System.out.println("Two Pointers: " + solver.maxAreaTwoPointers(heights));
+        System.out.println("Pruned:       " + solver.maxAreaPruned(heights));
+        System.out.println("Best Indices: " + Arrays.toString(solver.maxAreaIndices(heights)));
     }
 }
