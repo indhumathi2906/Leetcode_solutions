@@ -34,4 +34,19 @@ public class Window_P4_ContainerWithMostWater {
         }
         return bestArea;
     }
+
+    public int maxAreaPruned(int[] height) {
+        if (height == null || height.length < 2) return 0;
+        int left = 0;
+        int right = height.length - 1;
+        int bestArea = 0;
+
+        while (left < right) {
+            int minH = Math.min(height[left], height[right]);
+            bestArea = Math.max(bestArea, minH * (right - left));
+            while (left < right && height[left] <= minH) left++;
+            while (left < right && height[right] <= minH) right--;
+        }
+        return bestArea;
+    }
 }
