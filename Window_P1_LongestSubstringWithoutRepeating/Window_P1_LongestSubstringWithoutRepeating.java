@@ -81,8 +81,9 @@ public class Window_P1_LongestSubstringWithoutRepeating {
 
     public static void main(String[] args) {
         Window_P1_LongestSubstringWithoutRepeating solver = new Window_P1_LongestSubstringWithoutRepeating();
-        System.out.println("Map 'abcabcbb':   " + solver.lengthOfLongestSubstringMap("abcabcbb"));
-        System.out.println("Ascii 'bbbbb':    " + solver.lengthOfLongestSubstringAscii("bbbbb"));
-        System.out.println("Set 'pwwkew':     " + solver.lengthOfLongestSubstringSet("pwwkew"));
+        System.out.println("Test 1 Map 'abcabcbb': " + solver.lengthOfLongestSubstringMap("abcabcbb"));
+        System.out.println("Test 2 Ascii 'bbbbb':  " + solver.lengthOfLongestSubstringAscii("bbbbb"));
+        System.out.println("Test 3 Set 'pwwkew':   " + solver.lengthOfLongestSubstringSet("pwwkew"));
+        System.out.println("Test 4 Empty:          " + solver.lengthOfLongestSubstring(""));
     }
 }
