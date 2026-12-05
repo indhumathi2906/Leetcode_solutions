@@ -76,9 +76,11 @@ public class Window_P4_ContainerWithMostWater {
 
     public static void main(String[] args) {
         Window_P4_ContainerWithMostWater solver = new Window_P4_ContainerWithMostWater();
-        int[] heights = {1, 8, 6, 2, 5, 4, 8, 3, 7};
-        System.out.println("Two Pointers: " + solver.maxAreaTwoPointers(heights));
-        System.out.println("Pruned:       " + solver.maxAreaPruned(heights));
-        System.out.println("Best Indices: " + Arrays.toString(solver.maxAreaIndices(heights)));
+        int[] heights1 = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+        int[] heights2 = {1, 1};
+        System.out.println("Test 1 Two Pointers: " + solver.maxAreaTwoPointers(heights1));
+        System.out.println("Test 1 Pruned:       " + solver.maxAreaPruned(heights1));
+        System.out.println("Test 1 Best Indices: " + Arrays.toString(solver.maxAreaIndices(heights1)));
+        System.out.println("Test 2 Unit Width:   " + solver.maxArea(heights2));
     }
 }
