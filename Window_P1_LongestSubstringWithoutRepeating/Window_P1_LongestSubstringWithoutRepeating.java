@@ -1,5 +1,6 @@
 package Window_P1_LongestSubstringWithoutRepeating;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -31,6 +32,24 @@ public class Window_P1_LongestSubstringWithoutRepeating {
                 left = Math.max(left, lastSeen.get(ch) + 1);
             }
             lastSeen.put(ch, right);
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
+    }
+
+    public int lengthOfLongestSubstringAscii(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        int[] lastIndex = new int[128];
+        Arrays.fill(lastIndex, -1);
+
+        int maxLen = 0;
+        int left = 0;
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+            if (lastIndex[ch] >= left) {
+                left = lastIndex[ch] + 1;
+            }
+            lastIndex[ch] = right;
             maxLen = Math.max(maxLen, right - left + 1);
         }
         return maxLen;
