@@ -90,8 +90,9 @@ public class Window_P3_SlidingWindowMaximum {
     public static void main(String[] args) {
         Window_P3_SlidingWindowMaximum solver = new Window_P3_SlidingWindowMaximum();
         int[] nums = {1, 3, -1, -3, 5, 3, 6, 7};
-        System.out.println("Deque Max: " + Arrays.toString(solver.maxSlidingWindowDeque(nums, 3)));
-        System.out.println("Block DP:  " + Arrays.toString(solver.maxSlidingWindowBlockDP(nums, 3)));
-        System.out.println("Deque Min: " + Arrays.toString(solver.minSlidingWindowDeque(nums, 3)));
+        System.out.println("Test 1 Deque Max: " + Arrays.toString(solver.maxSlidingWindowDeque(nums, 3)));
+        System.out.println("Test 1 Block DP:  " + Arrays.toString(solver.maxSlidingWindowBlockDP(nums, 3)));
+        System.out.println("Test 1 Deque Min: " + Arrays.toString(solver.minSlidingWindowDeque(nums, 3)));
+        System.out.println("Test 2 k=1:       " + Arrays.toString(solver.maxSlidingWindow(new int[]{4, 2}, 1)));
     }
 }
