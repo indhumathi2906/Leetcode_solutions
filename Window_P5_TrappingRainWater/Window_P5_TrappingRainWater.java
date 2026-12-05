@@ -81,4 +81,12 @@ public class Window_P5_TrappingRainWater {
         }
         return water;
     }
+
+    public static void main(String[] args) {
+        Window_P5_TrappingRainWater solver = new Window_P5_TrappingRainWater();
+        int[] elevation = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+        System.out.println("Two Pointers:   " + solver.trapTwoPointers(elevation));
+        System.out.println("Prefix/Suffix:  " + solver.trapPrefixSuffix(elevation));
+        System.out.println("Monotonic Stk:  " + solver.trapMonotonicStack(elevation));
+    }
 }
