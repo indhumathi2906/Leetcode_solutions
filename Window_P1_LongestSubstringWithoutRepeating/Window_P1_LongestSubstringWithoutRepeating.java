@@ -23,6 +23,7 @@ public class Window_P1_LongestSubstringWithoutRepeating {
         return lengthOfLongestSubstringMap(s);
     }
 
+    // Approach 1: Jump left pointer past duplicate index while keeping left monotonic
     public int lengthOfLongestSubstringMap(String s) {
         Map<Character, Integer> lastSeen = new HashMap<>();
         int maxLen = 0;
@@ -31,6 +32,7 @@ public class Window_P1_LongestSubstringWithoutRepeating {
         for (int right = 0; right < s.length(); right++) {
             char ch = s.charAt(right);
             if (lastSeen.containsKey(ch)) {
+                // Never move left backward when encountering stale characters before current window
                 left = Math.max(left, lastSeen.get(ch) + 1);
             }
             lastSeen.put(ch, right);
@@ -39,6 +41,7 @@ public class Window_P1_LongestSubstringWithoutRepeating {
         return maxLen;
     }
 
+    // Approach 2: Fixed 128-slot ASCII table eliminates autoboxing overhead
     public int lengthOfLongestSubstringAscii(String s) {
         if (s == null || s.isEmpty()) return 0;
         int[] lastIndex = new int[128];
@@ -57,6 +60,7 @@ public class Window_P1_LongestSubstringWithoutRepeating {
         return maxLen;
     }
 
+    // Approach 3: Classic two-pointer shrink loop maintains active window membership in a Set
     public int lengthOfLongestSubstringSet(String s) {
         if (s == null || s.isEmpty()) return 0;
         Set<Character> window = new HashSet<>();
