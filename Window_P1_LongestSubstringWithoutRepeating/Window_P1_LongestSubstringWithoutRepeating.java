@@ -1,0 +1,4 @@
+package Window_P1_LongestSubstringWithoutRepeating;
+
+public class Window_P1_LongestSubstringWithoutRepeating {
+}
