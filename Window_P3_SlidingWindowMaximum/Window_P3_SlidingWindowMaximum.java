@@ -25,15 +25,18 @@ public class Window_P3_SlidingWindowMaximum {
         return maxSlidingWindowDeque(nums, k);
     }
 
+    // Approach 1: Maintain indices in strictly decreasing value order; front is always current max
     public int[] maxSlidingWindowDeque(int[] nums, int k) {
         int n = nums.length;
         int[] result = new int[n - k + 1];
         Deque<Integer> deque = new ArrayDeque<>();
 
         for (int i = 0; i < n; i++) {
+            // Evict front index once it slides outside [i - k + 1, i]
             while (!deque.isEmpty() && deque.peekFirst() <= i - k) {
                 deque.pollFirst();
             }
+            // Discard smaller trailing elements that can never become window max
             while (!deque.isEmpty() && nums[deque.peekLast()] <= nums[i]) {
                 deque.pollLast();
             }
@@ -45,6 +48,7 @@ public class Window_P3_SlidingWindowMaximum {
         return result;
     }
 
+    // Approach 2: Partition array into k-sized blocks so any window spans at most two blocks
     public int[] maxSlidingWindowBlockDP(int[] nums, int k) {
         int n = nums.length;
         int[] leftMax = new int[n];
