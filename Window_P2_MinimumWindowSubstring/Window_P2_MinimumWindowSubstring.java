@@ -1,5 +1,10 @@
 package Window_P2_MinimumWindowSubstring;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * LeetCode 76: Minimum Window Substring
  *
@@ -45,6 +50,52 @@ public class Window_P2_MinimumWindowSubstring {
                 need[lChar]++;
                 if (need[lChar] > 0) {
                     missing++;
+                }
+                left++;
+            }
+        }
+        return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
+    }
+
+    public String minWindowFiltered(String s, String t) {
+        Map<Character, Integer> targetFreq = new HashMap<>();
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            targetFreq.put(c, targetFreq.getOrDefault(c, 0) + 1);
+        }
+
+        List<Integer> relevantIndices = new ArrayList<>();
+        for (int i = 0; i < s.length(); i++) {
+            if (targetFreq.containsKey(s.charAt(i))) {
+                relevantIndices.add(i);
+            }
+        }
+
+        Map<Character, Integer> windowFreq = new HashMap<>();
+        int required = targetFreq.size();
+        int formed = 0;
+        int left = 0;
+        int bestStart = 0;
+        int bestLen = Integer.MAX_VALUE;
+
+        for (int right = 0; right < relevantIndices.size(); right++) {
+            int endIdx = relevantIndices.get(right);
+            char c = s.charAt(endIdx);
+            windowFreq.put(c, windowFreq.getOrDefault(c, 0) + 1);
+            if (windowFreq.get(c).intValue() == targetFreq.get(c).intValue()) {
+                formed++;
+            }
+
+            while (left <= right && formed == required) {
+                int startIdx = relevantIndices.get(left);
+                if (endIdx - startIdx + 1 < bestLen) {
+                    bestLen = endIdx - startIdx + 1;
+                    bestStart = startIdx;
+                }
+                char leftChar = s.charAt(startIdx);
+                windowFreq.put(leftChar, windowFreq.get(leftChar) - 1);
+                if (windowFreq.get(leftChar) < targetFreq.get(leftChar)) {
+                    formed--;
                 }
                 left++;
             }
