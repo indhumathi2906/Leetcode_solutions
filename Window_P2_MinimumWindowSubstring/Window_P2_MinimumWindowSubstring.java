@@ -102,4 +102,9 @@ public class Window_P2_MinimumWindowSubstring {
         }
         return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
     }
+
+    public boolean containsExactPermutation(String s, String t) {
+        if (s.length() < t.length()) return false;
+        return minWindowAscii(s, t).length() == t.length();
+    }
 }
