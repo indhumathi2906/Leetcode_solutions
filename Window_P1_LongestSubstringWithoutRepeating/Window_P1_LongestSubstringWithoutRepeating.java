@@ -9,4 +9,15 @@ package Window_P1_LongestSubstringWithoutRepeating;
  * Space Complexity: O(min(N, Alphabet))
  */
 public class Window_P1_LongestSubstringWithoutRepeating {
+
+    public int lengthOfLongestSubstring(String s) {
+        if (s == null || s.isEmpty()) {
+            return 0;
+        }
+        return lengthOfLongestSubstringMap(s);
+    }
+
+    public int lengthOfLongestSubstringMap(String s) {
+        return 0;
+    }
 }
