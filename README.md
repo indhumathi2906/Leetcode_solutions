@@ -31,7 +31,23 @@ A structured collection of 5 foundational Graph Algorithms problems in Java, eac
 A structured collection of 5 classic Tree and BST problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Sliding Window & Two Pointers Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Sliding Window and Two Pointers problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **Window P1** | [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | [`Window_P1_LongestSubstringWithoutRepeating/Window_P1_LongestSubstringWithoutRepeating.java`](./Window_P1_LongestSubstringWithoutRepeating/Window_P1_LongestSubstringWithoutRepeating.java) | HashMap Jump, ASCII Array, HashSet |
+| **Window P2** | [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | [`Window_P2_MinimumWindowSubstring/Window_P2_MinimumWindowSubstring.java`](./Window_P2_MinimumWindowSubstring/Window_P2_MinimumWindowSubstring.java) | ASCII Deficit, Filtered Window |
+| **Window P3** | [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | [`Window_P3_SlidingWindowMaximum/Window_P3_SlidingWindowMaximum.java`](./Window_P3_SlidingWindowMaximum/Window_P3_SlidingWindowMaximum.java) | Monotonic Deque, Block DP, Min Variant |
+| **Window P4** | [11. Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | [`Window_P4_ContainerWithMostWater/Window_P4_ContainerWithMostWater.java`](./Window_P4_ContainerWithMostWater/Window_P4_ContainerWithMostWater.java) | Greedy Two Pointers, Pruned Skip |
+| **Window P5** | [42. Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | [`Window_P5_TrappingRainWater/Window_P5_TrappingRainWater.java`](./Window_P5_TrappingRainWater/Window_P5_TrappingRainWater.java) | $O(1)$ Two Pointers, Prefix/Suffix, Stack |
+
+- **Combined Master Java File:** [`SlidingWindow_TwoPointers_Solutions.java`](./SlidingWindow_TwoPointers_Solutions.java)
+- **Full Documentation & Guide:** [`SlidingWindow_TwoPointers_Collection.md`](./SlidingWindow_TwoPointers_Collection.md)
+
+---|---|---|---|
 | **Tree P1** | [102. Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | [`Tree_P1_BinaryTreeLevelOrderTraversal/Tree_P1_BinaryTreeLevelOrderTraversal.java`](./Tree_P1_BinaryTreeLevelOrderTraversal/Tree_P1_BinaryTreeLevelOrderTraversal.java) | BFS Queue, Depth DFS, Bottom-Up |
 | **Tree P2** | [98. Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | [`Tree_P2_ValidateBinarySearchTree/Tree_P2_ValidateBinarySearchTree.java`](./Tree_P2_ValidateBinarySearchTree/Tree_P2_ValidateBinarySearchTree.java) | Long Bounds, Inorder Stack, Morris $O(1)$ |
 | **Tree P3** | [236. Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | [`Tree_P3_LowestCommonAncestor/Tree_P3_LowestCommonAncestor.java`](./Tree_P3_LowestCommonAncestor/Tree_P3_LowestCommonAncestor.java) | Post-Order DFS, Parent Map, BST Walk |
