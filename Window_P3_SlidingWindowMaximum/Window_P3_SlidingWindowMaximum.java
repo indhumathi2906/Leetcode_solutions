@@ -1,6 +1,7 @@
 package Window_P3_SlidingWindowMaximum;
 
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.Deque;
 
 /**
@@ -80,5 +81,13 @@ public class Window_P3_SlidingWindowMaximum {
             }
         }
         return result;
+    }
+
+    public static void main(String[] args) {
+        Window_P3_SlidingWindowMaximum solver = new Window_P3_SlidingWindowMaximum();
+        int[] nums = {1, 3, -1, -3, 5, 3, 6, 7};
+        System.out.println("Deque Max: " + Arrays.toString(solver.maxSlidingWindowDeque(nums, 3)));
+        System.out.println("Block DP:  " + Arrays.toString(solver.maxSlidingWindowBlockDP(nums, 3)));
+        System.out.println("Deque Min: " + Arrays.toString(solver.minSlidingWindowDeque(nums, 3)));
     }
 }
