@@ -21,6 +21,7 @@ public class Window_P5_TrappingRainWater {
         return trapTwoPointers(height);
     }
 
+    // Approach 1: Shorter side guarantees water level at that pointer without knowing full opposite side
     public int trapTwoPointers(int[] height) {
         int left = 0;
         int right = height.length - 1;
@@ -42,6 +43,7 @@ public class Window_P5_TrappingRainWater {
         return water;
     }
 
+    // Approach 2: Explicit vertical column water = min(leftMax[i], rightMax[i]) - height[i]
     public int trapPrefixSuffix(int[] height) {
         int n = height.length;
         int[] leftMax = new int[n];
@@ -64,6 +66,7 @@ public class Window_P5_TrappingRainWater {
         return water;
     }
 
+    // Approach 3: Horizontal water pooling between left wall (stack.peek) and right wall (i)
     public int trapMonotonicStack(int[] height) {
         Deque<Integer> stack = new ArrayDeque<>();
         int water = 0;
