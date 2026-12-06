@@ -11,3 +11,16 @@ A structured collection of 5 foundational binary search and priority queue probl
 | **P3** | [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | [`SearchHeap_P3_KthLargestElementInArray.java`](./SearchHeap_P3_KthLargestElementInArray/SearchHeap_P3_KthLargestElementInArray.java) | Min-Heap, 3-Way Quickselect, Counting | $O(N \log K)$ / $O(N)$ | $O(K)$ / $O(1)$ |
 | **P4** | [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | [`SearchHeap_P4_FindMedianFromDataStream.java`](./SearchHeap_P4_FindMedianFromDataStream/SearchHeap_P4_FindMedianFromDataStream.java) | Dual Heap, TreeMap Frequency | $O(\log N)$ add / $O(1)$ query | $O(N)$ |
 | **P5** | [23. Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | [`SearchHeap_P5_MergeKSortedLists.java`](./SearchHeap_P5_MergeKSortedLists/SearchHeap_P5_MergeKSortedLists.java) | K-Way Min-Heap, Divide & Conquer | $O(N \log K)$ | $O(K)$ / $O(1)$ |
+
+## Pattern Breakdown & Study Notes
+
+1. **Sorted-Half Identification (LC 33)**:
+   - At every midpoint in a rotated array without duplicates, either `[left..mid]` or `[mid..right]` is strictly sorted; compare `target` against that sorted range to discard half the search space.
+2. **Symmetric Cut Partitioning (LC 4)**:
+   - Binary search the cut index `i` on the shorter array so `i + j = (m + n + 1) / 2` and verify `max(left) <= min(right)`.
+3. **Top-K Heap vs 3-Way Quickselect (LC 215)**:
+   - Use a size-$K$ Min-Heap for streaming inputs and 3-way Dutch National Flag Quickselect for linear expected time on static arrays with duplicates.
+4. **Balanced Two-Heap Ordering (LC 295)**:
+   - Always pass incoming values through `lowerMaxHeap` into `upperMinHeap`, then rebalance sizes so `lowerMaxHeap.size() >= upperMinHeap.size()`.
+5. **Pairwise Interval Doubling (LC 23)**:
+   - Pairing lists at step `interval *= 2` achieves the same $O(N \log K)$ bound as a Min-Heap without heap allocation overhead.
