@@ -87,8 +87,9 @@ public class SearchHeap_P2_MedianOfTwoSortedArrays {
 
     public static void main(String[] args) {
         SearchHeap_P2_MedianOfTwoSortedArrays solver = new SearchHeap_P2_MedianOfTwoSortedArrays();
-        System.out.println("Binary Odd:  " + solver.findMedianBinaryPartition(new int[]{1, 3}, new int[]{2}));
-        System.out.println("Binary Even: " + solver.findMedianBinaryPartition(new int[]{1, 2}, new int[]{3, 4}));
-        System.out.println("TwoPointer:  " + solver.findMedianTwoPointer(new int[]{1, 2}, new int[]{3, 4}));
+        System.out.println("Test 1 Binary Odd:  " + solver.findMedianBinaryPartition(new int[]{1, 3}, new int[]{2}));
+        System.out.println("Test 2 Binary Even: " + solver.findMedianBinaryPartition(new int[]{1, 2}, new int[]{3, 4}));
+        System.out.println("Test 3 TwoPointer:  " + solver.findMedianTwoPointer(new int[]{1, 2}, new int[]{3, 4}));
+        System.out.println("Test 4 Kth(3):      " + solver.findKthSmallest(new int[]{1, 3}, 0, new int[]{2, 4}, 0, 3));
     }
 }
