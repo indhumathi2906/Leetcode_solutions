@@ -22,5 +22,21 @@ public class SearchHeap_P4_FindMedianFromDataStream {
             lowerMaxHeap = new PriorityQueue<>(Collections.reverseOrder());
             upperMinHeap = new PriorityQueue<>();
         }
+
+        public void addNum(int num) {
+            lowerMaxHeap.offer(num);
+            upperMinHeap.offer(lowerMaxHeap.poll());
+            if (lowerMaxHeap.size() < upperMinHeap.size()) {
+                lowerMaxHeap.offer(upperMinHeap.poll());
+            }
+        }
+
+        public double findMedian() {
+            if (lowerMaxHeap.isEmpty()) return 0.0;
+            if (lowerMaxHeap.size() > upperMinHeap.size()) {
+                return lowerMaxHeap.peek();
+            }
+            return (lowerMaxHeap.peek() + upperMinHeap.peek()) / 2.0;
+        }
     }
 }
