@@ -93,5 +93,8 @@ public class SearchHeap_P4_FindMedianFromDataStream {
             System.out.println("Added " + num + " -> DualHeap: " + finder.findMedian()
                     + ", TreeMap: " + freqFinder.findMedian());
         }
+        System.out.println("Stream Size: " + finder.size());
+        finder.clear();
+        System.out.println("After Clear: " + finder.findMedian());
     }
 }
