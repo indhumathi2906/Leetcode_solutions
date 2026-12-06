@@ -1,7 +1,9 @@
 package SearchHeap_P4_FindMedianFromDataStream;
 
 import java.util.Collections;
+import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.TreeMap;
 
 /**
  * LeetCode 295: Find Median from Data Stream
@@ -37,6 +39,34 @@ public class SearchHeap_P4_FindMedianFromDataStream {
                 return lowerMaxHeap.peek();
             }
             return (lowerMaxHeap.peek() + upperMinHeap.peek()) / 2.0;
+        }
+    }
+
+    public static class FrequencyMedianFinder {
+        private final TreeMap<Integer, Integer> counts = new TreeMap<>();
+        private int total = 0;
+
+        public void addNum(int num) {
+            counts.put(num, counts.getOrDefault(num, 0) + 1);
+            total++;
+        }
+
+        public double findMedian() {
+            if (total == 0) return 0.0;
+            int leftTarget = (total + 1) / 2;
+            int rightTarget = (total + 2) / 2;
+            int seen = 0;
+            int leftVal = 0, rightVal = 0;
+            for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
+                int prevSeen = seen;
+                seen += entry.getValue();
+                if (prevSeen < leftTarget && seen >= leftTarget) leftVal = entry.getKey();
+                if (prevSeen < rightTarget && seen >= rightTarget) {
+                    rightVal = entry.getKey();
+                    break;
+                }
+            }
+            return (leftVal + rightVal) / 2.0;
         }
     }
 }
