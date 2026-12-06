@@ -78,4 +78,17 @@ public class SearchHeap_P4_FindMedianFromDataStream {
             return (leftVal + rightVal) / 2.0;
         }
     }
+
+    public static void main(String[] args) {
+        MedianFinder finder = new MedianFinder();
+        FrequencyMedianFinder freqFinder = new FrequencyMedianFinder();
+        int[] stream = {5, 15, 1, 3, 2, 8};
+
+        for (int num : stream) {
+            finder.addNum(num);
+            freqFinder.addNum(num);
+            System.out.println("Added " + num + " -> DualHeap: " + finder.findMedian()
+                    + ", TreeMap: " + freqFinder.findMedian());
+        }
+    }
 }
