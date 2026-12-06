@@ -50,4 +50,21 @@ public class SearchHeap_P2_MedianOfTwoSortedArrays {
         }
         return 0.0;
     }
+
+    public double findMedianTwoPointer(int[] nums1, int[] nums2) {
+        int m = nums1.length, n = nums2.length;
+        int total = m + n;
+        int p1 = 0, p2 = 0;
+        int prev = 0, curr = 0;
+
+        for (int step = 0; step <= total / 2; step++) {
+            prev = curr;
+            if (p1 < m && (p2 >= n || nums1[p1] <= nums2[p2])) {
+                curr = nums1[p1++];
+            } else {
+                curr = nums2[p2++];
+            }
+        }
+        return total % 2 == 0 ? (prev + curr) / 2.0 : curr;
+    }
 }
