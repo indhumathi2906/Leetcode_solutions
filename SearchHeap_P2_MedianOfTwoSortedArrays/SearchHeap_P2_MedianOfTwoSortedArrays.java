@@ -67,4 +67,18 @@ public class SearchHeap_P2_MedianOfTwoSortedArrays {
         }
         return total % 2 == 0 ? (prev + curr) / 2.0 : curr;
     }
+
+    public int findKthSmallest(int[] a, int startA, int[] b, int startB, int k) {
+        if (startA >= a.length) return b[startB + k - 1];
+        if (startB >= b.length) return a[startA + k - 1];
+        if (k == 1) return Math.min(a[startA], b[startB]);
+
+        int midA = (startA + k / 2 - 1 < a.length) ? a[startA + k / 2 - 1] : Integer.MAX_VALUE;
+        int midB = (startB + k / 2 - 1 < b.length) ? b[startB + k / 2 - 1] : Integer.MAX_VALUE;
+
+        if (midA < midB) {
+            return findKthSmallest(a, startA + k / 2, b, startB, k - k / 2);
+        }
+        return findKthSmallest(a, startA, b, startB + k / 2, k - k / 2);
+    }
 }
