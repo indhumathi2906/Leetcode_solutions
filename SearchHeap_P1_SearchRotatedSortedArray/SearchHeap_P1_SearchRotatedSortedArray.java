@@ -94,4 +94,12 @@ public class SearchHeap_P1_SearchRotatedSortedArray {
         }
         return false;
     }
+
+    public static void main(String[] args) {
+        SearchHeap_P1_SearchRotatedSortedArray solver = new SearchHeap_P1_SearchRotatedSortedArray();
+        int[] rotated = {4, 5, 6, 7, 0, 1, 2};
+        System.out.println("One-Pass (0):   " + solver.searchOnePass(rotated, 0));
+        System.out.println("Pivot-Find (3): " + solver.searchWithPivot(rotated, 3));
+        System.out.println("Duplicates (0): " + solver.searchWithDuplicates(new int[]{2, 5, 6, 0, 0, 1, 2}, 0));
+    }
 }
