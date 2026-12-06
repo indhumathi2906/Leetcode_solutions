@@ -83,4 +83,12 @@ public class SearchHeap_P3_KthLargestElementInArray {
         }
         return -1;
     }
+
+    public static void main(String[] args) {
+        SearchHeap_P3_KthLargestElementInArray solver = new SearchHeap_P3_KthLargestElementInArray();
+        int[] nums = {3, 2, 3, 1, 2, 4, 5, 5, 6};
+        System.out.println("MinHeap (4th):     " + solver.findKthLargestMinHeap(nums, 4));
+        System.out.println("Quickselect (4th): " + solver.findKthLargestQuickselect(nums, 4));
+        System.out.println("Counting (4th):    " + solver.findKthLargestCounting(nums, 4));
+    }
 }
