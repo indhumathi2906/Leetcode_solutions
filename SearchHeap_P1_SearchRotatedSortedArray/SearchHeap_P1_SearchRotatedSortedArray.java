@@ -18,6 +18,7 @@ public class SearchHeap_P1_SearchRotatedSortedArray {
         return searchOnePass(nums, target);
     }
 
+    // Approach 1: At least one half around mid is strictly sorted; check if target lies within it
     public int searchOnePass(int[] nums, int target) {
         int left = 0;
         int right = nums.length - 1;
@@ -27,12 +28,14 @@ public class SearchHeap_P1_SearchRotatedSortedArray {
             if (nums[mid] == target) return mid;
 
             if (nums[left] <= nums[mid]) {
+                // Left half [left..mid] is sorted
                 if (target >= nums[left] && target < nums[mid]) {
                     right = mid - 1;
                 } else {
                     left = mid + 1;
                 }
             } else {
+                // Right half [mid..right] is sorted
                 if (target > nums[mid] && target <= nums[right]) {
                     left = mid + 1;
                 } else {
@@ -43,6 +46,7 @@ public class SearchHeap_P1_SearchRotatedSortedArray {
         return -1;
     }
 
+    // Approach 2: Locate minimum element pivot first, then run standard binary search on one segment
     public int searchWithPivot(int[] nums, int target) {
         int n = nums.length;
         int pivot = findMinIndex(nums);
