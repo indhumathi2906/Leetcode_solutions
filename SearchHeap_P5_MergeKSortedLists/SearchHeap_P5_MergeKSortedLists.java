@@ -24,4 +24,15 @@ public class SearchHeap_P5_MergeKSortedLists {
             this.next = next;
         }
     }
+
+    public ListNode mergeKLists(ListNode[] lists) {
+        if (lists == null || lists.length == 0) {
+            return null;
+        }
+        return mergeKListsHeap(lists);
+    }
+
+    public ListNode mergeKListsHeap(ListNode[] lists) {
+        return null;
+    }
 }
