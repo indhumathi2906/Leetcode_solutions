@@ -1,5 +1,14 @@
 package SearchHeap_P5_MergeKSortedLists;
 
+/**
+ * LeetCode 23: Merge k Sorted Lists
+ *
+ * You are given an array of k linked-lists, each sorted in ascending order.
+ * Merge all the linked-lists into one sorted linked-list and return its head.
+ *
+ * Time Complexity: O(N log K)
+ * Space Complexity: O(K) heap / O(1) iterative divide-and-conquer
+ */
 public class SearchHeap_P5_MergeKSortedLists {
 
     public static class ListNode {
