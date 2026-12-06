@@ -106,4 +106,12 @@ public class SearchHeap_P5_MergeKSortedLists {
         }
         return res;
     }
+
+    public static void main(String[] args) {
+        SearchHeap_P5_MergeKSortedLists solver = new SearchHeap_P5_MergeKSortedLists();
+        ListNode[] lists1 = {fromArray(1, 4, 5), fromArray(1, 3, 4), fromArray(2, 6)};
+        ListNode[] lists2 = {fromArray(1, 4, 5), fromArray(1, 3, 4), fromArray(2, 6)};
+        System.out.println("Heap Merge:    " + toList(solver.mergeKListsHeap(lists1)));
+        System.out.println("DivideConquer: " + toList(solver.mergeKListsDivideConquer(lists2)));
+    }
 }
