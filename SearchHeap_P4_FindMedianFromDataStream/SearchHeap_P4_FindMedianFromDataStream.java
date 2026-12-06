@@ -40,6 +40,15 @@ public class SearchHeap_P4_FindMedianFromDataStream {
             }
             return (lowerMaxHeap.peek() + upperMinHeap.peek()) / 2.0;
         }
+
+        public int size() {
+            return lowerMaxHeap.size() + upperMinHeap.size();
+        }
+
+        public void clear() {
+            lowerMaxHeap.clear();
+            upperMinHeap.clear();
+        }
     }
 
     public static class FrequencyMedianFinder {
