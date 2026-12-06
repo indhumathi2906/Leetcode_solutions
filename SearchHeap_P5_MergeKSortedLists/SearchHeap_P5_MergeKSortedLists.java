@@ -1,5 +1,8 @@
 package SearchHeap_P5_MergeKSortedLists;
 
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
 /**
  * LeetCode 23: Merge k Sorted Lists
  *
@@ -33,6 +36,23 @@ public class SearchHeap_P5_MergeKSortedLists {
     }
 
     public ListNode mergeKListsHeap(ListNode[] lists) {
-        return null;
+        PriorityQueue<ListNode> minHeap = new PriorityQueue<>(Comparator.comparingInt(a -> a.val));
+        for (ListNode head : lists) {
+            if (head != null) {
+                minHeap.offer(head);
+            }
+        }
+
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        while (!minHeap.isEmpty()) {
+            ListNode smallest = minHeap.poll();
+            tail.next = smallest;
+            tail = tail.next;
+            if (smallest.next != null) {
+                minHeap.offer(smallest.next);
+            }
+        }
+        return dummy.next;
     }
 }
