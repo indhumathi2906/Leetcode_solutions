@@ -1,6 +1,8 @@
 package SearchHeap_P5_MergeKSortedLists;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.PriorityQueue;
 
 /**
@@ -84,5 +86,24 @@ public class SearchHeap_P5_MergeKSortedLists {
         }
         tail.next = (l1 != null) ? l1 : l2;
         return dummy.next;
+    }
+
+    public static ListNode fromArray(int... vals) {
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        for (int v : vals) {
+            tail.next = new ListNode(v);
+            tail = tail.next;
+        }
+        return dummy.next;
+    }
+
+    public static List<Integer> toList(ListNode head) {
+        List<Integer> res = new ArrayList<>();
+        while (head != null) {
+            res.add(head.val);
+            head = head.next;
+        }
+        return res;
     }
 }
