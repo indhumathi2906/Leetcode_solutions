@@ -37,7 +37,23 @@ A structured collection of 5 classic Tree and BST problems in Java, each built a
 A structured collection of 5 classic Sliding Window and Two Pointers problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Binary Search & Heap Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Binary Search and Heap problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **SearchHeap P1** | [33. Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | [`SearchHeap_P1_SearchRotatedSortedArray/SearchHeap_P1_SearchRotatedSortedArray.java`](./SearchHeap_P1_SearchRotatedSortedArray/SearchHeap_P1_SearchRotatedSortedArray.java) | One-Pass Binary Search, Pivot Find, Duplicates |
+| **SearchHeap P2** | [4. Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | [`SearchHeap_P2_MedianOfTwoSortedArrays/SearchHeap_P2_MedianOfTwoSortedArrays.java`](./SearchHeap_P2_MedianOfTwoSortedArrays/SearchHeap_P2_MedianOfTwoSortedArrays.java) | Binary Partition, Two-Pointer, Kth Search |
+| **SearchHeap P3** | [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | [`SearchHeap_P3_KthLargestElementInArray/SearchHeap_P3_KthLargestElementInArray.java`](./SearchHeap_P3_KthLargestElementInArray/SearchHeap_P3_KthLargestElementInArray.java) | Min-Heap, 3-Way Quickselect, Counting Sort |
+| **SearchHeap P4** | [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | [`SearchHeap_P4_FindMedianFromDataStream/SearchHeap_P4_FindMedianFromDataStream.java`](./SearchHeap_P4_FindMedianFromDataStream/SearchHeap_P4_FindMedianFromDataStream.java) | Dual Heap, TreeMap Frequency Tracker |
+| **SearchHeap P5** | [23. Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | [`SearchHeap_P5_MergeKSortedLists/SearchHeap_P5_MergeKSortedLists.java`](./SearchHeap_P5_MergeKSortedLists/SearchHeap_P5_MergeKSortedLists.java) | Min-Heap K-Way, Bottom-Up Divide & Conquer |
+
+- **Combined Master Java File:** [`BinarySearch_Heap_Solutions.java`](./BinarySearch_Heap_Solutions.java)
+- **Full Documentation & Guide:** [`BinarySearch_Heap_Collection.md`](./BinarySearch_Heap_Collection.md)
+
+---|---|---|---|
 | **Window P1** | [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | [`Window_P1_LongestSubstringWithoutRepeating/Window_P1_LongestSubstringWithoutRepeating.java`](./Window_P1_LongestSubstringWithoutRepeating/Window_P1_LongestSubstringWithoutRepeating.java) | HashMap Jump, ASCII Array, HashSet |
 | **Window P2** | [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | [`Window_P2_MinimumWindowSubstring/Window_P2_MinimumWindowSubstring.java`](./Window_P2_MinimumWindowSubstring/Window_P2_MinimumWindowSubstring.java) | ASCII Deficit, Filtered Window |
 | **Window P3** | [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | [`Window_P3_SlidingWindowMaximum/Window_P3_SlidingWindowMaximum.java`](./Window_P3_SlidingWindowMaximum/Window_P3_SlidingWindowMaximum.java) | Monotonic Deque, Block DP, Min Variant |
