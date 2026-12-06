@@ -10,4 +10,15 @@ package SearchHeap_P1_SearchRotatedSortedArray;
  * Space Complexity: O(1)
  */
 public class SearchHeap_P1_SearchRotatedSortedArray {
+
+    public int search(int[] nums, int target) {
+        if (nums == null || nums.length == 0) {
+            return -1;
+        }
+        return searchOnePass(nums, target);
+    }
+
+    public int searchOnePass(int[] nums, int target) {
+        return -1;
+    }
 }
