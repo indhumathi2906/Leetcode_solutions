@@ -10,4 +10,15 @@ package SearchHeap_P3_KthLargestElementInArray;
  * Space Complexity: O(K) heap / O(1) Quickselect
  */
 public class SearchHeap_P3_KthLargestElementInArray {
+
+    public int findKthLargest(int[] nums, int k) {
+        if (nums == null || k <= 0 || k > nums.length) {
+            throw new IllegalArgumentException("Invalid array or k");
+        }
+        return findKthLargestMinHeap(nums, k);
+    }
+
+    public int findKthLargestMinHeap(int[] nums, int k) {
+        return 0;
+    }
 }
