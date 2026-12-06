@@ -1,5 +1,7 @@
 package SearchHeap_P3_KthLargestElementInArray;
 
+import java.util.PriorityQueue;
+
 /**
  * LeetCode 215: Kth Largest Element in an Array
  *
@@ -19,6 +21,13 @@ public class SearchHeap_P3_KthLargestElementInArray {
     }
 
     public int findKthLargestMinHeap(int[] nums, int k) {
-        return 0;
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for (int num : nums) {
+            minHeap.offer(num);
+            if (minHeap.size() > k) {
+                minHeap.poll();
+            }
+        }
+        return minHeap.peek();
     }
 }
