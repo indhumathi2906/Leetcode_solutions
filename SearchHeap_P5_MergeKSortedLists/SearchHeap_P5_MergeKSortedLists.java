@@ -37,6 +37,7 @@ public class SearchHeap_P5_MergeKSortedLists {
         return mergeKListsHeap(lists);
     }
 
+    // Approach 1: Min-heap tracks at most k active heads for O(N log K) total extractions
     public ListNode mergeKListsHeap(ListNode[] lists) {
         PriorityQueue<ListNode> minHeap = new PriorityQueue<>(Comparator.comparingInt(a -> a.val));
         for (ListNode head : lists) {
@@ -58,6 +59,7 @@ public class SearchHeap_P5_MergeKSortedLists {
         return dummy.next;
     }
 
+    // Approach 2: Bottom-up interval doubling merges lists in log(K) rounds with O(1) auxiliary space
     public ListNode mergeKListsDivideConquer(ListNode[] lists) {
         if (lists == null || lists.length == 0) return null;
         ListNode[] work = lists.clone();
