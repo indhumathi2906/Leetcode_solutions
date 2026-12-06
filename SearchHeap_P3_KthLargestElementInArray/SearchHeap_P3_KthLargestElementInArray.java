@@ -1,6 +1,7 @@
 package SearchHeap_P3_KthLargestElementInArray;
 
 import java.util.PriorityQueue;
+import java.util.Random;
 
 /**
  * LeetCode 215: Kth Largest Element in an Array
@@ -12,6 +13,8 @@ import java.util.PriorityQueue;
  * Space Complexity: O(K) heap / O(1) Quickselect
  */
 public class SearchHeap_P3_KthLargestElementInArray {
+
+    private static final Random RANDOM = new Random(42);
 
     public int findKthLargest(int[] nums, int k) {
         if (nums == null || k <= 0 || k > nums.length) {
@@ -29,5 +32,35 @@ public class SearchHeap_P3_KthLargestElementInArray {
             }
         }
         return minHeap.peek();
+    }
+
+    public int findKthLargestQuickselect(int[] nums, int k) {
+        int[] copy = nums.clone();
+        int targetIdx = copy.length - k;
+        int left = 0, right = copy.length - 1;
+
+        while (left <= right) {
+            int pivot = copy[left + RANDOM.nextInt(right - left + 1)];
+            int lt = left, i = left, gt = right;
+            while (i <= gt) {
+                if (copy[i] < pivot) {
+                    swap(copy, lt++, i++);
+                } else if (copy[i] > pivot) {
+                    swap(copy, i, gt--);
+                } else {
+                    i++;
+                }
+            }
+            if (targetIdx < lt) right = lt - 1;
+            else if (targetIdx > gt) left = gt + 1;
+            else return copy[targetIdx];
+        }
+        return -1;
+    }
+
+    private void swap(int[] arr, int i, int j) {
+        int tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
     }
 }
