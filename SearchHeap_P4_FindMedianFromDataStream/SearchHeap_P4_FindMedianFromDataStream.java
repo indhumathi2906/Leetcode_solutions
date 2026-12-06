@@ -1,5 +1,8 @@
 package SearchHeap_P4_FindMedianFromDataStream;
 
+import java.util.Collections;
+import java.util.PriorityQueue;
+
 /**
  * LeetCode 295: Find Median from Data Stream
  *
@@ -10,4 +13,14 @@ package SearchHeap_P4_FindMedianFromDataStream;
  * Space Complexity: O(N)
  */
 public class SearchHeap_P4_FindMedianFromDataStream {
+
+    public static class MedianFinder {
+        private final PriorityQueue<Integer> lowerMaxHeap;
+        private final PriorityQueue<Integer> upperMinHeap;
+
+        public MedianFinder() {
+            lowerMaxHeap = new PriorityQueue<>(Collections.reverseOrder());
+            upperMinHeap = new PriorityQueue<>();
+        }
+    }
 }
