@@ -18,6 +18,7 @@ public class SearchHeap_P2_MedianOfTwoSortedArrays {
         return findMedianBinaryPartition(nums1, nums2);
     }
 
+    // Approach 1: Binary search cut index i on smaller array so left half has (m+n+1)/2 items
     public double findMedianBinaryPartition(int[] nums1, int[] nums2) {
         if (nums1.length > nums2.length) {
             return findMedianBinaryPartition(nums2, nums1);
@@ -37,6 +38,7 @@ public class SearchHeap_P2_MedianOfTwoSortedArrays {
             int leftB = (j == 0) ? Integer.MIN_VALUE : nums2[j - 1];
             int rightB = (j == n) ? Integer.MAX_VALUE : nums2[j];
 
+            // Valid partition holds iff max(left) <= min(right) across both arrays
             if (leftA <= rightB && leftB <= rightA) {
                 if ((m + n) % 2 == 0) {
                     return (Math.max(leftA, leftB) + Math.min(rightA, rightB)) / 2.0;
@@ -51,6 +53,7 @@ public class SearchHeap_P2_MedianOfTwoSortedArrays {
         return 0.0;
     }
 
+    // Approach 2: Linear two-pointer walk tracking only last two elements for O(1) space
     public double findMedianTwoPointer(int[] nums1, int[] nums2) {
         int m = nums1.length, n = nums2.length;
         int total = m + n;
