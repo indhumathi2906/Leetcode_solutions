@@ -1,4 +1,13 @@
 package SearchHeap_P3_KthLargestElementInArray;
 
+/**
+ * LeetCode 215: Kth Largest Element in an Array
+ *
+ * Given an integer array nums and an integer k, return the kth largest element
+ * in the array without sorting the entire input.
+ *
+ * Time Complexity: O(N log K) heap / O(N) average Quickselect
+ * Space Complexity: O(K) heap / O(1) Quickselect
+ */
 public class SearchHeap_P3_KthLargestElementInArray {
 }
