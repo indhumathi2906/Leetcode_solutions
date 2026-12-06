@@ -16,6 +16,7 @@ import java.util.TreeMap;
  */
 public class SearchHeap_P4_FindMedianFromDataStream {
 
+    // Approach 1: Maintain lowerMaxHeap.size() == upperMinHeap.size() or +1, and max(lower) <= min(upper)
     public static class MedianFinder {
         private final PriorityQueue<Integer> lowerMaxHeap;
         private final PriorityQueue<Integer> upperMinHeap;
@@ -26,6 +27,7 @@ public class SearchHeap_P4_FindMedianFromDataStream {
         }
 
         public void addNum(int num) {
+            // Route through lowerMaxHeap then upperMinHeap to preserve ordering invariant
             lowerMaxHeap.offer(num);
             upperMinHeap.offer(lowerMaxHeap.poll());
             if (lowerMaxHeap.size() < upperMinHeap.size()) {
@@ -51,6 +53,7 @@ public class SearchHeap_P4_FindMedianFromDataStream {
         }
     }
 
+    // Approach 2: Ordered frequency map optimizes memory when stream values have many duplicates
     public static class FrequencyMedianFinder {
         private final TreeMap<Integer, Integer> counts = new TreeMap<>();
         private int total = 0;
