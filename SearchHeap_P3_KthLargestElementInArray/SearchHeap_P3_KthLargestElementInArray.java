@@ -23,6 +23,7 @@ public class SearchHeap_P3_KthLargestElementInArray {
         return findKthLargestMinHeap(nums, k);
     }
 
+    // Approach 1: Maintain the k largest elements seen so far; root is the kth largest
     public int findKthLargestMinHeap(int[] nums, int k) {
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
         for (int num : nums) {
@@ -34,6 +35,7 @@ public class SearchHeap_P3_KthLargestElementInArray {
         return minHeap.peek();
     }
 
+    // Approach 2: Three-way partition prevents quadratic degradation when duplicates dominate
     public int findKthLargestQuickselect(int[] nums, int k) {
         int[] copy = nums.clone();
         int targetIdx = copy.length - k;
@@ -64,6 +66,7 @@ public class SearchHeap_P3_KthLargestElementInArray {
         arr[j] = tmp;
     }
 
+    // Approach 3: Value-bucket frequency scan in linear time for bounded integer ranges
     public int findKthLargestCounting(int[] nums, int k) {
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         for (int num : nums) {
