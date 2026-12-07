@@ -1,5 +1,8 @@
 package Backtrack_P2_CombinationSum;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * LeetCode 39: Combination Sum
  *
@@ -10,4 +13,15 @@ package Backtrack_P2_CombinationSum;
  * Space Complexity: O(T/M) recursion depth
  */
 public class Backtrack_P2_CombinationSum {
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        if (candidates == null || candidates.length == 0 || target <= 0) {
+            return new ArrayList<>();
+        }
+        return combinationSumSorted(candidates, target);
+    }
+
+    public List<List<Integer>> combinationSumSorted(int[] candidates, int target) {
+        return new ArrayList<>();
+    }
 }
