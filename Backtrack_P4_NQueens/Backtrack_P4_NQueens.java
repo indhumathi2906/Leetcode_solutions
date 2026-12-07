@@ -22,6 +22,7 @@ public class Backtrack_P4_NQueens {
         return solveNQueensArrays(n);
     }
 
+    // Approach 1: Constant-time attack checks using column, (row - col + n), and (row + col) arrays
     public List<List<String>> solveNQueensArrays(int n) {
         List<List<String>> solutions = new ArrayList<>();
         char[][] board = new char[n][n];
@@ -62,6 +63,7 @@ public class Backtrack_P4_NQueens {
         return rows;
     }
 
+    // Approach 2: Bitwise masks shift main/anti diagonal attacks left/right per row
     public int totalNQueensBitmask(int n) {
         if (n <= 0) return 0;
         return countBitmask(0, (1 << n) - 1, 0, 0, 0);
@@ -72,7 +74,7 @@ public class Backtrack_P4_NQueens {
         int count = 0;
         int available = allColsMask & ~(cols | diag1 | diag2);
         while (available != 0) {
-            int bit = available & -available;
+            int bit = available & -available; // Isolate lowest-set available column bit
             available -= bit;
             count += countBitmask(row + 1, allColsMask, cols | bit, (diag1 | bit) << 1, (diag2 | bit) >> 1);
         }
