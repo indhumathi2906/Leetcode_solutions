@@ -1,5 +1,8 @@
 package Backtrack_P5_WordSearch;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * LeetCode 79: Word Search
  *
@@ -72,6 +75,37 @@ public class Backtrack_P5_WordSearch {
                 return true;
             }
         }
+        board[r][c] = original;
+        return false;
+    }
+
+    public List<String> findWordPath(char[][] board, String word) {
+        List<String> path = new ArrayList<>();
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                if (traceDfs(board, word, r, c, 0, path)) {
+                    return path;
+                }
+            }
+        }
+        return path;
+    }
+
+    private boolean traceDfs(char[][] board, String word, int r, int c, int idx, List<String> path) {
+        if (idx == word.length()) return true;
+        if (r < 0 || r >= board.length || c < 0 || c >= board[0].length || board[r][c] != word.charAt(idx)) {
+            return false;
+        }
+        char original = board[r][c];
+        board[r][c] = '#';
+        path.add("(" + r + "," + c + ")");
+        for (int[] dir : DIRECTIONS) {
+            if (traceDfs(board, word, r + dir[0], c + dir[1], idx + 1, path)) {
+                board[r][c] = original;
+                return true;
+            }
+        }
+        path.remove(path.size() - 1);
         board[r][c] = original;
         return false;
     }
