@@ -57,4 +57,50 @@ public class Backtracking_Solutions {
             cur.remove(cur.size() - 1); used[i] = false;
         }
     }
+
+    // 4. LeetCode 51: N-Queens
+    public static int totalNQueens(int n) {
+        return countQueens((1 << n) - 1, 0, 0, 0);
+    }
+
+    private static int countQueens(int allMask, int cols, int d1, int d2) {
+        if (cols == allMask) return 1;
+        int count = 0, avail = allMask & ~(cols | d1 | d2);
+        while (avail != 0) {
+            int bit = avail & -avail;
+            avail -= bit;
+            count += countQueens(allMask, cols | bit, (d1 | bit) << 1, (d2 | bit) >> 1);
+        }
+        return count;
+    }
+
+    // 5. LeetCode 79: Word Search
+    public static boolean exist(char[][] board, String word) {
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                if (wordDfs(board, word, r, c, 0)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean wordDfs(char[][] board, String word, int r, int c, int idx) {
+        if (idx == word.length()) return true;
+        if (r < 0 || r >= board.length || c < 0 || c >= board[0].length || board[r][c] != word.charAt(idx)) return false;
+        char ch = board[r][c];
+        board[r][c] = '#';
+        boolean ok = wordDfs(board, word, r + 1, c, idx + 1) || wordDfs(board, word, r - 1, c, idx + 1)
+                  || wordDfs(board, word, r, c + 1, idx + 1) || wordDfs(board, word, r, c - 1, idx + 1);
+        board[r][c] = ch;
+        return ok;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("P1 Subsets:         " + subsets(new int[]{1, 2, 3}).size());
+        System.out.println("P2 Combination Sum: " + combinationSum(new int[]{2, 3, 6, 7}, 7));
+        System.out.println("P3 Permutations:    " + permute(new int[]{1, 2, 3}).size());
+        System.out.println("P4 N-Queens (8):    " + totalNQueens(8));
+        char[][] grid = {{'A','B','C','E'},{'S','F','C','S'},{'A','D','E','E'}};
+        System.out.println("P5 Word Search:     " + exist(grid, "ABCCED"));
+    }
 }
