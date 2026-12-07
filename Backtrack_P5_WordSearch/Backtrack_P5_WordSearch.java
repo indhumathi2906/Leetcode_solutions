@@ -18,7 +18,7 @@ public class Backtrack_P5_WordSearch {
             return false;
         }
         if (word.isEmpty()) return true;
-        return existDFS(board, word);
+        return existPruned(board, word);
     }
 
     public boolean existDFS(char[][] board, String word) {
@@ -32,6 +32,30 @@ public class Backtrack_P5_WordSearch {
             }
         }
         return false;
+    }
+
+    public boolean existPruned(char[][] board, String word) {
+        int rows = board.length;
+        int cols = board[0].length;
+        if (word.length() > rows * cols) return false;
+
+        int[] freq = new int[128];
+        for (char[] row : board) {
+            for (char ch : row) freq[ch]++;
+        }
+        for (int i = 0; i < word.length(); i++) {
+            if (--freq[word.charAt(i)] < 0) return false;
+        }
+
+        int[] boardCounts = new int[128];
+        for (char[] row : board) {
+            for (char ch : row) boardCounts[ch]++;
+        }
+        String searchWord = word;
+        if (boardCounts[word.charAt(0)] > boardCounts[word.charAt(word.length() - 1)]) {
+            searchWord = new StringBuilder(word).reverse().toString();
+        }
+        return existDFS(board, searchWord);
     }
 
     private boolean dfs(char[][] board, String word, int r, int c, int idx) {
