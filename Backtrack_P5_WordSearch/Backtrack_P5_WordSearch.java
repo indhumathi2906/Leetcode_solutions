@@ -109,4 +109,16 @@ public class Backtrack_P5_WordSearch {
         board[r][c] = original;
         return false;
     }
+
+    public static void main(String[] args) {
+        Backtrack_P5_WordSearch solver = new Backtrack_P5_WordSearch();
+        char[][] board = {
+            {'A', 'B', 'C', 'E'},
+            {'S', 'F', 'C', 'S'},
+            {'A', 'D', 'E', 'E'}
+        };
+        System.out.println("ABCCED: " + solver.exist(board, "ABCCED"));
+        System.out.println("Path:   " + solver.findWordPath(board, "SEE"));
+        System.out.println("ABCB:   " + solver.exist(board, "ABCB"));
+    }
 }
