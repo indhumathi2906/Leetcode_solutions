@@ -61,4 +61,21 @@ public class Backtrack_P4_NQueens {
         }
         return rows;
     }
+
+    public int totalNQueensBitmask(int n) {
+        if (n <= 0) return 0;
+        return countBitmask(0, (1 << n) - 1, 0, 0, 0);
+    }
+
+    private int countBitmask(int row, int allColsMask, int cols, int diag1, int diag2) {
+        if (cols == allColsMask) return 1;
+        int count = 0;
+        int available = allColsMask & ~(cols | diag1 | diag2);
+        while (available != 0) {
+            int bit = available & -available;
+            available -= bit;
+            count += countBitmask(row + 1, allColsMask, cols | bit, (diag1 | bit) << 1, (diag2 | bit) >> 1);
+        }
+        return count;
+    }
 }
