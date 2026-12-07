@@ -62,4 +62,15 @@ public class Backtrack_P2_CombinationSum {
 
         includeExclude(nums, idx + 1, remaining, current, result);
     }
+
+    public int countCombinations(int[] candidates, int target) {
+        int[] dp = new int[target + 1];
+        dp[0] = 1;
+        for (int coin : candidates) {
+            for (int sum = coin; sum <= target; sum++) {
+                dp[sum] += dp[sum - coin];
+            }
+        }
+        return dp[target];
+    }
 }
