@@ -79,9 +79,11 @@ public class Backtrack_P2_CombinationSum {
 
     public static void main(String[] args) {
         Backtrack_P2_CombinationSum solver = new Backtrack_P2_CombinationSum();
-        int[] candidates = {2, 3, 6, 7};
-        System.out.println("Sorted (7):   " + solver.combinationSumSorted(candidates, 7));
-        System.out.println("Inc/Exc (7):  " + solver.combinationSumIncludeExclude(candidates, 7));
-        System.out.println("Count DP (7): " + solver.countCombinations(candidates, 7));
+        int[] candidates1 = {2, 3, 6, 7};
+        int[] candidates2 = {2, 3, 5};
+        System.out.println("Test 1 Sorted (7):   " + solver.combinationSumSorted(candidates1, 7));
+        System.out.println("Test 1 Inc/Exc (7):  " + solver.combinationSumIncludeExclude(candidates1, 7));
+        System.out.println("Test 1 Count DP (7): " + solver.countCombinations(candidates1, 7));
+        System.out.println("Test 2 Sorted (8):   " + solver.combinationSum(candidates2, 8));
     }
 }
