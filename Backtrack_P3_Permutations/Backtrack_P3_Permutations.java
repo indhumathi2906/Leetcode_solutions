@@ -84,4 +84,12 @@ public class Backtrack_P3_Permutations {
         }
         return result;
     }
+
+    public static void main(String[] args) {
+        Backtrack_P3_Permutations solver = new Backtrack_P3_Permutations();
+        int[] nums = {1, 2, 3};
+        System.out.println("Used-Array: " + solver.permuteUsedArray(nums));
+        System.out.println("In-Place:   " + solver.permuteSwap(nums));
+        System.out.println("Iterative:  " + solver.permuteIterative(nums));
+    }
 }
