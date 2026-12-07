@@ -42,4 +42,24 @@ public class Backtrack_P2_CombinationSum {
             current.remove(current.size() - 1);
         }
     }
+
+    public List<List<Integer>> combinationSumIncludeExclude(int[] candidates, int target) {
+        List<List<Integer>> result = new ArrayList<>();
+        includeExclude(candidates, 0, target, new ArrayList<>(), result);
+        return result;
+    }
+
+    private void includeExclude(int[] nums, int idx, int remaining, List<Integer> current, List<List<Integer>> result) {
+        if (remaining == 0) {
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        if (idx == nums.length || remaining < 0) return;
+
+        current.add(nums[idx]);
+        includeExclude(nums, idx, remaining - nums[idx], current, result);
+        current.remove(current.size() - 1);
+
+        includeExclude(nums, idx + 1, remaining, current, result);
+    }
 }
