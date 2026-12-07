@@ -66,4 +66,12 @@ public class Backtrack_P1_Subsets {
         }
         return result;
     }
+
+    public static void main(String[] args) {
+        Backtrack_P1_Subsets solver = new Backtrack_P1_Subsets();
+        int[] nums = {1, 2, 3};
+        System.out.println("Backtrack: " + solver.subsetsBacktrack(nums));
+        System.out.println("Iterative: " + solver.subsetsIterative(nums));
+        System.out.println("Bitmask:   " + solver.subsetsBitmask(nums));
+    }
 }
