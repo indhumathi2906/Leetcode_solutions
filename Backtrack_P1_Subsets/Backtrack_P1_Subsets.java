@@ -73,8 +73,9 @@ public class Backtrack_P1_Subsets {
     public static void main(String[] args) {
         Backtrack_P1_Subsets solver = new Backtrack_P1_Subsets();
         int[] nums = {1, 2, 3};
-        System.out.println("Backtrack: " + solver.subsetsBacktrack(nums));
-        System.out.println("Iterative: " + solver.subsetsIterative(nums));
-        System.out.println("Bitmask:   " + solver.subsetsBitmask(nums));
+        System.out.println("Test 1 Backtrack: " + solver.subsetsBacktrack(nums));
+        System.out.println("Test 1 Iterative: " + solver.subsetsIterative(nums));
+        System.out.println("Test 1 Bitmask:   " + solver.subsetsBitmask(nums));
+        System.out.println("Test 2 Empty:     " + solver.subsets(new int[0]));
     }
 }
