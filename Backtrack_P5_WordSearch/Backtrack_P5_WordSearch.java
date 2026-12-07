@@ -119,8 +119,8 @@ public class Backtrack_P5_WordSearch {
             {'S', 'F', 'C', 'S'},
             {'A', 'D', 'E', 'E'}
         };
-        System.out.println("ABCCED: " + solver.exist(board, "ABCCED"));
-        System.out.println("Path:   " + solver.findWordPath(board, "SEE"));
-        System.out.println("ABCB:   " + solver.exist(board, "ABCB"));
+        System.out.println("Test 1 ABCCED: " + solver.exist(board, "ABCCED"));
+        System.out.println("Test 2 SEE:    " + solver.findWordPath(board, "SEE"));
+        System.out.println("Test 3 ABCB:   " + solver.exist(board, "ABCB"));
     }
 }
