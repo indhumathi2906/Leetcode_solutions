@@ -78,4 +78,34 @@ public class Backtrack_P4_NQueens {
         }
         return count;
     }
+
+    public List<List<String>> solveNQueensBitmask(int n) {
+        List<List<String>> solutions = new ArrayList<>();
+        if (n <= 0) return solutions;
+        int[] queenCol = new int[n];
+        buildBitmaskSolutions(0, n, (1 << n) - 1, 0, 0, 0, queenCol, solutions);
+        return solutions;
+    }
+
+    private void buildBitmaskSolutions(int row, int n, int allMask, int cols, int d1, int d2,
+                                       int[] queenCol, List<List<String>> solutions) {
+        if (row == n) {
+            List<String> board = new ArrayList<>(n);
+            for (int r = 0; r < n; r++) {
+                char[] chars = new char[n];
+                Arrays.fill(chars, '.');
+                chars[queenCol[r]] = 'Q';
+                board.add(new String(chars));
+            }
+            solutions.add(board);
+            return;
+        }
+        int avail = allMask & ~(cols | d1 | d2);
+        while (avail != 0) {
+            int bit = avail & -avail;
+            avail -= bit;
+            queenCol[row] = Integer.numberOfTrailingZeros(bit);
+            buildBitmaskSolutions(row + 1, n, allMask, cols | bit, (d1 | bit) << 1, (d2 | bit) >> 1, queenCol, solutions);
+        }
+    }
 }
