@@ -113,8 +113,9 @@ public class Backtrack_P4_NQueens {
 
     public static void main(String[] args) {
         Backtrack_P4_NQueens solver = new Backtrack_P4_NQueens();
-        System.out.println("N=4 Arrays:  " + solver.solveNQueensArrays(4));
-        System.out.println("N=4 Bitmask: " + solver.solveNQueensBitmask(4).size());
-        System.out.println("N=8 Count:   " + solver.totalNQueensBitmask(8));
+        System.out.println("Test 1 N=4 Arrays:  " + solver.solveNQueensArrays(4));
+        System.out.println("Test 1 N=4 Bitmask: " + solver.solveNQueensBitmask(4).size());
+        System.out.println("Test 2 N=1:         " + solver.solveNQueens(1));
+        System.out.println("Test 3 N=8 Count:   " + solver.totalNQueensBitmask(8));
     }
 }
