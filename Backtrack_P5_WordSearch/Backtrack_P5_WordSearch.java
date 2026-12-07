@@ -24,6 +24,7 @@ public class Backtrack_P5_WordSearch {
         return existPruned(board, word);
     }
 
+    // Approach 1: Standard DFS marks visited cells temporarily with '#' and restores on backtrack
     public boolean existDFS(char[][] board, String word) {
         int rows = board.length;
         int cols = board[0].length;
@@ -37,6 +38,7 @@ public class Backtrack_P5_WordSearch {
         return false;
     }
 
+    // Approach 2: Reject impossible frequencies early and start DFS from rarer endpoint character
     public boolean existPruned(char[][] board, String word) {
         int rows = board.length;
         int cols = board[0].length;
@@ -68,7 +70,7 @@ public class Backtrack_P5_WordSearch {
         }
 
         char original = board[r][c];
-        board[r][c] = '#';
+        board[r][c] = '#'; // Prevent reusing the same cell within current path
         for (int[] dir : DIRECTIONS) {
             if (dfs(board, word, r + dir[0], c + dir[1], idx + 1)) {
                 board[r][c] = original;
