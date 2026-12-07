@@ -22,6 +22,7 @@ public class Backtrack_P2_CombinationSum {
         return combinationSumSorted(candidates, target);
     }
 
+    // Approach 1: Sort candidates so loop can break early once nums[i] exceeds remaining sum
     public List<List<Integer>> combinationSumSorted(int[] candidates, int target) {
         int[] sorted = candidates.clone();
         Arrays.sort(sorted);
@@ -36,13 +37,15 @@ public class Backtrack_P2_CombinationSum {
             return;
         }
         for (int i = start; i < nums.length; i++) {
-            if (nums[i] > remaining) break;
+            if (nums[i] > remaining) break; // Prune all larger candidates
             current.add(nums[i]);
+            // Pass i (not i + 1) because each candidate may be reused unlimited times
             backtrack(nums, i, remaining - nums[i], current, result);
             current.remove(current.size() - 1);
         }
     }
 
+    // Approach 2: Binary choice per candidate index (reuse current vs advance to idx + 1)
     public List<List<Integer>> combinationSumIncludeExclude(int[] candidates, int target) {
         List<List<Integer>> result = new ArrayList<>();
         includeExclude(candidates, 0, target, new ArrayList<>(), result);
