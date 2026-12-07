@@ -10,4 +10,16 @@ package Backtrack_P5_WordSearch;
  * Space Complexity: O(L) recursion stack
  */
 public class Backtrack_P5_WordSearch {
+
+    public boolean exist(char[][] board, String word) {
+        if (board == null || board.length == 0 || board[0].length == 0 || word == null) {
+            return false;
+        }
+        if (word.isEmpty()) return true;
+        return existDFS(board, word);
+    }
+
+    public boolean existDFS(char[][] board, String word) {
+        return false;
+    }
 }
