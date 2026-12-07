@@ -20,6 +20,7 @@ public class Backtrack_P3_Permutations {
         return permuteUsedArray(nums);
     }
 
+    // Approach 1: Preserve input order by scanning unused elements at each slot
     public List<List<Integer>> permuteUsedArray(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
         backtrackUsed(nums, new boolean[nums.length], new ArrayList<>(), result);
@@ -41,6 +42,7 @@ public class Backtrack_P3_Permutations {
         }
     }
 
+    // Approach 2: Partition array into fixed prefix [0..start-1] and candidate suffix [start..n-1]
     public List<List<Integer>> permuteSwap(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
         int[] arr = nums.clone();
@@ -58,7 +60,7 @@ public class Backtrack_P3_Permutations {
         for (int i = start; i < arr.length; i++) {
             swap(arr, start, i);
             backtrackSwap(arr, start + 1, result);
-            swap(arr, start, i);
+            swap(arr, start, i); // Restore original order before trying next candidate
         }
     }
 
@@ -68,6 +70,7 @@ public class Backtrack_P3_Permutations {
         arr[j] = tmp;
     }
 
+    // Approach 3: Insert each new element into every possible gap of prior permutations
     public List<List<Integer>> permuteIterative(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
         result.add(new ArrayList<>());
