@@ -43,7 +43,23 @@ A structured collection of 5 classic Sliding Window and Two Pointers problems in
 A structured collection of 5 classic Binary Search and Heap problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Backtracking & Recursion Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Backtracking problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **Backtrack P1** | [78. Subsets](https://leetcode.com/problems/subsets/) | [`Backtrack_P1_Subsets/Backtrack_P1_Subsets.java`](./Backtrack_P1_Subsets/Backtrack_P1_Subsets.java) | Recursive DFS, Iterative Cascade, Bitmask |
+| **Backtrack P2** | [39. Combination Sum](https://leetcode.com/problems/combination-sum/) | [`Backtrack_P2_CombinationSum/Backtrack_P2_CombinationSum.java`](./Backtrack_P2_CombinationSum/Backtrack_P2_CombinationSum.java) | Sorted Pruning, Include/Exclude, Count DP |
+| **Backtrack P3** | [46. Permutations](https://leetcode.com/problems/permutations/) | [`Backtrack_P3_Permutations/Backtrack_P3_Permutations.java`](./Backtrack_P3_Permutations/Backtrack_P3_Permutations.java) | Used-Flag DFS, Swap DFS, Iterative Insert |
+| **Backtrack P4** | [51. N-Queens](https://leetcode.com/problems/n-queens/) | [`Backtrack_P4_NQueens/Backtrack_P4_NQueens.java`](./Backtrack_P4_NQueens/Backtrack_P4_NQueens.java) | Diagonal Arrays, Bitmask Solver & Counter |
+| **Backtrack P5** | [79. Word Search](https://leetcode.com/problems/word-search/) | [`Backtrack_P5_WordSearch/Backtrack_P5_WordSearch.java`](./Backtrack_P5_WordSearch/Backtrack_P5_WordSearch.java) | In-Place Grid DFS, Pruned Endpoint Reversal |
+
+- **Combined Master Java File:** [`Backtracking_Solutions.java`](./Backtracking_Solutions.java)
+- **Full Documentation & Guide:** [`Backtracking_Collection.md`](./Backtracking_Collection.md)
+
+---|---|---|---|
 | **SearchHeap P1** | [33. Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | [`SearchHeap_P1_SearchRotatedSortedArray/SearchHeap_P1_SearchRotatedSortedArray.java`](./SearchHeap_P1_SearchRotatedSortedArray/SearchHeap_P1_SearchRotatedSortedArray.java) | One-Pass Binary Search, Pivot Find, Duplicates |
 | **SearchHeap P2** | [4. Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) | [`SearchHeap_P2_MedianOfTwoSortedArrays/SearchHeap_P2_MedianOfTwoSortedArrays.java`](./SearchHeap_P2_MedianOfTwoSortedArrays/SearchHeap_P2_MedianOfTwoSortedArrays.java) | Binary Partition, Two-Pointer, Kth Search |
 | **SearchHeap P3** | [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | [`SearchHeap_P3_KthLargestElementInArray/SearchHeap_P3_KthLargestElementInArray.java`](./SearchHeap_P3_KthLargestElementInArray/SearchHeap_P3_KthLargestElementInArray.java) | Min-Heap, 3-Way Quickselect, Counting Sort |
