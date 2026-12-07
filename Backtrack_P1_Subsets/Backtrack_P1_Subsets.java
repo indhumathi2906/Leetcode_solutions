@@ -23,6 +23,7 @@ public class Backtrack_P1_Subsets {
         return subsetsBacktrack(nums);
     }
 
+    // Approach 1: Every node in the recursion tree represents a valid unique subset
     public List<List<Integer>> subsetsBacktrack(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
         backtrack(nums, 0, new ArrayList<>(), result);
@@ -34,10 +35,11 @@ public class Backtrack_P1_Subsets {
         for (int i = start; i < nums.length; i++) {
             current.add(nums[i]);
             backtrack(nums, i + 1, current, result);
-            current.remove(current.size() - 1);
+            current.remove(current.size() - 1); // Undo choice before exploring next branch
         }
     }
 
+    // Approach 2: Double existing subsets per element without recursion
     public List<List<Integer>> subsetsIterative(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
         result.add(new ArrayList<>());
@@ -52,6 +54,7 @@ public class Backtrack_P1_Subsets {
         return result;
     }
 
+    // Approach 3: Map integers [0, 2^N - 1] bit-by-bit to subset membership
     public List<List<Integer>> subsetsBitmask(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
         int total = 1 << nums.length;
