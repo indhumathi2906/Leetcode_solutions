@@ -90,9 +90,11 @@ public class Backtrack_P3_Permutations {
 
     public static void main(String[] args) {
         Backtrack_P3_Permutations solver = new Backtrack_P3_Permutations();
-        int[] nums = {1, 2, 3};
-        System.out.println("Used-Array: " + solver.permuteUsedArray(nums));
-        System.out.println("In-Place:   " + solver.permuteSwap(nums));
-        System.out.println("Iterative:  " + solver.permuteIterative(nums));
+        int[] nums1 = {1, 2, 3};
+        int[] nums2 = {0, 1};
+        System.out.println("Test 1 Used-Array: " + solver.permuteUsedArray(nums1));
+        System.out.println("Test 1 In-Place:   " + solver.permuteSwap(nums1));
+        System.out.println("Test 1 Iterative:  " + solver.permuteIterative(nums1));
+        System.out.println("Test 2 Pair:       " + solver.permute(nums2));
     }
 }
