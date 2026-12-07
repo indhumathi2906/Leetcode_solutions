@@ -108,4 +108,11 @@ public class Backtrack_P4_NQueens {
             buildBitmaskSolutions(row + 1, n, allMask, cols | bit, (d1 | bit) << 1, (d2 | bit) >> 1, queenCol, solutions);
         }
     }
+
+    public static void main(String[] args) {
+        Backtrack_P4_NQueens solver = new Backtrack_P4_NQueens();
+        System.out.println("N=4 Arrays:  " + solver.solveNQueensArrays(4));
+        System.out.println("N=4 Bitmask: " + solver.solveNQueensBitmask(4).size());
+        System.out.println("N=8 Count:   " + solver.totalNQueensBitmask(8));
+    }
 }
