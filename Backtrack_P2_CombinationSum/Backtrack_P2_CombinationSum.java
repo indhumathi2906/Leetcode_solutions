@@ -1,6 +1,7 @@
 package Backtrack_P2_CombinationSum;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -22,6 +23,23 @@ public class Backtrack_P2_CombinationSum {
     }
 
     public List<List<Integer>> combinationSumSorted(int[] candidates, int target) {
-        return new ArrayList<>();
+        int[] sorted = candidates.clone();
+        Arrays.sort(sorted);
+        List<List<Integer>> result = new ArrayList<>();
+        backtrack(sorted, 0, target, new ArrayList<>(), result);
+        return result;
+    }
+
+    private void backtrack(int[] nums, int start, int remaining, List<Integer> current, List<List<Integer>> result) {
+        if (remaining == 0) {
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        for (int i = start; i < nums.length; i++) {
+            if (nums[i] > remaining) break;
+            current.add(nums[i]);
+            backtrack(nums, i, remaining - nums[i], current, result);
+            current.remove(current.size() - 1);
+        }
     }
 }
