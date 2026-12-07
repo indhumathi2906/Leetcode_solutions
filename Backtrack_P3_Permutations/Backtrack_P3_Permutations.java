@@ -67,4 +67,21 @@ public class Backtrack_P3_Permutations {
         arr[i] = arr[j];
         arr[j] = tmp;
     }
+
+    public List<List<Integer>> permuteIterative(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        result.add(new ArrayList<>());
+        for (int num : nums) {
+            List<List<Integer>> nextLevel = new ArrayList<>();
+            for (List<Integer> perm : result) {
+                for (int pos = 0; pos <= perm.size(); pos++) {
+                    List<Integer> copy = new ArrayList<>(perm);
+                    copy.add(pos, num);
+                    nextLevel.add(copy);
+                }
+            }
+            result = nextLevel;
+        }
+        return result;
+    }
 }
