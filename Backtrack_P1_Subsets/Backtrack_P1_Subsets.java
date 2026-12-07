@@ -1,5 +1,8 @@
 package Backtrack_P1_Subsets;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * LeetCode 78: Subsets
  *
@@ -10,4 +13,17 @@ package Backtrack_P1_Subsets;
  * Space Complexity: O(N) recursion / O(N * 2^N) output
  */
 public class Backtrack_P1_Subsets {
+
+    public List<List<Integer>> subsets(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            List<List<Integer>> empty = new ArrayList<>();
+            empty.add(new ArrayList<>());
+            return empty;
+        }
+        return subsetsBacktrack(nums);
+    }
+
+    public List<List<Integer>> subsetsBacktrack(int[] nums) {
+        return new ArrayList<>();
+    }
 }
