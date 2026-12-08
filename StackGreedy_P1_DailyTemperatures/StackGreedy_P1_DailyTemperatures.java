@@ -35,4 +35,24 @@ public class StackGreedy_P1_DailyTemperatures {
         }
         return answer;
     }
+
+    public int[] dailyTemperaturesOptimized(int[] temperatures) {
+        int n = temperatures.length;
+        int[] answer = new int[n];
+        int hottest = 0;
+
+        for (int currDay = n - 1; currDay >= 0; currDay--) {
+            int currTemp = temperatures[currDay];
+            if (currTemp >= hottest) {
+                hottest = currTemp;
+                continue;
+            }
+            int days = 1;
+            while (temperatures[currDay + days] <= currTemp) {
+                days += answer[currDay + days];
+            }
+            answer[currDay] = days;
+        }
+        return answer;
+    }
 }
