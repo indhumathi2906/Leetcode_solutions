@@ -18,6 +18,7 @@ public class StackGreedy_P5_GasStation {
         return canCompleteGreedy(gas, cost);
     }
 
+    // Approach 1: If starting at startIndex runs dry at i, no station in [startIndex..i] can succeed
     public int canCompleteGreedy(int[] gas, int[] cost) {
         int totalSurplus = 0;
         int currentTank = 0;
@@ -35,6 +36,7 @@ public class StackGreedy_P5_GasStation {
         return totalSurplus >= 0 ? startIndex : -1;
     }
 
+    // Approach 2: Starting immediately after the lowest cumulative fuel valley keeps tank >= 0
     public int canCompleteMinPrefix(int[] gas, int[] cost) {
         int n = gas.length;
         int spare = 0;
