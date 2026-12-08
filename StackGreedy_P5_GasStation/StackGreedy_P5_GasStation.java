@@ -61,4 +61,13 @@ public class StackGreedy_P5_GasStation {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        StackGreedy_P5_GasStation solver = new StackGreedy_P5_GasStation();
+        int[] gas = {1, 2, 3, 4, 5};
+        int[] cost = {3, 4, 5, 1, 2};
+        int start = solver.canCompleteGreedy(gas, cost);
+        System.out.println("Greedy Start:    " + start + " (verified: " + solver.verifyStartIndex(gas, cost, start) + ")");
+        System.out.println("MinPrefix Start: " + solver.canCompleteMinPrefix(gas, cost));
+    }
 }
