@@ -10,4 +10,15 @@ package StackGreedy_P1_DailyTemperatures;
  * Space Complexity: O(N) stack / O(1) backward jump
  */
 public class StackGreedy_P1_DailyTemperatures {
+
+    public int[] dailyTemperatures(int[] temperatures) {
+        if (temperatures == null || temperatures.length == 0) {
+            return new int[0];
+        }
+        return dailyTemperaturesStack(temperatures);
+    }
+
+    public int[] dailyTemperaturesStack(int[] temperatures) {
+        return new int[temperatures.length];
+    }
 }
