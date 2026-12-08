@@ -78,9 +78,11 @@ public class StackGreedy_P1_DailyTemperatures {
 
     public static void main(String[] args) {
         StackGreedy_P1_DailyTemperatures solver = new StackGreedy_P1_DailyTemperatures();
-        int[] temps = {73, 74, 75, 71, 69, 72, 76, 73};
-        System.out.println("Stack:      " + Arrays.toString(solver.dailyTemperaturesStack(temps)));
-        System.out.println("JumpTable:  " + Arrays.toString(solver.dailyTemperaturesOptimized(temps)));
-        System.out.println("ArrayStack: " + Arrays.toString(solver.dailyTemperaturesArrayStack(temps)));
+        int[] temps1 = {73, 74, 75, 71, 69, 72, 76, 73};
+        int[] temps2 = {30, 40, 50, 60};
+        System.out.println("Test 1 Stack:      " + Arrays.toString(solver.dailyTemperaturesStack(temps1)));
+        System.out.println("Test 1 JumpTable:  " + Arrays.toString(solver.dailyTemperaturesOptimized(temps1)));
+        System.out.println("Test 1 ArrayStack: " + Arrays.toString(solver.dailyTemperaturesArrayStack(temps1)));
+        System.out.println("Test 2 Increasing: " + Arrays.toString(solver.dailyTemperatures(temps2)));
     }
 }
