@@ -10,4 +10,15 @@ package StackGreedy_P4_JumpGameII;
  * Space Complexity: O(1) greedy / O(N) DP
  */
 public class StackGreedy_P4_JumpGameII {
+
+    public int jump(int[] nums) {
+        if (nums == null || nums.length <= 1) {
+            return 0;
+        }
+        return jumpGreedyBFS(nums);
+    }
+
+    public int jumpGreedyBFS(int[] nums) {
+        return 0;
+    }
 }
