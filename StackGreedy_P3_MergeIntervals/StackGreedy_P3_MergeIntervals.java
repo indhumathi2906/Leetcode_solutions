@@ -64,4 +64,24 @@ public class StackGreedy_P3_MergeIntervals {
         }
         return res.toArray(new int[res.size()][]);
     }
+
+    public int[][] insertAndMerge(int[][] existingSorted, int[] newInterval) {
+        List<int[]> res = new ArrayList<>();
+        int i = 0, n = existingSorted.length;
+        int[] toInsert = newInterval.clone();
+
+        while (i < n && existingSorted[i][1] < toInsert[0]) {
+            res.add(existingSorted[i++]);
+        }
+        while (i < n && existingSorted[i][0] <= toInsert[1]) {
+            toInsert[0] = Math.min(toInsert[0], existingSorted[i][0]);
+            toInsert[1] = Math.max(toInsert[1], existingSorted[i][1]);
+            i++;
+        }
+        res.add(toInsert);
+        while (i < n) {
+            res.add(existingSorted[i++]);
+        }
+        return res.toArray(new int[res.size()][]);
+    }
 }
