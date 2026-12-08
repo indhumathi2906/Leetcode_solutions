@@ -23,6 +23,7 @@ public class StackGreedy_P3_MergeIntervals {
         return mergeSorted(intervals);
     }
 
+    // Approach 1: Sort intervals by start time and extend current active interval end
     public int[][] mergeSorted(int[][] intervals) {
         int[][] sorted = new int[intervals.length][];
         for (int i = 0; i < intervals.length; i++) sorted[i] = intervals[i].clone();
@@ -43,6 +44,7 @@ public class StackGreedy_P3_MergeIntervals {
         return merged.toArray(new int[merged.size()][]);
     }
 
+    // Approach 2: Separate sorted start/end arrays cut a block whenever next start > current end
     public int[][] mergeTwoArraySweep(int[][] intervals) {
         int n = intervals.length;
         int[] starts = new int[n];
