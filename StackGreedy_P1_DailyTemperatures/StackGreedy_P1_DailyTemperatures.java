@@ -22,6 +22,7 @@ public class StackGreedy_P1_DailyTemperatures {
         return dailyTemperaturesStack(temperatures);
     }
 
+    // Approach 1: Maintain unresolved day indices in strictly non-increasing temperature order
     public int[] dailyTemperaturesStack(int[] temperatures) {
         int n = temperatures.length;
         int[] answer = new int[n];
@@ -37,6 +38,7 @@ public class StackGreedy_P1_DailyTemperatures {
         return answer;
     }
 
+    // Approach 2: Follow precomputed warmer-day offsets backward in O(1) auxiliary space
     public int[] dailyTemperaturesOptimized(int[] temperatures) {
         int n = temperatures.length;
         int[] answer = new int[n];
@@ -45,18 +47,19 @@ public class StackGreedy_P1_DailyTemperatures {
         for (int currDay = n - 1; currDay >= 0; currDay--) {
             int currTemp = temperatures[currDay];
             if (currTemp >= hottest) {
-                hottest = currTemp;
+                hottest = currTemp; // No future day is strictly warmer
                 continue;
             }
             int days = 1;
             while (temperatures[currDay + days] <= currTemp) {
-                days += answer[currDay + days];
+                days += answer[currDay + days]; // Skip directly to next warmer candidate
             }
             answer[currDay] = days;
         }
         return answer;
     }
 
+    // Approach 3: Primitive int[] stack eliminates Integer autoboxing allocations
     public int[] dailyTemperaturesArrayStack(int[] temperatures) {
         int n = temperatures.length;
         int[] answer = new int[n];
