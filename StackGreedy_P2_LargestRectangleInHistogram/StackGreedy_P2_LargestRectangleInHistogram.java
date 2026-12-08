@@ -10,4 +10,15 @@ package StackGreedy_P2_LargestRectangleInHistogram;
  * Space Complexity: O(N)
  */
 public class StackGreedy_P2_LargestRectangleInHistogram {
+
+    public int largestRectangleArea(int[] heights) {
+        if (heights == null || heights.length == 0) {
+            return 0;
+        }
+        return largestRectangleSinglePass(heights);
+    }
+
+    public int largestRectangleSinglePass(int[] heights) {
+        return 0;
+    }
 }
