@@ -66,10 +66,13 @@ public class StackGreedy_P5_GasStation {
 
     public static void main(String[] args) {
         StackGreedy_P5_GasStation solver = new StackGreedy_P5_GasStation();
-        int[] gas = {1, 2, 3, 4, 5};
-        int[] cost = {3, 4, 5, 1, 2};
-        int start = solver.canCompleteGreedy(gas, cost);
-        System.out.println("Greedy Start:    " + start + " (verified: " + solver.verifyStartIndex(gas, cost, start) + ")");
-        System.out.println("MinPrefix Start: " + solver.canCompleteMinPrefix(gas, cost));
+        int[] gas1 = {1, 2, 3, 4, 5};
+        int[] cost1 = {3, 4, 5, 1, 2};
+        int[] gas2 = {2, 3, 4};
+        int[] cost2 = {3, 4, 3};
+        int start = solver.canCompleteGreedy(gas1, cost1);
+        System.out.println("Test 1 Greedy:     " + start + " (verified: " + solver.verifyStartIndex(gas1, cost1, start) + ")");
+        System.out.println("Test 1 MinPrefix:  " + solver.canCompleteMinPrefix(gas1, cost1));
+        System.out.println("Test 2 Impossible: " + solver.canCompleteCircuit(gas2, cost2));
     }
 }
