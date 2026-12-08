@@ -21,6 +21,7 @@ public class StackGreedy_P2_LargestRectangleInHistogram {
         return largestRectangleSinglePass(heights);
     }
 
+    // Approach 1: Append virtual height-0 bar at i == n to flush all remaining stack bars
     public int largestRectangleSinglePass(int[] heights) {
         int n = heights.length;
         Deque<Integer> stack = new ArrayDeque<>();
@@ -30,6 +31,7 @@ public class StackGreedy_P2_LargestRectangleInHistogram {
             int currHeight = (i == n) ? 0 : heights[i];
             while (!stack.isEmpty() && currHeight < heights[stack.peek()]) {
                 int h = heights[stack.pop()];
+                // Bar under popped element is the nearest strictly shorter bar on the left
                 int width = stack.isEmpty() ? i : (i - stack.peek() - 1);
                 maxArea = Math.max(maxArea, h * width);
             }
@@ -38,6 +40,7 @@ public class StackGreedy_P2_LargestRectangleInHistogram {
         return maxArea;
     }
 
+    // Approach 2: Precompute nearest strictly smaller left/right indices via pointer jumping
     public int largestRectangleBoundaryArrays(int[] heights) {
         int n = heights.length;
         int[] lessLeft = new int[n];
