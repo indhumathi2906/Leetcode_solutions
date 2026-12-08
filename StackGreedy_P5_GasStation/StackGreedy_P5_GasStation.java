@@ -50,4 +50,15 @@ public class StackGreedy_P5_GasStation {
         }
         return spare < 0 ? -1 : (minIndex + 1) % n;
     }
+
+    public boolean verifyStartIndex(int[] gas, int[] cost, int start) {
+        if (start < 0 || start >= gas.length) return false;
+        int tank = 0;
+        for (int step = 0; step < gas.length; step++) {
+            int idx = (start + step) % gas.length;
+            tank += gas[idx] - cost[idx];
+            if (tank < 0) return false;
+        }
+        return true;
+    }
 }
