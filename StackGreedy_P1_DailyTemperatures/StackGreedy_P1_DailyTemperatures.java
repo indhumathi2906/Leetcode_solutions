@@ -1,5 +1,8 @@
 package StackGreedy_P1_DailyTemperatures;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * LeetCode 739: Daily Temperatures
  *
@@ -19,6 +22,17 @@ public class StackGreedy_P1_DailyTemperatures {
     }
 
     public int[] dailyTemperaturesStack(int[] temperatures) {
-        return new int[temperatures.length];
+        int n = temperatures.length;
+        int[] answer = new int[n];
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < n; i++) {
+            while (!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {
+                int prevDay = stack.pop();
+                answer[prevDay] = i - prevDay;
+            }
+            stack.push(i);
+        }
+        return answer;
     }
 }
