@@ -86,8 +86,10 @@ public class StackGreedy_P2_LargestRectangleInHistogram {
 
     public static void main(String[] args) {
         StackGreedy_P2_LargestRectangleInHistogram solver = new StackGreedy_P2_LargestRectangleInHistogram();
-        int[] heights = {2, 1, 5, 6, 2, 3};
-        System.out.println("Single-Pass Stack: " + solver.largestRectangleSinglePass(heights));
-        System.out.println("Boundary Arrays:   " + solver.largestRectangleBoundaryArrays(heights));
+        int[] heights1 = {2, 1, 5, 6, 2, 3};
+        int[] heights2 = {2, 4};
+        System.out.println("Test 1 Single-Pass: " + solver.largestRectangleSinglePass(heights1));
+        System.out.println("Test 1 Boundary:    " + solver.largestRectangleBoundaryArrays(heights1));
+        System.out.println("Test 2 Pair:        " + solver.largestRectangleArea(heights2));
     }
 }
