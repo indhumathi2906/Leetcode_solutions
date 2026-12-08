@@ -67,4 +67,17 @@ public class StackGreedy_P2_LargestRectangleInHistogram {
         }
         return maxArea;
     }
+
+    public int maximalRectangleInMatrix(char[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return 0;
+        int[] heights = new int[matrix[0].length];
+        int best = 0;
+        for (char[] row : matrix) {
+            for (int c = 0; c < row.length; c++) {
+                heights[c] = (row[c] == '1') ? heights[c] + 1 : 0;
+            }
+            best = Math.max(best, largestRectangleSinglePass(heights));
+        }
+        return best;
+    }
 }
