@@ -84,4 +84,11 @@ public class StackGreedy_P3_MergeIntervals {
         }
         return res.toArray(new int[res.size()][]);
     }
+
+    public static void main(String[] args) {
+        StackGreedy_P3_MergeIntervals solver = new StackGreedy_P3_MergeIntervals();
+        int[][] intervals = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};
+        System.out.println("Sorted Merge: " + Arrays.deepToString(solver.mergeSorted(intervals)));
+        System.out.println("Sweep Merge:  " + Arrays.deepToString(solver.mergeTwoArraySweep(intervals)));
+    }
 }
