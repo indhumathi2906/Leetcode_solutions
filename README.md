@@ -49,7 +49,23 @@ A structured collection of 5 classic Binary Search and Heap problems in Java, ea
 A structured collection of 5 classic Backtracking problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Monotonic Stack & Greedy Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Monotonic Stack and Greedy problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **StackGreedy P1** | [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | [`StackGreedy_P1_DailyTemperatures/StackGreedy_P1_DailyTemperatures.java`](./StackGreedy_P1_DailyTemperatures/StackGreedy_P1_DailyTemperatures.java) | Monotonic Stack, Backward Jump, Array Stack |
+| **StackGreedy P2** | [84. Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | [`StackGreedy_P2_LargestRectangleInHistogram/StackGreedy_P2_LargestRectangleInHistogram.java`](./StackGreedy_P2_LargestRectangleInHistogram/StackGreedy_P2_LargestRectangleInHistogram.java) | Sentinel Stack, Boundary Arrays, Matrix Helper |
+| **StackGreedy P3** | [56. Merge Intervals](https://leetcode.com/problems/merge-intervals/) | [`StackGreedy_P3_MergeIntervals/StackGreedy_P3_MergeIntervals.java`](./StackGreedy_P3_MergeIntervals/StackGreedy_P3_MergeIntervals.java) | Sort-by-Start Merge, Two-Array Sweep, Insert |
+| **StackGreedy P4** | [45. Jump Game II](https://leetcode.com/problems/jump-game-ii/) | [`StackGreedy_P4_JumpGameII/StackGreedy_P4_JumpGameII.java`](./StackGreedy_P4_JumpGameII/StackGreedy_P4_JumpGameII.java) | Greedy Horizon BFS, Bottom-Up DP |
+| **StackGreedy P5** | [134. Gas Station](https://leetcode.com/problems/gas-station/) | [`StackGreedy_P5_GasStation/StackGreedy_P5_GasStation.java`](./StackGreedy_P5_GasStation/StackGreedy_P5_GasStation.java) | Deficit Reset, Min-Prefix Valley, Verifier |
+
+- **Combined Master Java File:** [`StackGreedy_Solutions.java`](./StackGreedy_Solutions.java)
+- **Full Documentation & Guide:** [`StackGreedy_Collection.md`](./StackGreedy_Collection.md)
+
+---|---|---|---|
 | **Backtrack P1** | [78. Subsets](https://leetcode.com/problems/subsets/) | [`Backtrack_P1_Subsets/Backtrack_P1_Subsets.java`](./Backtrack_P1_Subsets/Backtrack_P1_Subsets.java) | Recursive DFS, Iterative Cascade, Bitmask |
 | **Backtrack P2** | [39. Combination Sum](https://leetcode.com/problems/combination-sum/) | [`Backtrack_P2_CombinationSum/Backtrack_P2_CombinationSum.java`](./Backtrack_P2_CombinationSum/Backtrack_P2_CombinationSum.java) | Sorted Pruning, Include/Exclude, Count DP |
 | **Backtrack P3** | [46. Permutations](https://leetcode.com/problems/permutations/) | [`Backtrack_P3_Permutations/Backtrack_P3_Permutations.java`](./Backtrack_P3_Permutations/Backtrack_P3_Permutations.java) | Used-Flag DFS, Swap DFS, Iterative Insert |
