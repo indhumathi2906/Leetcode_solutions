@@ -66,9 +66,11 @@ public class StackGreedy_P4_JumpGameII {
 
     public static void main(String[] args) {
         StackGreedy_P4_JumpGameII solver = new StackGreedy_P4_JumpGameII();
-        int[] nums = {2, 3, 1, 1, 4};
-        System.out.println("Greedy Jumps: " + solver.jumpGreedyBFS(nums));
-        System.out.println("DP Jumps:     " + solver.jumpDP(nums));
-        System.out.println("Reachable:    " + solver.canReachEnd(new int[]{3, 2, 1, 0, 4}));
+        int[] nums1 = {2, 3, 1, 1, 4};
+        int[] nums2 = {2, 3, 0, 1, 4};
+        System.out.println("Test 1 Greedy Jumps: " + solver.jumpGreedyBFS(nums1));
+        System.out.println("Test 1 DP Jumps:     " + solver.jumpDP(nums1));
+        System.out.println("Test 2 Zero-Gap:     " + solver.jump(nums2));
+        System.out.println("Test 3 Unreachable:  " + solver.canReachEnd(new int[]{3, 2, 1, 0, 4}));
     }
 }
