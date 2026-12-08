@@ -90,7 +90,9 @@ public class StackGreedy_P3_MergeIntervals {
     public static void main(String[] args) {
         StackGreedy_P3_MergeIntervals solver = new StackGreedy_P3_MergeIntervals();
         int[][] intervals = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};
-        System.out.println("Sorted Merge: " + Arrays.deepToString(solver.mergeSorted(intervals)));
-        System.out.println("Sweep Merge:  " + Arrays.deepToString(solver.mergeTwoArraySweep(intervals)));
+        int[][] inserted = solver.insertAndMerge(new int[][]{{1, 3}, {6, 9}}, new int[]{2, 5});
+        System.out.println("Test 1 Sorted Merge: " + Arrays.deepToString(solver.mergeSorted(intervals)));
+        System.out.println("Test 1 Sweep Merge:  " + Arrays.deepToString(solver.mergeTwoArraySweep(intervals)));
+        System.out.println("Test 2 Insert Merge: " + Arrays.deepToString(inserted));
     }
 }
