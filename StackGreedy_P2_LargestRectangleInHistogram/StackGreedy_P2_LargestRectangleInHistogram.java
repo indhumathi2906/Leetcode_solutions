@@ -1,0 +1,4 @@
+package StackGreedy_P2_LargestRectangleInHistogram;
+
+public class StackGreedy_P2_LargestRectangleInHistogram {
+}
