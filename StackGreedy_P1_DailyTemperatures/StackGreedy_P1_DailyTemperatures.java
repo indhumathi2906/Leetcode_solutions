@@ -1,6 +1,7 @@
 package StackGreedy_P1_DailyTemperatures;
 
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.Deque;
 
 /**
@@ -70,5 +71,13 @@ public class StackGreedy_P1_DailyTemperatures {
             stack[++top] = i;
         }
         return answer;
+    }
+
+    public static void main(String[] args) {
+        StackGreedy_P1_DailyTemperatures solver = new StackGreedy_P1_DailyTemperatures();
+        int[] temps = {73, 74, 75, 71, 69, 72, 76, 73};
+        System.out.println("Stack:      " + Arrays.toString(solver.dailyTemperaturesStack(temps)));
+        System.out.println("JumpTable:  " + Arrays.toString(solver.dailyTemperaturesOptimized(temps)));
+        System.out.println("ArrayStack: " + Arrays.toString(solver.dailyTemperaturesArrayStack(temps)));
     }
 }
