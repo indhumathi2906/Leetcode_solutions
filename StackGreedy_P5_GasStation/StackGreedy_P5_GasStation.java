@@ -10,4 +10,15 @@ package StackGreedy_P5_GasStation;
  * Space Complexity: O(1)
  */
 public class StackGreedy_P5_GasStation {
+
+    public int canCompleteCircuit(int[] gas, int[] cost) {
+        if (gas == null || cost == null || gas.length == 0 || gas.length != cost.length) {
+            return -1;
+        }
+        return canCompleteGreedy(gas, cost);
+    }
+
+    public int canCompleteGreedy(int[] gas, int[] cost) {
+        return -1;
+    }
 }
