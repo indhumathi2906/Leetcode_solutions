@@ -1,5 +1,8 @@
 package StackGreedy_P2_LargestRectangleInHistogram;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * LeetCode 84: Largest Rectangle in Histogram
  *
@@ -19,6 +22,19 @@ public class StackGreedy_P2_LargestRectangleInHistogram {
     }
 
     public int largestRectangleSinglePass(int[] heights) {
-        return 0;
+        int n = heights.length;
+        Deque<Integer> stack = new ArrayDeque<>();
+        int maxArea = 0;
+
+        for (int i = 0; i <= n; i++) {
+            int currHeight = (i == n) ? 0 : heights[i];
+            while (!stack.isEmpty() && currHeight < heights[stack.peek()]) {
+                int h = heights[stack.pop()];
+                int width = stack.isEmpty() ? i : (i - stack.peek() - 1);
+                maxArea = Math.max(maxArea, h * width);
+            }
+            stack.push(i);
+        }
+        return maxArea;
     }
 }
