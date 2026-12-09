@@ -61,7 +61,19 @@ A structured collection of 5 classic Monotonic Stack and Greedy problems in Java
 A structured collection of 5 classic Trie and Bit Manipulation problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Design & Pointer Structures Series (2 Problems - 9 Commits Each)
+
+A focused collection of 2 classic Design & Linked List pointer problems in Java, each built across 9 incremental commits plus a study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **Design P1** | [146. LRU Cache](https://leetcode.com/problems/lru-cache/) | [`Design_P1_LRUCache/Design_P1_LRUCache.java`](./Design_P1_LRUCache/Design_P1_LRUCache.java) | Doubly Linked List + Map, `LinkedHashMap` |
+| **Design P2** | [138. Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | [`Design_P2_CopyListWithRandomPointer/Design_P2_CopyListWithRandomPointer.java`](./Design_P2_CopyListWithRandomPointer/Design_P2_CopyListWithRandomPointer.java) | $O(1)$ Interleaved Split, HashMap, DFS |
+
+- **Full Documentation & Guide:** [`Design_Collection.md`](./Design_Collection.md)
+
+---|---|---|---|
 | **TrieBit P1** | [208. Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) | [`TrieBit_P1_ImplementTrie/TrieBit_P1_ImplementTrie.java`](./TrieBit_P1_ImplementTrie/TrieBit_P1_ImplementTrie.java) | Array Trie, Map Trie, Wildcard Search |
 | **TrieBit P2** | [212. Word Search II](https://leetcode.com/problems/word-search-ii/) | [`TrieBit_P2_WordSearchII/TrieBit_P2_WordSearchII.java`](./TrieBit_P2_WordSearchII/TrieBit_P2_WordSearchII.java) | Trie-Guided Grid DFS, Leaf Pruning |
 | **TrieBit P3** | [421. Maximum XOR of Two Numbers](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | [`TrieBit_P3_MaximumXOROfTwoNumbers/TrieBit_P3_MaximumXOROfTwoNumbers.java`](./TrieBit_P3_MaximumXOROfTwoNumbers/TrieBit_P3_MaximumXOROfTwoNumbers.java) | Bitwise Trie, Prefix-Mask HashSet |
