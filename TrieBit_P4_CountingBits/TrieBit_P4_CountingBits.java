@@ -20,6 +20,7 @@ public class TrieBit_P4_CountingBits {
         return countBitsShiftDP(n);
     }
 
+    // Approach 1: Removing the least-significant bit gives i >> 1, already computed earlier
     public int[] countBitsShiftDP(int n) {
         int[] dp = new int[n + 1];
         for (int i = 1; i <= n; i++) {
@@ -28,6 +29,7 @@ public class TrieBit_P4_CountingBits {
         return dp;
     }
 
+    // Approach 2: Clearing the rightmost set bit via i & (i - 1) reduces popcount by exactly 1
     public int[] countBitsKernighanDP(int n) {
         int[] dp = new int[n + 1];
         for (int i = 1; i <= n; i++) {
@@ -36,6 +38,7 @@ public class TrieBit_P4_CountingBits {
         return dp;
     }
 
+    // Approach 3: Stripping the leading power-of-two MSB reduces i to i - offset
     public int[] countBitsMsbOffset(int n) {
         int[] dp = new int[n + 1];
         int offset = 1;
