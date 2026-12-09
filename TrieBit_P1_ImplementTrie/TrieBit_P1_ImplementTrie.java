@@ -1,5 +1,8 @@
 package TrieBit_P1_ImplementTrie;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 208: Implement Trie (Prefix Tree)
  *
@@ -13,6 +16,33 @@ public class TrieBit_P1_ImplementTrie {
     private static class TrieNode {
         TrieNode[] children = new TrieNode[26];
         boolean isEnd;
+    }
+
+    public static class GenericTrie {
+        private static class Node {
+            Map<Character, Node> next = new HashMap<>();
+            boolean isWord;
+        }
+
+        private final Node head = new Node();
+
+        public void insert(String word) {
+            if (word == null) return;
+            Node curr = head;
+            for (int i = 0; i < word.length(); i++) {
+                curr = curr.next.computeIfAbsent(word.charAt(i), k -> new Node());
+            }
+            curr.isWord = true;
+        }
+
+        public boolean search(String word) {
+            Node curr = head;
+            for (int i = 0; i < word.length(); i++) {
+                curr = curr.next.get(word.charAt(i));
+                if (curr == null) return false;
+            }
+            return curr.isWord;
+        }
     }
 
     private final TrieNode root;
