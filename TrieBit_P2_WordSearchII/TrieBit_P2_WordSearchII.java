@@ -66,7 +66,7 @@ public class TrieBit_P2_WordSearchII {
         TrieNode curr = parent.children[ch - 'a'];
         if (curr.word != null) {
             found.add(curr.word);
-            curr.word = null;
+            curr.word = null; // Prevent duplicate matches across alternative board paths
         }
 
         if (curr.childCount > 0) {
@@ -80,6 +80,7 @@ public class TrieBit_P2_WordSearchII {
             board[r][c] = ch;
         }
 
+        // Prune dead leaf nodes bottom-up so exhausted prefixes are skipped immediately
         if (curr.childCount == 0 && curr.word == null) {
             parent.children[ch - 'a'] = null;
             parent.childCount--;
