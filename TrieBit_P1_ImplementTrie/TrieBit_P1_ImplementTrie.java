@@ -103,4 +103,13 @@ public class TrieBit_P1_ImplementTrie {
         }
         return curr;
     }
+
+    public static void main(String[] args) {
+        TrieBit_P1_ImplementTrie trie = new TrieBit_P1_ImplementTrie();
+        trie.insert("apple");
+        System.out.println("Search apple:  " + trie.search("apple"));
+        System.out.println("Search app:    " + trie.search("app"));
+        System.out.println("Prefix app:    " + trie.startsWith("app"));
+        System.out.println("Wildcard a..le:" + trie.searchWithWildcard("a..le"));
+    }
 }
