@@ -94,8 +94,10 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
 
     public static void main(String[] args) {
         TrieBit_P3_MaximumXOROfTwoNumbers solver = new TrieBit_P3_MaximumXOROfTwoNumbers();
-        int[] nums = {3, 10, 5, 25, 2, 8};
-        System.out.println("Bit Trie Max XOR: " + solver.findMaximumXORTrie(nums));
-        System.out.println("HashSet Max XOR:  " + solver.findMaximumXORHashSet(nums));
+        int[] nums1 = {3, 10, 5, 25, 2, 8};
+        int[] nums2 = {14, 70, 53, 83, 49, 91, 36, 80, 92, 51, 66, 70};
+        System.out.println("Test 1 Bit Trie: " + solver.findMaximumXORTrie(nums1));
+        System.out.println("Test 1 HashSet:  " + solver.findMaximumXORHashSet(nums1));
+        System.out.println("Test 2 Large:    " + solver.findMaximumXOR(nums2));
     }
 }
