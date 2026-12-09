@@ -1,5 +1,8 @@
 package Design_P2_CopyListWithRandomPointer;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 138: Copy List with Random Pointer
  *
@@ -25,10 +28,25 @@ public class Design_P2_CopyListWithRandomPointer {
         if (head == null) {
             return null;
         }
-        return copyRandomListInterleaved(head);
+        return copyRandomListHashMap(head);
     }
 
-    public Node copyRandomListInterleaved(Node head) {
-        return null;
+    public Node copyRandomListHashMap(Node head) {
+        if (head == null) return null;
+        Map<Node, Node> clones = new HashMap<>();
+        Node curr = head;
+        while (curr != null) {
+            clones.put(curr, new Node(curr.val));
+            curr = curr.next;
+        }
+
+        curr = head;
+        while (curr != null) {
+            Node copy = clones.get(curr);
+            copy.next = clones.get(curr.next);
+            copy.random = clones.get(curr.random);
+            curr = curr.next;
+        }
+        return clones.get(head);
     }
 }
