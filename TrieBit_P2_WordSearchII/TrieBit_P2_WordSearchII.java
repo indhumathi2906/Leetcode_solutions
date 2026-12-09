@@ -96,6 +96,7 @@ public class TrieBit_P2_WordSearchII {
             {'i', 'f', 'l', 'v'}
         };
         String[] words = {"oath", "pea", "eat", "rain"};
-        System.out.println("Found Words: " + solver.findWords(board, words));
+        System.out.println("Test 1 Found Words: " + solver.findWords(board, words));
+        System.out.println("Test 2 Empty Words: " + solver.findWords(board, new String[0]));
     }
 }
