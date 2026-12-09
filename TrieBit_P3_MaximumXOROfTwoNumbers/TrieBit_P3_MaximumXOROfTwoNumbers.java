@@ -1,5 +1,8 @@
 package TrieBit_P3_MaximumXOROfTwoNumbers;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * LeetCode 421: Maximum XOR of Two Numbers in an Array
  *
@@ -58,5 +61,25 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
             }
         }
         return xor;
+    }
+
+    public int findMaximumXORHashSet(int[] nums) {
+        int maxXor = 0;
+        int mask = 0;
+        for (int b = 30; b >= 0; b--) {
+            mask |= (1 << b);
+            Set<Integer> prefixes = new HashSet<>();
+            for (int num : nums) {
+                prefixes.add(num & mask);
+            }
+            int candidate = maxXor | (1 << b);
+            for (int prefix : prefixes) {
+                if (prefixes.contains(prefix ^ candidate)) {
+                    maxXor = candidate;
+                    break;
+                }
+            }
+        }
+        return maxXor;
     }
 }
