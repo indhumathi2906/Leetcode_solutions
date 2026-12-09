@@ -28,7 +28,7 @@ public class Design_P2_CopyListWithRandomPointer {
         if (head == null) {
             return null;
         }
-        return copyRandomListHashMap(head);
+        return copyRandomListInterleaved(head);
     }
 
     public Node copyRandomListHashMap(Node head) {
@@ -48,5 +48,37 @@ public class Design_P2_CopyListWithRandomPointer {
             curr = curr.next;
         }
         return clones.get(head);
+    }
+
+    public Node copyRandomListInterleaved(Node head) {
+        if (head == null) return null;
+
+        Node curr = head;
+        while (curr != null) {
+            Node clone = new Node(curr.val);
+            clone.next = curr.next;
+            curr.next = clone;
+            curr = clone.next;
+        }
+
+        curr = head;
+        while (curr != null) {
+            if (curr.random != null) {
+                curr.next.random = curr.random.next;
+            }
+            curr = curr.next.next;
+        }
+
+        Node pseudoHead = new Node(0);
+        Node copyTail = pseudoHead;
+        curr = head;
+        while (curr != null) {
+            Node clone = curr.next;
+            curr.next = clone.next;
+            copyTail.next = clone;
+            copyTail = clone;
+            curr = curr.next;
+        }
+        return pseudoHead.next;
     }
 }
