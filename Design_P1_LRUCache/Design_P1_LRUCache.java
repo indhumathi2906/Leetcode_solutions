@@ -27,6 +27,7 @@ public class Design_P1_LRUCache {
         }
     }
 
+    // Approach 2: Standard-library LinkedHashMap with accessOrder=true
     public static class LinkedMapLRU extends LinkedHashMap<Integer, Integer> {
         private final int capacity;
 
@@ -47,6 +48,7 @@ public class Design_P1_LRUCache {
 
     private final int capacity;
     private final Map<Integer, Node> map;
+    // Sentinel nodes eliminate null-checks during head insertions and tail evictions
     private final Node head;
     private final Node tail;
 
@@ -78,7 +80,7 @@ public class Design_P1_LRUCache {
             return;
         }
         if (map.size() == capacity) {
-            Node lru = tail.prev;
+            Node lru = tail.prev; // Least recently used node always sits right before tail
             removeNode(lru);
             map.remove(lru.key);
         }
