@@ -10,4 +10,15 @@ package TrieBit_P3_MaximumXOROfTwoNumbers;
  * Space Complexity: O(32 * N) Trie / O(N) prefix HashSet
  */
 public class TrieBit_P3_MaximumXOROfTwoNumbers {
+
+    public int findMaximumXOR(int[] nums) {
+        if (nums == null || nums.length <= 1) {
+            return 0;
+        }
+        return findMaximumXORTrie(nums);
+    }
+
+    public int findMaximumXORTrie(int[] nums) {
+        return 0;
+    }
 }
