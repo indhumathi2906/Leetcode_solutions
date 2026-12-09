@@ -109,7 +109,10 @@ public class Design_P2_CopyListWithRandomPointer {
 
         Node c1 = solver.copyRandomListInterleaved(n1);
         Node c2 = solver.copyRandomListHashMap(n1);
-        System.out.println("Interleaved distinct & random val: " + (c1 != n1) + " / " + c1.next.random.val);
-        System.out.println("HashMap distinct & random val:     " + (c2 != n1) + " / " + c2.next.next.random.val);
+        Node c3 = solver.copyRandomListRecursive(n1);
+        System.out.println("Test 1 Interleaved: " + (c1 != n1) + ", random=" + c1.next.random.val);
+        System.out.println("Test 1 HashMap:     " + (c2 != n1) + ", random=" + c2.next.next.random.val);
+        System.out.println("Test 1 Recursive:   " + (c3 != n1) + ", val=" + c3.val);
+        System.out.println("Test 2 Null Head:   " + solver.copyRandomList(null));
     }
 }
