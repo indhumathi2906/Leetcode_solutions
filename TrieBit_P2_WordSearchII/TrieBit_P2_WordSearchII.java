@@ -18,6 +18,7 @@ public class TrieBit_P2_WordSearchII {
 
     private static class TrieNode {
         TrieNode[] children = new TrieNode[26];
+        int childCount;
         String word;
     }
 
@@ -37,6 +38,7 @@ public class TrieBit_P2_WordSearchII {
                 int idx = w.charAt(i) - 'a';
                 if (curr.children[idx] == null) {
                     curr.children[idx] = new TrieNode();
+                    curr.childCount++;
                 }
                 curr = curr.children[idx];
             }
@@ -57,23 +59,30 @@ public class TrieBit_P2_WordSearchII {
         return found;
     }
 
-    private void dfs(char[][] board, int r, int c, TrieNode node, List<String> found) {
+    private void dfs(char[][] board, int r, int c, TrieNode parent, List<String> found) {
         char ch = board[r][c];
-        if (ch == '#' || node.children[ch - 'a'] == null) return;
+        if (ch == '#' || parent.children[ch - 'a'] == null) return;
 
-        TrieNode next = node.children[ch - 'a'];
-        if (next.word != null) {
-            found.add(next.word);
-            next.word = null;
+        TrieNode curr = parent.children[ch - 'a'];
+        if (curr.word != null) {
+            found.add(curr.word);
+            curr.word = null;
         }
 
-        board[r][c] = '#';
-        for (int[] dir : DIRECTIONS) {
-            int nr = r + dir[0], nc = c + dir[1];
-            if (nr >= 0 && nr < board.length && nc >= 0 && nc < board[0].length) {
-                dfs(board, nr, nc, next, found);
+        if (curr.childCount > 0) {
+            board[r][c] = '#';
+            for (int[] dir : DIRECTIONS) {
+                int nr = r + dir[0], nc = c + dir[1];
+                if (nr >= 0 && nr < board.length && nc >= 0 && nc < board[0].length) {
+                    dfs(board, nr, nc, curr, found);
+                }
             }
+            board[r][c] = ch;
         }
-        board[r][c] = ch;
+
+        if (curr.childCount == 0 && curr.word == null) {
+            parent.children[ch - 'a'] = null;
+            parent.childCount--;
+        }
     }
 }
