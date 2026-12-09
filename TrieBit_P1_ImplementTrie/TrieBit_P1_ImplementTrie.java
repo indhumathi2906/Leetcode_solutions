@@ -109,9 +109,9 @@ public class TrieBit_P1_ImplementTrie {
     public static void main(String[] args) {
         TrieBit_P1_ImplementTrie trie = new TrieBit_P1_ImplementTrie();
         trie.insert("apple");
-        System.out.println("Search apple:  " + trie.search("apple"));
-        System.out.println("Search app:    " + trie.search("app"));
-        System.out.println("Prefix app:    " + trie.startsWith("app"));
-        System.out.println("Wildcard a..le:" + trie.searchWithWildcard("a..le"));
+        System.out.println("Test 1 Search apple:   " + trie.search("apple"));
+        System.out.println("Test 2 Search app:     " + trie.search("app"));
+        System.out.println("Test 3 Prefix app:     " + trie.startsWith("app"));
+        System.out.println("Test 4 Wildcard a..le: " + trie.searchWithWildcard("a..le"));
     }
 }
