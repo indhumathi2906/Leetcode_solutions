@@ -1,4 +1,13 @@
 package TrieBit_P4_CountingBits;
 
+/**
+ * LeetCode 338: Counting Bits
+ *
+ * Given an integer n, return an array ans of length n + 1 such that for each i (0 <= i <= n),
+ * ans[i] is the number of 1's in the binary representation of i.
+ *
+ * Time Complexity: O(N)
+ * Space Complexity: O(N) output array
+ */
 public class TrieBit_P4_CountingBits {
 }
