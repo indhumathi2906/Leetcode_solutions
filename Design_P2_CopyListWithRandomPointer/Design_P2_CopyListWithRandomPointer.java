@@ -1,5 +1,14 @@
 package Design_P2_CopyListWithRandomPointer;
 
+/**
+ * LeetCode 138: Copy List with Random Pointer
+ *
+ * Construct a deep copy of a linked list where each node contains an additional
+ * random pointer which could point to any node in the list or null.
+ *
+ * Time Complexity: O(N)
+ * Space Complexity: O(N) HashMap / O(1) interleaved cloning
+ */
 public class Design_P2_CopyListWithRandomPointer {
 
     public static class Node {
