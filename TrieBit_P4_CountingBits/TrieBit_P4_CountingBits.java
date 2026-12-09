@@ -1,5 +1,7 @@
 package TrieBit_P4_CountingBits;
 
+import java.util.Arrays;
+
 /**
  * LeetCode 338: Counting Bits
  *
@@ -44,5 +46,12 @@ public class TrieBit_P4_CountingBits {
             dp[i] = 1 + dp[i - offset];
         }
         return dp;
+    }
+
+    public static void main(String[] args) {
+        TrieBit_P4_CountingBits solver = new TrieBit_P4_CountingBits();
+        System.out.println("Shift DP (5):     " + Arrays.toString(solver.countBitsShiftDP(5)));
+        System.out.println("Kernighan DP (5): " + Arrays.toString(solver.countBitsKernighanDP(5)));
+        System.out.println("MSB Offset (5):   " + Arrays.toString(solver.countBitsMsbOffset(5)));
     }
 }
