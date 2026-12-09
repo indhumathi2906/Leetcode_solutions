@@ -10,4 +10,15 @@ package TrieBit_P4_CountingBits;
  * Space Complexity: O(N) output array
  */
 public class TrieBit_P4_CountingBits {
+
+    public int[] countBits(int n) {
+        if (n < 0) {
+            return new int[0];
+        }
+        return countBitsShiftDP(n);
+    }
+
+    public int[] countBitsShiftDP(int n) {
+        return new int[n + 1];
+    }
 }
