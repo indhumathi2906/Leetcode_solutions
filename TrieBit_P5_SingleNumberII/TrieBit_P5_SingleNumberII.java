@@ -52,7 +52,8 @@ public class TrieBit_P5_SingleNumberII {
         TrieBit_P5_SingleNumberII solver = new TrieBit_P5_SingleNumberII();
         int[] nums1 = {2, 2, 3, 2};
         int[] nums2 = {-2, -2, 1, 1, 4, 1, 4, 4, -4, -2};
-        System.out.println("StateMachine (3): " + solver.singleNumberStateMachine(nums1));
-        System.out.println("BitCount (-4):    " + solver.singleNumberBitCount(nums2));
+        System.out.println("Test 1 StateMachine (3): " + solver.singleNumberStateMachine(nums1));
+        System.out.println("Test 2 BitCount (-4):    " + solver.singleNumberBitCount(nums2));
+        System.out.println("Test 2 StateMachine:     " + solver.singleNumber(nums2));
     }
 }
