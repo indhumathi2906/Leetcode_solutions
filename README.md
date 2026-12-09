@@ -55,7 +55,23 @@ A structured collection of 5 classic Backtracking problems in Java, each built a
 A structured collection of 5 classic Monotonic Stack and Greedy problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Tries & Bit Manipulation Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Trie and Bit Manipulation problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **TrieBit P1** | [208. Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) | [`TrieBit_P1_ImplementTrie/TrieBit_P1_ImplementTrie.java`](./TrieBit_P1_ImplementTrie/TrieBit_P1_ImplementTrie.java) | Array Trie, Map Trie, Wildcard Search |
+| **TrieBit P2** | [212. Word Search II](https://leetcode.com/problems/word-search-ii/) | [`TrieBit_P2_WordSearchII/TrieBit_P2_WordSearchII.java`](./TrieBit_P2_WordSearchII/TrieBit_P2_WordSearchII.java) | Trie-Guided Grid DFS, Leaf Pruning |
+| **TrieBit P3** | [421. Maximum XOR of Two Numbers](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | [`TrieBit_P3_MaximumXOROfTwoNumbers/TrieBit_P3_MaximumXOROfTwoNumbers.java`](./TrieBit_P3_MaximumXOROfTwoNumbers/TrieBit_P3_MaximumXOROfTwoNumbers.java) | Bitwise Trie, Prefix-Mask HashSet |
+| **TrieBit P4** | [338. Counting Bits](https://leetcode.com/problems/counting-bits/) | [`TrieBit_P4_CountingBits/TrieBit_P4_CountingBits.java`](./TrieBit_P4_CountingBits/TrieBit_P4_CountingBits.java) | Shift DP, Kernighan DP, MSB Offset |
+| **TrieBit P5** | [137. Single Number II](https://leetcode.com/problems/single-number-ii/) | [`TrieBit_P5_SingleNumberII/TrieBit_P5_SingleNumberII.java`](./TrieBit_P5_SingleNumberII/TrieBit_P5_SingleNumberII.java) | Mod-3 State Machine, Mod-K Bit Sum |
+
+- **Combined Master Java File:** [`TrieBit_Solutions.java`](./TrieBit_Solutions.java)
+- **Full Documentation & Guide:** [`TrieBit_Collection.md`](./TrieBit_Collection.md)
+
+---|---|---|---|
 | **StackGreedy P1** | [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | [`StackGreedy_P1_DailyTemperatures/StackGreedy_P1_DailyTemperatures.java`](./StackGreedy_P1_DailyTemperatures/StackGreedy_P1_DailyTemperatures.java) | Monotonic Stack, Backward Jump, Array Stack |
 | **StackGreedy P2** | [84. Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | [`StackGreedy_P2_LargestRectangleInHistogram/StackGreedy_P2_LargestRectangleInHistogram.java`](./StackGreedy_P2_LargestRectangleInHistogram/StackGreedy_P2_LargestRectangleInHistogram.java) | Sentinel Stack, Boundary Arrays, Matrix Helper |
 | **StackGreedy P3** | [56. Merge Intervals](https://leetcode.com/problems/merge-intervals/) | [`StackGreedy_P3_MergeIntervals/StackGreedy_P3_MergeIntervals.java`](./StackGreedy_P3_MergeIntervals/StackGreedy_P3_MergeIntervals.java) | Sort-by-Start Merge, Two-Array Sweep, Insert |
