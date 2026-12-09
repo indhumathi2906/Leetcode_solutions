@@ -85,4 +85,16 @@ public class TrieBit_P2_WordSearchII {
             parent.childCount--;
         }
     }
+
+    public static void main(String[] args) {
+        TrieBit_P2_WordSearchII solver = new TrieBit_P2_WordSearchII();
+        char[][] board = {
+            {'o', 'a', 'a', 'n'},
+            {'e', 't', 'a', 'e'},
+            {'i', 'h', 'k', 'r'},
+            {'i', 'f', 'l', 'v'}
+        };
+        String[] words = {"oath", "pea", "eat", "rain"};
+        System.out.println("Found Words: " + solver.findWords(board, words));
+    }
 }
