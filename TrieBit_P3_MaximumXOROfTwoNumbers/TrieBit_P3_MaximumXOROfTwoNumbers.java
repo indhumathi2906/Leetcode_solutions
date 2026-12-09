@@ -25,6 +25,7 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
         return findMaximumXORTrie(nums);
     }
 
+    // Approach 1: Greedily take the opposite bit branch from MSB to LSB at every depth
     public int findMaximumXORTrie(int[] nums) {
         int highestBit = computeHighestBit(nums);
         BitTrieNode root = new BitTrieNode();
@@ -70,6 +71,7 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
         return xor;
     }
 
+    // Approach 2: Test if prefixA ^ prefixB == candidate <=> prefixB == prefixA ^ candidate
     public int findMaximumXORHashSet(int[] nums) {
         int maxXor = 0;
         int mask = 0;
