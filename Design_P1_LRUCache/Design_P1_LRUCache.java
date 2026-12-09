@@ -1,6 +1,7 @@
 package Design_P1_LRUCache;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -23,6 +24,24 @@ public class Design_P1_LRUCache {
         Node(int key, int value) {
             this.key = key;
             this.value = value;
+        }
+    }
+
+    public static class LinkedMapLRU extends LinkedHashMap<Integer, Integer> {
+        private final int capacity;
+
+        public LinkedMapLRU(int capacity) {
+            super(capacity, 0.75f, true);
+            this.capacity = capacity;
+        }
+
+        public int getVal(int key) {
+            return super.getOrDefault(key, -1);
+        }
+
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {
+            return size() > capacity;
         }
     }
 
