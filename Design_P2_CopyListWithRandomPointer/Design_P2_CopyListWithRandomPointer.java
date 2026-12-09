@@ -81,4 +81,18 @@ public class Design_P2_CopyListWithRandomPointer {
         }
         return pseudoHead.next;
     }
+
+    public Node copyRandomListRecursive(Node head) {
+        return cloneDFS(head, new HashMap<>());
+    }
+
+    private Node cloneDFS(Node node, Map<Node, Node> visited) {
+        if (node == null) return null;
+        if (visited.containsKey(node)) return visited.get(node);
+        Node copy = new Node(node.val);
+        visited.put(node, copy);
+        copy.next = cloneDFS(node.next, visited);
+        copy.random = cloneDFS(node.random, visited);
+        return copy;
+    }
 }
