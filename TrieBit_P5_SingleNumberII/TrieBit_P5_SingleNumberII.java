@@ -18,6 +18,7 @@ public class TrieBit_P5_SingleNumberII {
         return singleNumberStateMachine(nums);
     }
 
+    // Approach 1: Two-bit counter per position cycles 00 -> 10 (ones) -> 01 (twos) -> 00
     public int singleNumberStateMachine(int[] nums) {
         int ones = 0;
         int twos = 0;
@@ -28,6 +29,7 @@ public class TrieBit_P5_SingleNumberII {
         return ones;
     }
 
+    // Approach 2: Sum each of the 32 bit positions independently and reduce modulo k
     public int singleNumberBitCount(int[] nums) {
         return singleNumberModK(nums, 3);
     }
@@ -37,7 +39,7 @@ public class TrieBit_P5_SingleNumberII {
         for (int bit = 0; bit < 32; bit++) {
             int sum = 0;
             for (int num : nums) {
-                sum += (num >>> bit) & 1;
+                sum += (num >>> bit) & 1; // Unsigned shift handles negative two's complement bits cleanly
             }
             if (sum % k != 0) {
                 result |= (1 << bit);
