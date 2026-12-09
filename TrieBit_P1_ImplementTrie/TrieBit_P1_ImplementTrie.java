@@ -18,6 +18,7 @@ public class TrieBit_P1_ImplementTrie {
         boolean isEnd;
     }
 
+    // Approach 2: Sparse HashMap nodes trade small lookup overhead for arbitrary Unicode support
     public static class GenericTrie {
         private static class Node {
             Map<Character, Node> next = new HashMap<>();
@@ -91,6 +92,7 @@ public class TrieBit_P1_ImplementTrie {
         return idx >= 0 && idx < 26 && matchWildcard(pattern, pos + 1, node.children[idx]);
     }
 
+    // Shared prefix traversal avoids duplicating lookup loops between search() and startsWith()
     private TrieNode findNode(String key) {
         if (key == null) return null;
         TrieNode curr = root;
