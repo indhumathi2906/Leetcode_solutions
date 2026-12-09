@@ -20,4 +20,15 @@ public class Design_P2_CopyListWithRandomPointer {
             this.val = val;
         }
     }
+
+    public Node copyRandomList(Node head) {
+        if (head == null) {
+            return null;
+        }
+        return copyRandomListInterleaved(head);
+    }
+
+    public Node copyRandomListInterleaved(Node head) {
+        return null;
+    }
 }
