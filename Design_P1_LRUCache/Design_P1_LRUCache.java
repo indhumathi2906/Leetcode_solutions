@@ -40,4 +40,16 @@ public class Design_P1_LRUCache {
         this.head.next = this.tail;
         this.tail.prev = this.head;
     }
+
+    private void removeNode(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void insertAfterHead(Node node) {
+        node.next = head.next;
+        node.prev = head;
+        head.next.prev = node;
+        head.next = node;
+    }
 }
