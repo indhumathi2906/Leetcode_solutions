@@ -14,6 +14,8 @@ import java.util.List;
  */
 public class TrieBit_P2_WordSearchII {
 
+    private static final int[][] DIRECTIONS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
     private static class TrieNode {
         TrieNode[] children = new TrieNode[26];
         String word;
@@ -44,7 +46,34 @@ public class TrieBit_P2_WordSearchII {
     }
 
     public List<String> findWordsTrieDFS(char[][] board, String[] words) {
+        List<String> found = new ArrayList<>();
         TrieNode root = buildTrie(words);
-        return root == null ? new ArrayList<>() : new ArrayList<>();
+
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                dfs(board, r, c, root, found);
+            }
+        }
+        return found;
+    }
+
+    private void dfs(char[][] board, int r, int c, TrieNode node, List<String> found) {
+        char ch = board[r][c];
+        if (ch == '#' || node.children[ch - 'a'] == null) return;
+
+        TrieNode next = node.children[ch - 'a'];
+        if (next.word != null) {
+            found.add(next.word);
+            next.word = null;
+        }
+
+        board[r][c] = '#';
+        for (int[] dir : DIRECTIONS) {
+            int nr = r + dir[0], nc = c + dir[1];
+            if (nr >= 0 && nr < board.length && nc >= 0 && nc < board[0].length) {
+                dfs(board, nr, nc, next, found);
+            }
+        }
+        board[r][c] = ch;
     }
 }
