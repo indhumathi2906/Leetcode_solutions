@@ -1,5 +1,8 @@
 package Design_P1_LRUCache;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 146: LRU Cache
  *
@@ -21,5 +24,20 @@ public class Design_P1_LRUCache {
             this.key = key;
             this.value = value;
         }
+    }
+
+    private final int capacity;
+    private final Map<Integer, Node> map;
+    private final Node head;
+    private final Node tail;
+
+    public Design_P1_LRUCache(int capacity) {
+        if (capacity < 0) throw new IllegalArgumentException("Capacity must be non-negative");
+        this.capacity = capacity;
+        this.map = new HashMap<>();
+        this.head = new Node(0, 0);
+        this.tail = new Node(0, 0);
+        this.head.next = this.tail;
+        this.tail.prev = this.head;
     }
 }
