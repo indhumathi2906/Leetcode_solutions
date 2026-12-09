@@ -73,6 +73,24 @@ public class TrieBit_P1_ImplementTrie {
         return findNode(prefix) != null;
     }
 
+    public boolean searchWithWildcard(String pattern) {
+        return matchWildcard(pattern, 0, root);
+    }
+
+    private boolean matchWildcard(String pattern, int pos, TrieNode node) {
+        if (node == null) return false;
+        if (pos == pattern.length()) return node.isEnd;
+        char ch = pattern.charAt(pos);
+        if (ch == '.') {
+            for (TrieNode child : node.children) {
+                if (child != null && matchWildcard(pattern, pos + 1, child)) return true;
+            }
+            return false;
+        }
+        int idx = ch - 'a';
+        return idx >= 0 && idx < 26 && matchWildcard(pattern, pos + 1, node.children[idx]);
+    }
+
     private TrieNode findNode(String key) {
         if (key == null) return null;
         TrieNode curr = root;
