@@ -31,6 +31,7 @@ public class Design_P2_CopyListWithRandomPointer {
         return copyRandomListInterleaved(head);
     }
 
+    // Approach 1: Two-pass HashMap associates every original node with its allocated copy
     public Node copyRandomListHashMap(Node head) {
         if (head == null) return null;
         Map<Node, Node> clones = new HashMap<>();
@@ -50,6 +51,7 @@ public class Design_P2_CopyListWithRandomPointer {
         return clones.get(head);
     }
 
+    // Approach 2: Interleave A -> A' -> B -> B' so random targets resolve in O(1) via curr.random.next
     public Node copyRandomListInterleaved(Node head) {
         if (head == null) return null;
 
@@ -69,6 +71,7 @@ public class Design_P2_CopyListWithRandomPointer {
             curr = curr.next.next;
         }
 
+        // Unweave cloned list while restoring original list next pointers intact
         Node pseudoHead = new Node(0);
         Node copyTail = pseudoHead;
         curr = head;
