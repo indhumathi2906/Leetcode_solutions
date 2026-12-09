@@ -53,8 +53,9 @@ public class TrieBit_P4_CountingBits {
 
     public static void main(String[] args) {
         TrieBit_P4_CountingBits solver = new TrieBit_P4_CountingBits();
-        System.out.println("Shift DP (5):     " + Arrays.toString(solver.countBitsShiftDP(5)));
-        System.out.println("Kernighan DP (5): " + Arrays.toString(solver.countBitsKernighanDP(5)));
-        System.out.println("MSB Offset (5):   " + Arrays.toString(solver.countBitsMsbOffset(5)));
+        System.out.println("Test 1 Shift DP (5):     " + Arrays.toString(solver.countBitsShiftDP(5)));
+        System.out.println("Test 1 Kernighan DP (5): " + Arrays.toString(solver.countBitsKernighanDP(5)));
+        System.out.println("Test 1 MSB Offset (5):   " + Arrays.toString(solver.countBitsMsbOffset(5)));
+        System.out.println("Test 2 Zero:             " + Arrays.toString(solver.countBits(0)));
     }
 }
