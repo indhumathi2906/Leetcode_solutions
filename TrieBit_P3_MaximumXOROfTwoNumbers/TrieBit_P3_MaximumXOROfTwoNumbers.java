@@ -89,4 +89,11 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
         }
         return maxXor;
     }
+
+    public static void main(String[] args) {
+        TrieBit_P3_MaximumXOROfTwoNumbers solver = new TrieBit_P3_MaximumXOROfTwoNumbers();
+        int[] nums = {3, 10, 5, 25, 2, 8};
+        System.out.println("Bit Trie Max XOR: " + solver.findMaximumXORTrie(nums));
+        System.out.println("HashSet Max XOR:  " + solver.findMaximumXORHashSet(nums));
+    }
 }
