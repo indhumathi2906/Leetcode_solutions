@@ -41,6 +41,33 @@ public class Design_P1_LRUCache {
         this.tail.prev = this.head;
     }
 
+    public int get(int key) {
+        Node node = map.get(key);
+        if (node == null) return -1;
+        removeNode(node);
+        insertAfterHead(node);
+        return node.value;
+    }
+
+    public void put(int key, int value) {
+        if (capacity == 0) return;
+        Node existing = map.get(key);
+        if (existing != null) {
+            existing.value = value;
+            removeNode(existing);
+            insertAfterHead(existing);
+            return;
+        }
+        if (map.size() == capacity) {
+            Node lru = tail.prev;
+            removeNode(lru);
+            map.remove(lru.key);
+        }
+        Node created = new Node(key, value);
+        insertAfterHead(created);
+        map.put(key, created);
+    }
+
     private void removeNode(Node node) {
         node.prev.next = node.next;
         node.next.prev = node.prev;
