@@ -26,7 +26,25 @@ public class TrieBit_P2_WordSearchII {
         return findWordsTrieDFS(board, words);
     }
 
+    private TrieNode buildTrie(String[] words) {
+        TrieNode root = new TrieNode();
+        for (String w : words) {
+            if (w == null || w.isEmpty()) continue;
+            TrieNode curr = root;
+            for (int i = 0; i < w.length(); i++) {
+                int idx = w.charAt(i) - 'a';
+                if (curr.children[idx] == null) {
+                    curr.children[idx] = new TrieNode();
+                }
+                curr = curr.children[idx];
+            }
+            curr.word = w;
+        }
+        return root;
+    }
+
     public List<String> findWordsTrieDFS(char[][] board, String[] words) {
-        return new ArrayList<>();
+        TrieNode root = buildTrie(words);
+        return root == null ? new ArrayList<>() : new ArrayList<>();
     }
 }
