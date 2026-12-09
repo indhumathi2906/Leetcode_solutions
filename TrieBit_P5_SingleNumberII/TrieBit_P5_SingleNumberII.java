@@ -29,13 +29,17 @@ public class TrieBit_P5_SingleNumberII {
     }
 
     public int singleNumberBitCount(int[] nums) {
+        return singleNumberModK(nums, 3);
+    }
+
+    public int singleNumberModK(int[] nums, int k) {
         int result = 0;
         for (int bit = 0; bit < 32; bit++) {
             int sum = 0;
             for (int num : nums) {
                 sum += (num >>> bit) & 1;
             }
-            if (sum % 3 != 0) {
+            if (sum % k != 0) {
                 result |= (1 << bit);
             }
         }
