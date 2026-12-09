@@ -26,19 +26,26 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
     }
 
     public int findMaximumXORTrie(int[] nums) {
+        int highestBit = computeHighestBit(nums);
         BitTrieNode root = new BitTrieNode();
         int maxXor = 0;
 
         for (int num : nums) {
-            insertNumber(root, num);
-            maxXor = Math.max(maxXor, queryMaxXor(root, num));
+            insertNumber(root, num, highestBit);
+            maxXor = Math.max(maxXor, queryMaxXor(root, num, highestBit));
         }
         return maxXor;
     }
 
-    private void insertNumber(BitTrieNode root, int num) {
+    private int computeHighestBit(int[] nums) {
+        int maxVal = 0;
+        for (int num : nums) maxVal = Math.max(maxVal, num);
+        return maxVal == 0 ? 0 : 31 - Integer.numberOfLeadingZeros(maxVal);
+    }
+
+    private void insertNumber(BitTrieNode root, int num, int highestBit) {
         BitTrieNode curr = root;
-        for (int b = 30; b >= 0; b--) {
+        for (int b = highestBit; b >= 0; b--) {
             int bitVal = (num >>> b) & 1;
             if (curr.bit[bitVal] == null) {
                 curr.bit[bitVal] = new BitTrieNode();
@@ -47,10 +54,10 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
         }
     }
 
-    private int queryMaxXor(BitTrieNode root, int num) {
+    private int queryMaxXor(BitTrieNode root, int num, int highestBit) {
         BitTrieNode curr = root;
         int xor = 0;
-        for (int b = 30; b >= 0; b--) {
+        for (int b = highestBit; b >= 0; b--) {
             int bitVal = (num >>> b) & 1;
             int desired = bitVal ^ 1;
             if (curr.bit[desired] != null) {
@@ -66,7 +73,7 @@ public class TrieBit_P3_MaximumXOROfTwoNumbers {
     public int findMaximumXORHashSet(int[] nums) {
         int maxXor = 0;
         int mask = 0;
-        for (int b = 30; b >= 0; b--) {
+        for (int b = computeHighestBit(nums); b >= 0; b--) {
             mask |= (1 << b);
             Set<Integer> prefixes = new HashSet<>();
             for (int num : nums) {
