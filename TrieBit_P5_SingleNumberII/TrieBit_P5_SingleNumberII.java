@@ -10,4 +10,15 @@ package TrieBit_P5_SingleNumberII;
  * Space Complexity: O(1)
  */
 public class TrieBit_P5_SingleNumberII {
+
+    public int singleNumber(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            throw new IllegalArgumentException("Input array must be non-empty");
+        }
+        return singleNumberStateMachine(nums);
+    }
+
+    public int singleNumberStateMachine(int[] nums) {
+        return 0;
+    }
 }
