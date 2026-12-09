@@ -95,4 +95,18 @@ public class Design_P2_CopyListWithRandomPointer {
         copy.random = cloneDFS(node.random, visited);
         return copy;
     }
+
+    public static void main(String[] args) {
+        Design_P2_CopyListWithRandomPointer solver = new Design_P2_CopyListWithRandomPointer();
+        Node n1 = new Node(7);
+        Node n2 = new Node(13);
+        Node n3 = new Node(11);
+        n1.next = n2; n2.next = n3;
+        n2.random = n1; n3.random = n2;
+
+        Node c1 = solver.copyRandomListInterleaved(n1);
+        Node c2 = solver.copyRandomListHashMap(n1);
+        System.out.println("Interleaved distinct & random val: " + (c1 != n1) + " / " + c1.next.random.val);
+        System.out.println("HashMap distinct & random val:     " + (c2 != n1) + " / " + c2.next.next.random.val);
+    }
 }
