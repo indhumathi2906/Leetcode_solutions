@@ -65,4 +65,12 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
         }
         return maxLen;
     }
+
+    public static void main(String[] args) {
+        MatrixPrefix_P4_SubarraySumEqualsK solver = new MatrixPrefix_P4_SubarraySumEqualsK();
+        int[] nums = {1, -1, 5, -2, 3};
+        System.out.println("HashMap Count (k=3):  " + solver.subarraySumHashMap(nums, 3));
+        System.out.println("Prefix Count (k=3):   " + solver.subarraySumPrefixArray(nums, 3));
+        System.out.println("Longest Length (k=3): " + solver.longestSubarrayWithSumK(nums, 3));
+    }
 }
