@@ -1,5 +1,8 @@
 package MatrixPrefix_P4_SubarraySumEqualsK;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * LeetCode 560: Subarray Sum Equals K
  *
@@ -19,6 +22,16 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
     }
 
     public int subarraySumHashMap(int[] nums, int k) {
-        return 0;
+        Map<Integer, Integer> prefixCounts = new HashMap<>();
+        prefixCounts.put(0, 1);
+
+        int prefixSum = 0;
+        int totalSubarrays = 0;
+        for (int num : nums) {
+            prefixSum += num;
+            totalSubarrays += prefixCounts.getOrDefault(prefixSum - k, 0);
+            prefixCounts.put(prefixSum, prefixCounts.getOrDefault(prefixSum, 0) + 1);
+        }
+        return totalSubarrays;
     }
 }
