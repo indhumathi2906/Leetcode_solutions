@@ -43,4 +43,28 @@ public class MatrixPrefix_P2_SpiralMatrix {
         }
         return result;
     }
+
+    public List<Integer> spiralOrderSimulation(int[][] matrix) {
+        int rows = matrix.length, cols = matrix[0].length;
+        boolean[][] seen = new boolean[rows][cols];
+        int[][] dirs = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+
+        List<Integer> result = new ArrayList<>(rows * cols);
+        int r = 0, c = 0, dirIdx = 0;
+
+        for (int step = 0; step < rows * cols; step++) {
+            result.add(matrix[r][c]);
+            seen[r][c] = true;
+            int nr = r + dirs[dirIdx][0];
+            int nc = c + dirs[dirIdx][1];
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols || seen[nr][nc]) {
+                dirIdx = (dirIdx + 1) % 4;
+                nr = r + dirs[dirIdx][0];
+                nc = c + dirs[dirIdx][1];
+            }
+            r = nr;
+            c = nc;
+        }
+        return result;
+    }
 }
