@@ -77,4 +77,10 @@ public class MatrixPrefix_P3_SetMatrixZeroes {
             }
         }
     }
+
+    public static int[][] copyMatrix(int[][] m) {
+        int[][] copy = new int[m.length][];
+        for (int i = 0; i < m.length; i++) copy[i] = m[i].clone();
+        return copy;
+    }
 }
