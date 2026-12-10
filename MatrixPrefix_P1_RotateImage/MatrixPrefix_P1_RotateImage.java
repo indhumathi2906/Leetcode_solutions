@@ -20,6 +20,7 @@ public class MatrixPrefix_P1_RotateImage {
         rotateTransposeReverse(matrix);
     }
 
+    // Approach 1: (r, c) -> (c, r) -> (c, n - 1 - r) equals 90-degree clockwise rotation
     public void rotateTransposeReverse(int[][] matrix) {
         int n = matrix.length;
         for (int r = 0; r < n; r++) {
@@ -39,6 +40,7 @@ public class MatrixPrefix_P1_RotateImage {
         }
     }
 
+    // Approach 2: Direct single-pass 4-element cycle swap per concentric ring
     public void rotateFourWayRing(int[][] matrix) {
         int n = matrix.length;
         for (int layer = 0; layer < n / 2; layer++) {
