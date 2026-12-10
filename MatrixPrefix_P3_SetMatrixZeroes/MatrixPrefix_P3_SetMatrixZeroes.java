@@ -1,5 +1,7 @@
 package MatrixPrefix_P3_SetMatrixZeroes;
 
+import java.util.Arrays;
+
 /**
  * LeetCode 73: Set Matrix Zeroes
  *
@@ -82,5 +84,15 @@ public class MatrixPrefix_P3_SetMatrixZeroes {
         int[][] copy = new int[m.length][];
         for (int i = 0; i < m.length; i++) copy[i] = m[i].clone();
         return copy;
+    }
+
+    public static void main(String[] args) {
+        MatrixPrefix_P3_SetMatrixZeroes solver = new MatrixPrefix_P3_SetMatrixZeroes();
+        int[][] m1 = {{0, 1, 2, 0}, {3, 4, 5, 2}, {1, 3, 1, 5}};
+        int[][] m2 = copyMatrix(m1);
+        solver.setZeroesInPlace(m1);
+        solver.setZeroesMarkerArrays(m2);
+        System.out.println("InPlace: " + Arrays.deepToString(m1));
+        System.out.println("Markers: " + Arrays.deepToString(m2));
     }
 }
