@@ -10,4 +10,14 @@ package MatrixPrefix_P1_RotateImage;
  * Space Complexity: O(1)
  */
 public class MatrixPrefix_P1_RotateImage {
+
+    public void rotate(int[][] matrix) {
+        if (matrix == null || matrix.length <= 1) {
+            return;
+        }
+        rotateTransposeReverse(matrix);
+    }
+
+    public void rotateTransposeReverse(int[][] matrix) {
+    }
 }
