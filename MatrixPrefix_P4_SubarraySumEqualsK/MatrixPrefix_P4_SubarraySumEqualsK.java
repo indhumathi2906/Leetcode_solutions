@@ -51,4 +51,18 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
         }
         return count;
     }
+
+    public int longestSubarrayWithSumK(int[] nums, int k) {
+        Map<Integer, Integer> firstSeen = new HashMap<>();
+        firstSeen.put(0, -1);
+        int sum = 0, maxLen = 0;
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+            if (firstSeen.containsKey(sum - k)) {
+                maxLen = Math.max(maxLen, i - firstSeen.get(sum - k));
+            }
+            firstSeen.putIfAbsent(sum, i);
+        }
+        return maxLen;
+    }
 }
