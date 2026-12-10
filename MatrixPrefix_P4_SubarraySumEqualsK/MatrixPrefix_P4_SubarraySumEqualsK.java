@@ -21,9 +21,10 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
         return subarraySumHashMap(nums, k);
     }
 
+    // Approach 1: Query (prefixSum - k) before inserting current prefixSum so k=0 ignores empty self-diff
     public int subarraySumHashMap(int[] nums, int k) {
         Map<Integer, Integer> prefixCounts = new HashMap<>();
-        prefixCounts.put(0, 1);
+        prefixCounts.put(0, 1); // Base empty prefix handles subarrays starting at index 0
 
         int prefixSum = 0;
         int totalSubarrays = 0;
@@ -35,6 +36,7 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
         return totalSubarrays;
     }
 
+    // Approach 2: Explicit O(N^2) prefix-difference enumeration for testing small inputs
     public int subarraySumPrefixArray(int[] nums, int k) {
         int n = nums.length;
         int[] prefix = new int[n + 1];
@@ -61,7 +63,7 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
             if (firstSeen.containsKey(sum - k)) {
                 maxLen = Math.max(maxLen, i - firstSeen.get(sum - k));
             }
-            firstSeen.putIfAbsent(sum, i);
+            firstSeen.putIfAbsent(sum, i); // Retain earliest index to maximize subarray span
         }
         return maxLen;
     }
