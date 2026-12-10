@@ -67,4 +67,25 @@ public class MatrixPrefix_P2_SpiralMatrix {
         }
         return result;
     }
+
+    public int[][] generateSpiralMatrix(int n) {
+        int[][] grid = new int[n][n];
+        int top = 0, bottom = n - 1, left = 0, right = n - 1;
+        int val = 1;
+        while (top <= bottom && left <= right) {
+            for (int c = left; c <= right; c++) grid[top][c] = val++;
+            top++;
+            for (int r = top; r <= bottom; r++) grid[r][right] = val++;
+            right--;
+            if (top <= bottom) {
+                for (int c = right; c >= left; c--) grid[bottom][c] = val++;
+                bottom--;
+            }
+            if (left <= right) {
+                for (int r = bottom; r >= top; r--) grid[r][left] = val++;
+                left++;
+            }
+        }
+        return grid;
+    }
 }
