@@ -1,5 +1,7 @@
 package MatrixPrefix_P1_RotateImage;
 
+import java.util.Arrays;
+
 /**
  * LeetCode 48: Rotate Image
  *
@@ -76,5 +78,15 @@ public class MatrixPrefix_P1_RotateImage {
         int[][] copy = new int[m.length][];
         for (int i = 0; i < m.length; i++) copy[i] = m[i].clone();
         return copy;
+    }
+
+    public static void main(String[] args) {
+        MatrixPrefix_P1_RotateImage solver = new MatrixPrefix_P1_RotateImage();
+        int[][] m1 = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        int[][] m2 = copyMatrix(m1);
+        solver.rotateTransposeReverse(m1);
+        solver.rotateFourWayRing(m2);
+        System.out.println("Transpose+Rev: " + Arrays.deepToString(m1));
+        System.out.println("Four-Way Ring: " + Arrays.deepToString(m2));
     }
 }
