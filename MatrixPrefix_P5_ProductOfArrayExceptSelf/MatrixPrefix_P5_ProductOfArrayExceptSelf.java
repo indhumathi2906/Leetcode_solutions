@@ -10,4 +10,15 @@ package MatrixPrefix_P5_ProductOfArrayExceptSelf;
  * Space Complexity: O(1) extra space (excluding output array)
  */
 public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
+
+    public int[] productExceptSelf(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            return new int[0];
+        }
+        return productExceptSelfOptimized(nums);
+    }
+
+    public int[] productExceptSelfOptimized(int[] nums) {
+        return new int[nums.length];
+    }
 }
