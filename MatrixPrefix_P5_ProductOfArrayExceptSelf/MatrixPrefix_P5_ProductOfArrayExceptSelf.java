@@ -20,6 +20,7 @@ public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
         return productExceptSelfOptimized(nums);
     }
 
+    // Approach 1: Store left prefix products directly in output, then fold running right suffix
     public int[] productExceptSelfOptimized(int[] nums) {
         int n = nums.length;
         int[] answer = new int[n];
@@ -36,6 +37,7 @@ public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
         return answer;
     }
 
+    // Approach 2: Explicit prefix/suffix arrays clarify zero handling without division
     public int[] productExceptSelfArrays(int[] nums) {
         int n = nums.length;
         int[] left = new int[n];
@@ -58,6 +60,7 @@ public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
         return answer;
     }
 
+    // Approach 3: Accumulate prefix from front and suffix from back in one synchronized loop
     public int[] productExceptSelfSingleLoop(int[] nums) {
         int n = nums.length;
         int[] answer = new int[n];
