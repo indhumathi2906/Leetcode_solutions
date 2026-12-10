@@ -19,5 +19,21 @@ public class MatrixPrefix_P1_RotateImage {
     }
 
     public void rotateTransposeReverse(int[][] matrix) {
+        int n = matrix.length;
+        for (int r = 0; r < n; r++) {
+            for (int c = r + 1; c < n; c++) {
+                int tmp = matrix[r][c];
+                matrix[r][c] = matrix[c][r];
+                matrix[c][r] = tmp;
+            }
+        }
+        for (int r = 0; r < n; r++) {
+            int left = 0, right = n - 1;
+            while (left < right) {
+                int tmp = matrix[r][left];
+                matrix[r][left++] = matrix[r][right];
+                matrix[r][right--] = tmp;
+            }
+        }
     }
 }
