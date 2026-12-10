@@ -1,6 +1,7 @@
 package MatrixPrefix_P2_SpiralMatrix;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -87,5 +88,13 @@ public class MatrixPrefix_P2_SpiralMatrix {
             }
         }
         return grid;
+    }
+
+    public static void main(String[] args) {
+        MatrixPrefix_P2_SpiralMatrix solver = new MatrixPrefix_P2_SpiralMatrix();
+        int[][] matrix = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+        System.out.println("Boundaries: " + solver.spiralOrderBoundaries(matrix));
+        System.out.println("Simulation: " + solver.spiralOrderSimulation(matrix));
+        System.out.println("Generated:  " + Arrays.deepToString(solver.generateSpiralMatrix(3)));
     }
 }
