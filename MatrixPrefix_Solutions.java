@@ -59,4 +59,43 @@ public class MatrixPrefix_Solutions {
         if (r0) for (int c = 0; c < cols; c++) matrix[0][c] = 0;
         if (c0) for (int r = 0; r < rows; r++) matrix[r][0] = 0;
     }
+
+    // 4. LeetCode 560: Subarray Sum Equals K
+    public static int subarraySum(int[] nums, int k) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        counts.put(0, 1);
+        int sum = 0, total = 0;
+        for (int n : nums) {
+            sum += n;
+            total += counts.getOrDefault(sum - k, 0);
+            counts.put(sum, counts.getOrDefault(sum, 0) + 1);
+        }
+        return total;
+    }
+
+    // 5. LeetCode 238: Product of Array Except Self
+    public static int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] ans = new int[n];
+        ans[0] = 1;
+        for (int i = 1; i < n; i++) ans[i] = ans[i - 1] * nums[i - 1];
+        int right = 1;
+        for (int i = n - 1; i >= 0; i--) {
+            ans[i] *= right;
+            right *= nums[i];
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        System.out.println("P2 Spiral:  " + spiralOrder(m));
+        rotate(m);
+        System.out.println("P1 Rotated: " + Arrays.deepToString(m));
+        int[][] z = {{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};
+        setZeroes(z);
+        System.out.println("P3 Zeroes:  " + Arrays.deepToString(z));
+        System.out.println("P4 SubSum:  " + subarraySum(new int[]{1, 1, 1}, 2));
+        System.out.println("P5 Product: " + Arrays.toString(productExceptSelf(new int[]{1, 2, 3, 4})));
+    }
 }
