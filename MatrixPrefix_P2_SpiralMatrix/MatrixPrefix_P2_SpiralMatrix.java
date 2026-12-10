@@ -21,6 +21,7 @@ public class MatrixPrefix_P2_SpiralMatrix {
         return spiralOrderBoundaries(matrix);
     }
 
+    // Approach 1: Shrink four boundaries inward while guarding bottom/left against single-row/col duplicates
     public List<Integer> spiralOrderBoundaries(int[][] matrix) {
         List<Integer> result = new ArrayList<>();
         int top = 0, bottom = matrix.length - 1;
@@ -33,11 +34,11 @@ public class MatrixPrefix_P2_SpiralMatrix {
             for (int r = top; r <= bottom; r++) result.add(matrix[r][right]);
             right--;
 
-            if (top <= bottom) {
+            if (top <= bottom) { // Avoid re-scanning top row on 1xN matrices
                 for (int c = right; c >= left; c--) result.add(matrix[bottom][c]);
                 bottom--;
             }
-            if (left <= right) {
+            if (left <= right) { // Avoid re-scanning right column on Mx1 matrices
                 for (int r = bottom; r >= top; r--) result.add(matrix[r][left]);
                 left++;
             }
@@ -45,6 +46,7 @@ public class MatrixPrefix_P2_SpiralMatrix {
         return result;
     }
 
+    // Approach 2: Turn 90 degrees clockwise whenever next step exits grid or hits visited cell
     public List<Integer> spiralOrderSimulation(int[][] matrix) {
         int rows = matrix.length, cols = matrix[0].length;
         boolean[][] seen = new boolean[rows][cols];
