@@ -95,7 +95,7 @@ public class MatrixPrefix_P3_SetMatrixZeroes {
         int[][] m2 = copyMatrix(m1);
         solver.setZeroesInPlace(m1);
         solver.setZeroesMarkerArrays(m2);
-        System.out.println("InPlace: " + Arrays.deepToString(m1));
-        System.out.println("Markers: " + Arrays.deepToString(m2));
+        System.out.println("Test 1 InPlace: " + Arrays.deepToString(m1));
+        System.out.println("Test 1 Markers: " + Arrays.deepToString(m2));
     }
 }
