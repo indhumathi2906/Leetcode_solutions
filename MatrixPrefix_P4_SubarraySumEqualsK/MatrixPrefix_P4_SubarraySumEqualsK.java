@@ -10,4 +10,15 @@ package MatrixPrefix_P4_SubarraySumEqualsK;
  * Space Complexity: O(N) prefix-sum HashMap
  */
 public class MatrixPrefix_P4_SubarraySumEqualsK {
+
+    public int subarraySum(int[] nums, int k) {
+        if (nums == null || nums.length == 0) {
+            return 0;
+        }
+        return subarraySumHashMap(nums, k);
+    }
+
+    public int subarraySumHashMap(int[] nums, int k) {
+        return 0;
+    }
 }
