@@ -1,0 +1,4 @@
+package MatrixPrefix_P5_ProductOfArrayExceptSelf;
+
+public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
+}
