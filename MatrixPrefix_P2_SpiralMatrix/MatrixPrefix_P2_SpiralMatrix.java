@@ -95,8 +95,8 @@ public class MatrixPrefix_P2_SpiralMatrix {
     public static void main(String[] args) {
         MatrixPrefix_P2_SpiralMatrix solver = new MatrixPrefix_P2_SpiralMatrix();
         int[][] matrix = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
-        System.out.println("Boundaries: " + solver.spiralOrderBoundaries(matrix));
-        System.out.println("Simulation: " + solver.spiralOrderSimulation(matrix));
-        System.out.println("Generated:  " + Arrays.deepToString(solver.generateSpiralMatrix(3)));
+        System.out.println("Test 1 Boundaries: " + solver.spiralOrderBoundaries(matrix));
+        System.out.println("Test 1 Simulation: " + solver.spiralOrderSimulation(matrix));
+        System.out.println("Test 2 Generated:  " + Arrays.deepToString(solver.generateSpiralMatrix(3)));
     }
 }
