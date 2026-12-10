@@ -67,7 +67,23 @@ A structured collection of 5 classic Trie and Bit Manipulation problems in Java,
 A focused collection of 2 classic Design & Linked List pointer problems in Java, each built across 9 incremental commits plus a study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## 2D Matrix & Prefix Sum Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Matrix and Prefix Sum problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **MatrixPrefix P1** | [48. Rotate Image](https://leetcode.com/problems/rotate-image/) | [`MatrixPrefix_P1_RotateImage/MatrixPrefix_P1_RotateImage.java`](./MatrixPrefix_P1_RotateImage/MatrixPrefix_P1_RotateImage.java) | Transpose + Reverse, 4-Way Ring, CCW 90 |
+| **MatrixPrefix P2** | [54. Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | [`MatrixPrefix_P2_SpiralMatrix/MatrixPrefix_P2_SpiralMatrix.java`](./MatrixPrefix_P2_SpiralMatrix/MatrixPrefix_P2_SpiralMatrix.java) | Boundary Shrink, Direction Walk, Generator |
+| **MatrixPrefix P3** | [73. Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | [`MatrixPrefix_P3_SetMatrixZeroes/MatrixPrefix_P3_SetMatrixZeroes.java`](./MatrixPrefix_P3_SetMatrixZeroes/MatrixPrefix_P3_SetMatrixZeroes.java) | $O(1)$ Row-0/Col-0 Markers, Boolean Sets |
+| **MatrixPrefix P4** | [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) | [`MatrixPrefix_P4_SubarraySumEqualsK/MatrixPrefix_P4_SubarraySumEqualsK.java`](./MatrixPrefix_P4_SubarraySumEqualsK/MatrixPrefix_P4_SubarraySumEqualsK.java) | Prefix HashMap, Prefix Array, Longest Span |
+| **MatrixPrefix P5** | [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | [`MatrixPrefix_P5_ProductOfArrayExceptSelf/MatrixPrefix_P5_ProductOfArrayExceptSelf.java`](./MatrixPrefix_P5_ProductOfArrayExceptSelf/MatrixPrefix_P5_ProductOfArrayExceptSelf.java) | $O(1)$ Two-Pass, Prefix/Suffix, Single-Loop |
+
+- **Combined Master Java File:** [`MatrixPrefix_Solutions.java`](./MatrixPrefix_Solutions.java)
+- **Full Documentation & Guide:** [`MatrixPrefix_Collection.md`](./MatrixPrefix_Collection.md)
+
+---|---|---|---|
 | **Design P1** | [146. LRU Cache](https://leetcode.com/problems/lru-cache/) | [`Design_P1_LRUCache/Design_P1_LRUCache.java`](./Design_P1_LRUCache/Design_P1_LRUCache.java) | Doubly Linked List + Map, `LinkedHashMap` |
 | **Design P2** | [138. Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) | [`Design_P2_CopyListWithRandomPointer/Design_P2_CopyListWithRandomPointer.java`](./Design_P2_CopyListWithRandomPointer/Design_P2_CopyListWithRandomPointer.java) | $O(1)$ Interleaved Split, HashMap, DFS |
 
