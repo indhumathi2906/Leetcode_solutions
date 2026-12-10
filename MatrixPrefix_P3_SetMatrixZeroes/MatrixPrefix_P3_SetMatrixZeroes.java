@@ -10,4 +10,14 @@ package MatrixPrefix_P3_SetMatrixZeroes;
  * Space Complexity: O(1) in-place / O(M + N) marker arrays
  */
 public class MatrixPrefix_P3_SetMatrixZeroes {
+
+    public void setZeroes(int[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return;
+        }
+        setZeroesInPlace(matrix);
+    }
+
+    public void setZeroesInPlace(int[][] matrix) {
+    }
 }
