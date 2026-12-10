@@ -34,4 +34,21 @@ public class MatrixPrefix_P4_SubarraySumEqualsK {
         }
         return totalSubarrays;
     }
+
+    public int subarraySumPrefixArray(int[] nums, int k) {
+        int n = nums.length;
+        int[] prefix = new int[n + 1];
+        for (int i = 0; i < n; i++) {
+            prefix[i + 1] = prefix[i] + nums[i];
+        }
+        int count = 0;
+        for (int start = 0; start < n; start++) {
+            for (int end = start + 1; end <= n; end++) {
+                if (prefix[end] - prefix[start] == k) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
 }
