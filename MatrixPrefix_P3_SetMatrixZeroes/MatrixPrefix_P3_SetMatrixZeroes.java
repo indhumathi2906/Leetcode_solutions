@@ -20,6 +20,7 @@ public class MatrixPrefix_P3_SetMatrixZeroes {
         setZeroesInPlace(matrix);
     }
 
+    // Approach 1: Separate firstRowZero/firstColZero flags prevent [0][0] collision
     public void setZeroesInPlace(int[][] matrix) {
         int rows = matrix.length;
         int cols = matrix[0].length;
@@ -33,6 +34,7 @@ public class MatrixPrefix_P3_SetMatrixZeroes {
             if (matrix[r][0] == 0) firstColZero = true;
         }
 
+        // Record interior zeroes onto row 0 and col 0 before mutating interior cells
         for (int r = 1; r < rows; r++) {
             for (int c = 1; c < cols; c++) {
                 if (matrix[r][c] == 0) {
@@ -58,6 +60,7 @@ public class MatrixPrefix_P3_SetMatrixZeroes {
         }
     }
 
+    // Approach 2: Explicit boolean marker arrays for O(M + N) clarity
     public void setZeroesMarkerArrays(int[][] matrix) {
         int rows = matrix.length, cols = matrix[0].length;
         boolean[] zeroRow = new boolean[rows];
