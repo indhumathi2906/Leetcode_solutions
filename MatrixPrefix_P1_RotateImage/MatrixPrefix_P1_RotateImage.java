@@ -86,9 +86,12 @@ public class MatrixPrefix_P1_RotateImage {
         MatrixPrefix_P1_RotateImage solver = new MatrixPrefix_P1_RotateImage();
         int[][] m1 = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
         int[][] m2 = copyMatrix(m1);
+        int[][] m3 = copyMatrix(m1);
         solver.rotateTransposeReverse(m1);
         solver.rotateFourWayRing(m2);
-        System.out.println("Transpose+Rev: " + Arrays.deepToString(m1));
-        System.out.println("Four-Way Ring: " + Arrays.deepToString(m2));
+        solver.rotateCounterClockwise(m3);
+        System.out.println("Test 1 Transpose+Rev: " + Arrays.deepToString(m1));
+        System.out.println("Test 1 Four-Way Ring: " + Arrays.deepToString(m2));
+        System.out.println("Test 2 CCW 90deg:     " + Arrays.deepToString(m3));
     }
 }
