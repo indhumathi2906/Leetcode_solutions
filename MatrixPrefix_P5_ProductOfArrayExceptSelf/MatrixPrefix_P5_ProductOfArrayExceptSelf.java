@@ -73,4 +73,13 @@ public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
         }
         return answer;
     }
+
+    public static void main(String[] args) {
+        MatrixPrefix_P5_ProductOfArrayExceptSelf solver = new MatrixPrefix_P5_ProductOfArrayExceptSelf();
+        int[] nums1 = {1, 2, 3, 4};
+        int[] nums2 = {-1, 1, 0, -3, 3};
+        System.out.println("Optimized:   " + Arrays.toString(solver.productExceptSelfOptimized(nums1)));
+        System.out.println("Arrays:      " + Arrays.toString(solver.productExceptSelfArrays(nums1)));
+        System.out.println("Single-Loop: " + Arrays.toString(solver.productExceptSelfSingleLoop(nums2)));
+    }
 }
