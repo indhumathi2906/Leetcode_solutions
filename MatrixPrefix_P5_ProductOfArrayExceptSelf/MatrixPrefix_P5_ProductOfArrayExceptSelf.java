@@ -1,5 +1,7 @@
 package MatrixPrefix_P5_ProductOfArrayExceptSelf;
 
+import java.util.Arrays;
+
 /**
  * LeetCode 238: Product of Array Except Self
  *
@@ -52,6 +54,22 @@ public class MatrixPrefix_P5_ProductOfArrayExceptSelf {
 
         for (int i = 0; i < n; i++) {
             answer[i] = left[i] * right[i];
+        }
+        return answer;
+    }
+
+    public int[] productExceptSelfSingleLoop(int[] nums) {
+        int n = nums.length;
+        int[] answer = new int[n];
+        Arrays.fill(answer, 1);
+
+        int prefix = 1, suffix = 1;
+        for (int i = 0; i < n; i++) {
+            answer[i] *= prefix;
+            prefix *= nums[i];
+            int j = n - 1 - i;
+            answer[j] *= suffix;
+            suffix *= nums[j];
         }
         return answer;
     }
