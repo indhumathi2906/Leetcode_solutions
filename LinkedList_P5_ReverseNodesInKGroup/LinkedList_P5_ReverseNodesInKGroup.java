@@ -28,6 +28,37 @@ public class LinkedList_P5_ReverseNodesInKGroup {
     }
 
     public ListNode reverseKGroupIterative(ListNode head, int k) {
-        return head;
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode groupPrev = dummy;
+
+        while (true) {
+            ListNode kth = getKthNode(groupPrev, k);
+            if (kth == null) break;
+
+            ListNode groupNext = kth.next;
+            ListNode prev = groupNext;
+            ListNode curr = groupPrev.next;
+            while (curr != groupNext) {
+                ListNode tmp = curr.next;
+                curr.next = prev;
+                prev = curr;
+                curr = tmp;
+            }
+
+            ListNode newGroupTail = groupPrev.next;
+            groupPrev.next = kth;
+            groupPrev = newGroupTail;
+        }
+        return dummy.next;
+    }
+
+    private ListNode getKthNode(ListNode start, int k) {
+        ListNode curr = start;
+        while (curr != null && k > 0) {
+            curr = curr.next;
+            k--;
+        }
+        return curr;
     }
 }
