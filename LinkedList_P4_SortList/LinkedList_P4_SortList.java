@@ -30,6 +30,7 @@ public class LinkedList_P4_SortList {
         return sortListBottomUp(head);
     }
 
+    // Approach 1: Classic recursive top-down merge sort using O(log N) call stack
     public ListNode sortListTopDown(ListNode head) {
         if (head == null || head.next == null) return head;
         ListNode midPrev = findMidPrev(head);
@@ -41,6 +42,7 @@ public class LinkedList_P4_SortList {
         return merge(leftSorted, rightSorted);
     }
 
+    // Approach 2: Bottom-up sub-list doubling achieves strict O(1) auxiliary space
     public ListNode sortListBottomUp(ListNode head) {
         if (head == null || head.next == null) return head;
         int length = 0;
@@ -54,8 +56,8 @@ public class LinkedList_P4_SortList {
             ListNode curr = dummy.next;
             while (curr != null) {
                 ListNode left = curr;
-                ListNode right = splitAfter(left, size);
-                curr = splitAfter(right, size);
+                ListNode right = splitAfter(left, size); // Cut after size nodes for left block
+                curr = splitAfter(right, size);          // Cut after size nodes for right block
                 tail.next = merge(left, right);
                 while (tail.next != null) {
                     tail = tail.next;
