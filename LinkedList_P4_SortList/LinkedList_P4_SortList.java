@@ -111,4 +111,10 @@ public class LinkedList_P4_SortList {
         while (head != null) { res.add(head.val); head = head.next; }
         return res;
     }
+
+    public static void main(String[] args) {
+        LinkedList_P4_SortList solver = new LinkedList_P4_SortList();
+        System.out.println("Top-Down:  " + toList(solver.sortListTopDown(fromArray(4, 2, 1, 3))));
+        System.out.println("Bottom-Up: " + toList(solver.sortListBottomUp(fromArray(-1, 5, 3, 4, 0))));
+    }
 }
