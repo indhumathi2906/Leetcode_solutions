@@ -28,6 +28,20 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
     }
 
     public ListNode removeNthOnePass(ListNode head, int n) {
-        return head;
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode fast = dummy;
+        ListNode slow = dummy;
+
+        for (int i = 0; i <= n; i++) {
+            if (fast == null) return head;
+            fast = fast.next;
+        }
+        while (fast != null) {
+            fast = fast.next;
+            slow = slow.next;
+        }
+        slow.next = slow.next.next;
+        return dummy.next;
     }
 }
