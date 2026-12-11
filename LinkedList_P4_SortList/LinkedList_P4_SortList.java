@@ -116,7 +116,8 @@ public class LinkedList_P4_SortList {
 
     public static void main(String[] args) {
         LinkedList_P4_SortList solver = new LinkedList_P4_SortList();
-        System.out.println("Top-Down:  " + toList(solver.sortListTopDown(fromArray(4, 2, 1, 3))));
-        System.out.println("Bottom-Up: " + toList(solver.sortListBottomUp(fromArray(-1, 5, 3, 4, 0))));
+        System.out.println("Test 1 Top-Down:  " + toList(solver.sortListTopDown(fromArray(4, 2, 1, 3))));
+        System.out.println("Test 2 Bottom-Up: " + toList(solver.sortListBottomUp(fromArray(-1, 5, 3, 4, 0))));
+        System.out.println("Test 3 Empty:     " + toList(solver.sortList(null)));
     }
 }
