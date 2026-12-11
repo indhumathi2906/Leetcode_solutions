@@ -72,4 +72,17 @@ public class LinkedList_P1_LinkedListCycleII {
         }
         return len;
     }
+
+    public static void main(String[] args) {
+        LinkedList_P1_LinkedListCycleII solver = new LinkedList_P1_LinkedListCycleII();
+        ListNode n1 = new ListNode(3);
+        ListNode n2 = new ListNode(2);
+        ListNode n3 = new ListNode(0);
+        ListNode n4 = new ListNode(-4);
+        n1.next = n2; n2.next = n3; n3.next = n4; n4.next = n2;
+
+        System.out.println("Floyd Entry:   " + solver.detectCycleFloyd(n1).val);
+        System.out.println("HashSet Entry: " + solver.detectCycleHashSet(n1).val);
+        System.out.println("Cycle Length:  " + solver.cycleLength(n1));
+    }
 }
