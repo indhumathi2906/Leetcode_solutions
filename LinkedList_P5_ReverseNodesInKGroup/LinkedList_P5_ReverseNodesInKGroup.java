@@ -94,4 +94,10 @@ public class LinkedList_P5_ReverseNodesInKGroup {
         while (head != null) { res.add(head.val); head = head.next; }
         return res;
     }
+
+    public static void main(String[] args) {
+        LinkedList_P5_ReverseNodesInKGroup solver = new LinkedList_P5_ReverseNodesInKGroup();
+        System.out.println("Iterative (k=2): " + toList(solver.reverseKGroupIterative(fromArray(1, 2, 3, 4, 5), 2)));
+        System.out.println("Recursive (k=3): " + toList(solver.reverseKGroupRecursive(fromArray(1, 2, 3, 4, 5), 3)));
+    }
 }
