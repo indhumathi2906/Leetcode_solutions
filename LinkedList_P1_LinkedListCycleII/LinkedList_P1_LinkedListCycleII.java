@@ -19,4 +19,15 @@ public class LinkedList_P1_LinkedListCycleII {
             this.val = val;
         }
     }
+
+    public ListNode detectCycle(ListNode head) {
+        if (head == null || head.next == null) {
+            return null;
+        }
+        return detectCycleFloyd(head);
+    }
+
+    public ListNode detectCycleFloyd(ListNode head) {
+        return null;
+    }
 }
