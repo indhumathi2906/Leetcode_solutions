@@ -83,7 +83,8 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
 
     public static void main(String[] args) {
         LinkedList_P3_RemoveNthNodeFromEnd solver = new LinkedList_P3_RemoveNthNodeFromEnd();
-        System.out.println("One-Pass (n=2): " + toList(solver.removeNthOnePass(fromArray(1, 2, 3, 4, 5), 2)));
-        System.out.println("Two-Pass (n=5): " + toList(solver.removeNthTwoPass(fromArray(1, 2, 3, 4, 5), 5)));
+        System.out.println("Test 1 One-Pass (n=2):    " + toList(solver.removeNthOnePass(fromArray(1, 2, 3, 4, 5), 2)));
+        System.out.println("Test 2 Two-Pass (n=5):    " + toList(solver.removeNthTwoPass(fromArray(1, 2, 3, 4, 5), 5)));
+        System.out.println("Test 3 Single Node (n=1): " + toList(solver.removeNthFromEnd(fromArray(1), 1)));
     }
 }
