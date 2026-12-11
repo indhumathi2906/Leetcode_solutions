@@ -100,10 +100,10 @@ public class LinkedList_P2_ReorderList {
     public static void main(String[] args) {
         LinkedList_P2_ReorderList solver = new LinkedList_P2_ReorderList();
         ListNode l1 = fromArray(1, 2, 3, 4, 5);
-        ListNode l2 = fromArray(1, 2, 3, 4, 5);
+        ListNode l2 = fromArray(1, 2, 3, 4);
         solver.reorderListInPlace(l1);
         solver.reorderListDeque(l2);
-        System.out.println("In-Place: " + toList(l1));
-        System.out.println("Deque:    " + toList(l2));
+        System.out.println("Test 1 Odd (In-Place): " + toList(l1));
+        System.out.println("Test 2 Even (Deque):   " + toList(l2));
     }
 }
