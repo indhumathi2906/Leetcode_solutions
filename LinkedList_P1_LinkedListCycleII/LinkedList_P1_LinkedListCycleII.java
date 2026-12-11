@@ -30,6 +30,7 @@ public class LinkedList_P1_LinkedListCycleII {
         return detectCycleFloyd(head);
     }
 
+    // Approach 1: Distance from head to entry equals distance from meeting point to entry (mod C)
     public ListNode detectCycleFloyd(ListNode head) {
         ListNode slow = head;
         ListNode fast = head;
@@ -49,6 +50,7 @@ public class LinkedList_P1_LinkedListCycleII {
         return null;
     }
 
+    // Approach 2: Track visited object references directly in O(N) space
     public ListNode detectCycleHashSet(ListNode head) {
         Set<ListNode> visited = new HashSet<>();
         ListNode curr = head;
