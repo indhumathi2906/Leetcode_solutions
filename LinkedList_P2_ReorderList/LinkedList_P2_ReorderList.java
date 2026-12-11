@@ -94,4 +94,14 @@ public class LinkedList_P2_ReorderList {
         while (head != null) { res.add(head.val); head = head.next; }
         return res;
     }
+
+    public static void main(String[] args) {
+        LinkedList_P2_ReorderList solver = new LinkedList_P2_ReorderList();
+        ListNode l1 = fromArray(1, 2, 3, 4, 5);
+        ListNode l2 = fromArray(1, 2, 3, 4, 5);
+        solver.reorderListInPlace(l1);
+        solver.reorderListDeque(l2);
+        System.out.println("In-Place: " + toList(l1));
+        System.out.println("Deque:    " + toList(l2));
+    }
 }
