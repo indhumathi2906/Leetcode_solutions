@@ -1,5 +1,8 @@
 package LinkedList_P1_LinkedListCycleII;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * LeetCode 142: Linked List Cycle II
  *
@@ -42,6 +45,18 @@ public class LinkedList_P1_LinkedListCycleII {
                 }
                 return entry;
             }
+        }
+        return null;
+    }
+
+    public ListNode detectCycleHashSet(ListNode head) {
+        Set<ListNode> visited = new HashSet<>();
+        ListNode curr = head;
+        while (curr != null) {
+            if (!visited.add(curr)) {
+                return curr;
+            }
+            curr = curr.next;
         }
         return null;
     }
