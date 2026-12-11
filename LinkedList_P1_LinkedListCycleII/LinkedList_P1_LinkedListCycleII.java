@@ -83,8 +83,9 @@ public class LinkedList_P1_LinkedListCycleII {
         ListNode n4 = new ListNode(-4);
         n1.next = n2; n2.next = n3; n3.next = n4; n4.next = n2;
 
-        System.out.println("Floyd Entry:   " + solver.detectCycleFloyd(n1).val);
-        System.out.println("HashSet Entry: " + solver.detectCycleHashSet(n1).val);
-        System.out.println("Cycle Length:  " + solver.cycleLength(n1));
+        System.out.println("Test 1 Floyd Entry:   " + solver.detectCycleFloyd(n1).val);
+        System.out.println("Test 1 HashSet Entry: " + solver.detectCycleHashSet(n1).val);
+        System.out.println("Test 1 Cycle Length:  " + solver.cycleLength(n1));
+        System.out.println("Test 2 Acyclic:       " + solver.detectCycle(new ListNode(1)));
     }
 }
