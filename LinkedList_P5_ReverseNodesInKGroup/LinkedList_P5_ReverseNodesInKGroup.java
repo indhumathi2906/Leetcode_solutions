@@ -1,5 +1,8 @@
 package LinkedList_P5_ReverseNodesInKGroup;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * LeetCode 25: Reverse Nodes in k-Group
  *
@@ -78,5 +81,17 @@ public class LinkedList_P5_ReverseNodesInKGroup {
             curr = next;
         }
         return prev;
+    }
+
+    public static ListNode fromArray(int... vals) {
+        ListNode dummy = new ListNode(0), tail = dummy;
+        for (int v : vals) { tail.next = new ListNode(v); tail = tail.next; }
+        return dummy.next;
+    }
+
+    public static List<Integer> toList(ListNode head) {
+        List<Integer> res = new ArrayList<>();
+        while (head != null) { res.add(head.val); head = head.next; }
+        return res;
     }
 }
