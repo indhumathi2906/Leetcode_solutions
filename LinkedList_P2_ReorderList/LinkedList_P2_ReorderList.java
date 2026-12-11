@@ -19,4 +19,14 @@ public class LinkedList_P2_ReorderList {
             this.val = val;
         }
     }
+
+    public void reorderList(ListNode head) {
+        if (head == null || head.next == null || head.next.next == null) {
+            return;
+        }
+        reorderListInPlace(head);
+    }
+
+    public void reorderListInPlace(ListNode head) {
+    }
 }
