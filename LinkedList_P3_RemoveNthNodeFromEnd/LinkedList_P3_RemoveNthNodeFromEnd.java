@@ -1,5 +1,8 @@
 package LinkedList_P3_RemoveNthNodeFromEnd;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * LeetCode 19: Remove Nth Node From End of List
  *
@@ -62,5 +65,17 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
         }
         curr.next = curr.next.next;
         return dummy.next;
+    }
+
+    public static ListNode fromArray(int... vals) {
+        ListNode dummy = new ListNode(0), tail = dummy;
+        for (int v : vals) { tail.next = new ListNode(v); tail = tail.next; }
+        return dummy.next;
+    }
+
+    public static List<Integer> toList(ListNode head) {
+        List<Integer> res = new ArrayList<>();
+        while (head != null) { res.add(head.val); head = head.next; }
+        return res;
     }
 }
