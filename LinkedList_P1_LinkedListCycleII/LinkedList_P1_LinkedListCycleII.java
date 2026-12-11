@@ -1,5 +1,14 @@
 package LinkedList_P1_LinkedListCycleII;
 
+/**
+ * LeetCode 142: Linked List Cycle II
+ *
+ * Given the head of a linked list, return the node where the cycle begins,
+ * or null if there is no cycle, using O(1) extra space.
+ *
+ * Time Complexity: O(N)
+ * Space Complexity: O(1) Floyd's cycle detection / O(N) HashSet
+ */
 public class LinkedList_P1_LinkedListCycleII {
 
     public static class ListNode {
