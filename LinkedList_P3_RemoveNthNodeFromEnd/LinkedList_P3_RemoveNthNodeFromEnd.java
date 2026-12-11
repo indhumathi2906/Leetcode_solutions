@@ -44,4 +44,23 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
         slow.next = slow.next.next;
         return dummy.next;
     }
+
+    public ListNode removeNthTwoPass(ListNode head, int n) {
+        int length = 0;
+        ListNode curr = head;
+        while (curr != null) {
+            length++;
+            curr = curr.next;
+        }
+        if (n > length) return head;
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        curr = dummy;
+        for (int i = 0; i < length - n; i++) {
+            curr = curr.next;
+        }
+        curr.next = curr.next.next;
+        return dummy.next;
+    }
 }
