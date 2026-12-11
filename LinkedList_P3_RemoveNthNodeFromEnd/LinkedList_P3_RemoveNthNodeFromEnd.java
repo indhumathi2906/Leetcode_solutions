@@ -30,8 +30,9 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
         return removeNthOnePass(head, n);
     }
 
+    // Approach 1: Advance fast by n + 1 steps so slow stops directly before target node
     public ListNode removeNthOnePass(ListNode head, int n) {
-        ListNode dummy = new ListNode(0);
+        ListNode dummy = new ListNode(0); // Handles deleting the original head uniformly
         dummy.next = head;
         ListNode fast = dummy;
         ListNode slow = dummy;
@@ -48,6 +49,7 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
         return dummy.next;
     }
 
+    // Approach 2: Explicit length pass followed by (length - n) traversal
     public ListNode removeNthTwoPass(ListNode head, int n) {
         int length = 0;
         ListNode curr = head;
