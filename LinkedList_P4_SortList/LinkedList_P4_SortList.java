@@ -24,7 +24,7 @@ public class LinkedList_P4_SortList {
         if (head == null || head.next == null) {
             return head;
         }
-        return sortListTopDown(head);
+        return sortListBottomUp(head);
     }
 
     public ListNode sortListTopDown(ListNode head) {
@@ -36,6 +36,40 @@ public class LinkedList_P4_SortList {
         ListNode leftSorted = sortListTopDown(head);
         ListNode rightSorted = sortListTopDown(rightHead);
         return merge(leftSorted, rightSorted);
+    }
+
+    public ListNode sortListBottomUp(ListNode head) {
+        if (head == null || head.next == null) return head;
+        int length = 0;
+        for (ListNode p = head; p != null; p = p.next) length++;
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+
+        for (int size = 1; size < length; size <<= 1) {
+            ListNode tail = dummy;
+            ListNode curr = dummy.next;
+            while (curr != null) {
+                ListNode left = curr;
+                ListNode right = splitAfter(left, size);
+                curr = splitAfter(right, size);
+                tail.next = merge(left, right);
+                while (tail.next != null) {
+                    tail = tail.next;
+                }
+            }
+        }
+        return dummy.next;
+    }
+
+    private ListNode splitAfter(ListNode head, int count) {
+        for (int i = 1; head != null && i < count; i++) {
+            head = head.next;
+        }
+        if (head == null) return null;
+        ListNode nextHead = head.next;
+        head.next = null;
+        return nextHead;
     }
 
     private ListNode findMidPrev(ListNode head) {
