@@ -1,5 +1,8 @@
 package LinkedList_P2_ReorderList;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 /**
  * LeetCode 143: Reorder List
  *
@@ -57,5 +60,24 @@ public class LinkedList_P2_ReorderList {
             curr = next;
         }
         return prev;
+    }
+
+    public void reorderListDeque(ListNode head) {
+        if (head == null || head.next == null) return;
+        Deque<ListNode> deque = new ArrayDeque<>();
+        ListNode curr = head.next;
+        while (curr != null) {
+            deque.offerLast(curr);
+            curr = curr.next;
+        }
+
+        ListNode tail = head;
+        boolean takeLast = true;
+        while (!deque.isEmpty()) {
+            tail.next = takeLast ? deque.pollLast() : deque.pollFirst();
+            tail = tail.next;
+            takeLast = !takeLast;
+        }
+        tail.next = null;
     }
 }
