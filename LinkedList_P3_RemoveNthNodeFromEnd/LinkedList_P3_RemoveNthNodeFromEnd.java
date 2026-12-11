@@ -19,4 +19,15 @@ public class LinkedList_P3_RemoveNthNodeFromEnd {
             this.val = val;
         }
     }
+
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        if (head == null || n <= 0) {
+            return head;
+        }
+        return removeNthOnePass(head, n);
+    }
+
+    public ListNode removeNthOnePass(ListNode head, int n) {
+        return head;
+    }
 }
