@@ -60,4 +60,16 @@ public class LinkedList_P1_LinkedListCycleII {
         }
         return null;
     }
+
+    public int cycleLength(ListNode head) {
+        ListNode entry = detectCycleFloyd(head);
+        if (entry == null) return 0;
+        int len = 1;
+        ListNode curr = entry.next;
+        while (curr != entry) {
+            len++;
+            curr = curr.next;
+        }
+        return len;
+    }
 }
