@@ -1,7 +1,9 @@
 package LinkedList_P2_ReorderList;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
 
 /**
  * LeetCode 143: Reorder List
@@ -79,5 +81,17 @@ public class LinkedList_P2_ReorderList {
             takeLast = !takeLast;
         }
         tail.next = null;
+    }
+
+    public static ListNode fromArray(int... vals) {
+        ListNode dummy = new ListNode(0), tail = dummy;
+        for (int v : vals) { tail.next = new ListNode(v); tail = tail.next; }
+        return dummy.next;
+    }
+
+    public static List<Integer> toList(ListNode head) {
+        List<Integer> res = new ArrayList<>();
+        while (head != null) { res.add(head.val); head = head.next; }
+        return res;
     }
 }
