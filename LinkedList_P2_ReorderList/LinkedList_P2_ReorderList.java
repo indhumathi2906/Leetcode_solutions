@@ -32,6 +32,7 @@ public class LinkedList_P2_ReorderList {
         reorderListInPlace(head);
     }
 
+    // Approach 1: Split at middle, reverse tail half, then zip nodes alternately
     public void reorderListInPlace(ListNode head) {
         ListNode slow = head, fast = head;
         while (fast != null && fast.next != null) {
@@ -40,7 +41,7 @@ public class LinkedList_P2_ReorderList {
         }
 
         ListNode second = reverse(slow.next);
-        slow.next = null;
+        slow.next = null; // Cut first half cleanly to avoid cycles after zipping
 
         ListNode first = head;
         while (second != null) {
@@ -64,6 +65,7 @@ public class LinkedList_P2_ReorderList {
         return prev;
     }
 
+    // Approach 2: Double-ended queue alternates polling back and front nodes
     public void reorderListDeque(ListNode head) {
         if (head == null || head.next == null) return;
         Deque<ListNode> deque = new ArrayDeque<>();
