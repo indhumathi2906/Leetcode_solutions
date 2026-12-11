@@ -73,7 +73,23 @@ A focused collection of 2 classic Design & Linked List pointer problems in Java,
 A structured collection of 5 classic Matrix and Prefix Sum problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
 
 | Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|
+## Linked Lists & Fast-Slow Pointers Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Linked List and Fast-Slow Pointer problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
 |---|---|---|---|
+| **LinkedList P1** | [142. Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) | [`LinkedList_P1_LinkedListCycleII/LinkedList_P1_LinkedListCycleII.java`](./LinkedList_P1_LinkedListCycleII/LinkedList_P1_LinkedListCycleII.java) | Floyd's Cycle Entry, HashSet, Cycle Length |
+| **LinkedList P2** | [143. Reorder List](https://leetcode.com/problems/reorder-list/) | [`LinkedList_P2_ReorderList/LinkedList_P2_ReorderList.java`](./LinkedList_P2_ReorderList/LinkedList_P2_ReorderList.java) | Split-Reverse-Zip, `ArrayDeque` Alternating |
+| **LinkedList P3** | [19. Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | [`LinkedList_P3_RemoveNthNodeFromEnd/LinkedList_P3_RemoveNthNodeFromEnd.java`](./LinkedList_P3_RemoveNthNodeFromEnd/LinkedList_P3_RemoveNthNodeFromEnd.java) | One-Pass Gap-$N$, Two-Pass Length |
+| **LinkedList P4** | [148. Sort List](https://leetcode.com/problems/sort-list/) | [`LinkedList_P4_SortList/LinkedList_P4_SortList.java`](./LinkedList_P4_SortList/LinkedList_P4_SortList.java) | Top-Down Merge Sort, $O(1)$ Bottom-Up Sort |
+| **LinkedList P5** | [25. Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | [`LinkedList_P5_ReverseNodesInKGroup/LinkedList_P5_ReverseNodesInKGroup.java`](./LinkedList_P5_ReverseNodesInKGroup/LinkedList_P5_ReverseNodesInKGroup.java) | Iterative Rewire, Recursive $k$-Group |
+
+- **Combined Master Java File:** [`LinkedList_Solutions.java`](./LinkedList_Solutions.java)
+- **Full Documentation & Guide:** [`LinkedList_Collection.md`](./LinkedList_Collection.md)
+
+---|---|---|---|
 | **MatrixPrefix P1** | [48. Rotate Image](https://leetcode.com/problems/rotate-image/) | [`MatrixPrefix_P1_RotateImage/MatrixPrefix_P1_RotateImage.java`](./MatrixPrefix_P1_RotateImage/MatrixPrefix_P1_RotateImage.java) | Transpose + Reverse, 4-Way Ring, CCW 90 |
 | **MatrixPrefix P2** | [54. Spiral Matrix](https://leetcode.com/problems/spiral-matrix/) | [`MatrixPrefix_P2_SpiralMatrix/MatrixPrefix_P2_SpiralMatrix.java`](./MatrixPrefix_P2_SpiralMatrix/MatrixPrefix_P2_SpiralMatrix.java) | Boundary Shrink, Direction Walk, Generator |
 | **MatrixPrefix P3** | [73. Set Matrix Zeroes](https://leetcode.com/problems/set-matrix-zeroes/) | [`MatrixPrefix_P3_SetMatrixZeroes/MatrixPrefix_P3_SetMatrixZeroes.java`](./MatrixPrefix_P3_SetMatrixZeroes/MatrixPrefix_P3_SetMatrixZeroes.java) | $O(1)$ Row-0/Col-0 Markers, Boolean Sets |
