@@ -1,5 +1,14 @@
 package LinkedList_P5_ReverseNodesInKGroup;
 
+/**
+ * LeetCode 25: Reverse Nodes in k-Group
+ *
+ * Given the head of a linked list, reverse the nodes of the list k at a time
+ * and return the modified list, leaving trailing nodes (< k) in original order.
+ *
+ * Time Complexity: O(N)
+ * Space Complexity: O(1) iterative / O(N / K) recursive
+ */
 public class LinkedList_P5_ReverseNodesInKGroup {
 
     public static class ListNode {
