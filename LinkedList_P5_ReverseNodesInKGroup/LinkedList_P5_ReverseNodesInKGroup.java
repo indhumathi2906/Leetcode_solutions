@@ -30,6 +30,7 @@ public class LinkedList_P5_ReverseNodesInKGroup {
         return reverseKGroupIterative(head, k);
     }
 
+    // Approach 1: Reverse each k-node slice directly onto groupNext, then rewire groupPrev
     public ListNode reverseKGroupIterative(ListNode head, int k) {
         ListNode dummy = new ListNode(0);
         dummy.next = head;
@@ -37,7 +38,7 @@ public class LinkedList_P5_ReverseNodesInKGroup {
 
         while (true) {
             ListNode kth = getKthNode(groupPrev, k);
-            if (kth == null) break;
+            if (kth == null) break; // Fewer than k nodes remain; leave trailing suffix unchanged
 
             ListNode groupNext = kth.next;
             ListNode prev = groupNext;
@@ -49,7 +50,7 @@ public class LinkedList_P5_ReverseNodesInKGroup {
                 curr = tmp;
             }
 
-            ListNode newGroupTail = groupPrev.next;
+            ListNode newGroupTail = groupPrev.next; // Original head of this slice becomes tail
             groupPrev.next = kth;
             groupPrev = newGroupTail;
         }
@@ -65,6 +66,7 @@ public class LinkedList_P5_ReverseNodesInKGroup {
         return curr;
     }
 
+    // Approach 2: Recursively reverse suffix first, then prepend k reversed nodes onto it
     public ListNode reverseKGroupRecursive(ListNode head, int k) {
         ListNode probe = head;
         for (int i = 0; i < k; i++) {
