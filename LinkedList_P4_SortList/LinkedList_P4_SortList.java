@@ -19,4 +19,15 @@ public class LinkedList_P4_SortList {
             this.val = val;
         }
     }
+
+    public ListNode sortList(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        return sortListBottomUp(head);
+    }
+
+    public ListNode sortListBottomUp(ListNode head) {
+        return head;
+    }
 }
