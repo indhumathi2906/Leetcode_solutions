@@ -19,4 +19,15 @@ public class LinkedList_P5_ReverseNodesInKGroup {
             this.val = val;
         }
     }
+
+    public ListNode reverseKGroup(ListNode head, int k) {
+        if (head == null || k <= 1) {
+            return head;
+        }
+        return reverseKGroupIterative(head, k);
+    }
+
+    public ListNode reverseKGroupIterative(ListNode head, int k) {
+        return head;
+    }
 }
