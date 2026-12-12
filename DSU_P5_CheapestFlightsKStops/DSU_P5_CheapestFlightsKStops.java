@@ -8,7 +8,13 @@ import java.util.*;
  */
 public class DSU_P5_CheapestFlightsKStops {
 
+    private static final int INF = Integer.MAX_VALUE / 2;
+
     public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
-        return -1;
+        if (src == dst) return 0;
+        int[] dist = new int[n];
+        Arrays.fill(dist, INF);
+        dist[src] = 0;
+        return dist[dst] >= INF ? -1 : dist[dst];
     }
 }
