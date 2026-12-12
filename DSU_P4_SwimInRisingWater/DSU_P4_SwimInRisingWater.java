@@ -34,6 +34,7 @@ public class DSU_P4_SwimInRisingWater {
             int elev = curr[0];
             int r = curr[1];
             int c = curr[2];
+            // Track highest bottleneck elevation popped so far along the greedy frontier
             maxElevation = Math.max(maxElevation, elev);
             if (r == n - 1 && c == n - 1) {
                 return maxElevation;
