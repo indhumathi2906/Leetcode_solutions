@@ -126,6 +126,7 @@ public class DSU_P1_RedundantConnection {
         for (int i = edges.length - 1; i >= 0; i--) {
             int u = edges[i][0];
             int v = edges[i][1];
+            // Walk edges backward to return the latest cycle edge in input order
             if (degree[u] >= 2 && degree[v] >= 2) {
                 return edges[i];
             }
