@@ -109,4 +109,16 @@ public class DSU_P5_CheapestFlightsKStops {
     public int findCheapestUnconstrained(int n, int[][] flights, int src, int dst) {
         return findCheapestPrice(n, flights, src, dst, n - 1);
     }
+
+    public static void main(String[] args) {
+        DSU_P5_CheapestFlightsKStops solver = new DSU_P5_CheapestFlightsKStops();
+        int[][] flights = {
+            {0, 1, 100}, {1, 2, 100}, {2, 0, 100},
+            {1, 3, 600}, {2, 3, 200}
+        };
+        System.out.println("Bellman-Ford (k=1): " + solver.findCheapestPrice(4, flights, 0, 3, 1));
+        System.out.println("BFS (k=1): " + solver.findCheapestPriceBFS(4, flights, 0, 3, 1));
+        System.out.println("Dijkstra (k=0): " + solver.findCheapestPriceDijkstra(4, flights, 0, 3, 0));
+        System.out.println("Unconstrained: " + solver.findCheapestUnconstrained(4, flights, 0, 3));
+    }
 }
