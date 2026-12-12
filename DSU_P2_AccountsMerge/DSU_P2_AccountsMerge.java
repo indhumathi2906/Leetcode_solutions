@@ -70,4 +70,53 @@ public class DSU_P2_AccountsMerge {
         }
         return merged;
     }
+
+    /**
+     * Approach 2: Email Graph + DFS Connected Components.
+     * Time Complexity: O(E log E), Space Complexity: O(E).
+     */
+    public List<List<String>> accountsMergeDFS(List<List<String>> accounts) {
+        Map<String, List<String>> graph = new HashMap<>();
+        Map<String, String> emailToName = new HashMap<>();
+
+        for (List<String> acc : accounts) {
+            String name = acc.get(0);
+            String firstEmail = acc.get(1);
+            emailToName.put(firstEmail, name);
+            graph.computeIfAbsent(firstEmail, k -> new ArrayList<>());
+            for (int i = 2; i < acc.size(); i++) {
+                String email = acc.get(i);
+                emailToName.put(email, name);
+                graph.computeIfAbsent(firstEmail, k -> new ArrayList<>()).add(email);
+                graph.computeIfAbsent(email, k -> new ArrayList<>()).add(firstEmail);
+            }
+        }
+
+        Set<String> visited = new HashSet<>();
+        List<List<String>> result = new ArrayList<>();
+        for (String email : emailToName.keySet()) {
+            if (!visited.contains(email)) {
+                List<String> component = new ArrayList<>();
+                dfsCollect(graph, email, visited, component);
+                Collections.sort(component);
+                component.add(0, emailToName.get(email));
+                result.add(component);
+            }
+        }
+        return result;
+    }
+
+    private void dfsCollect(
+            Map<String, List<String>> graph,
+            String curr,
+            Set<String> visited,
+            List<String> component) {
+        visited.add(curr);
+        component.add(curr);
+        for (String next : graph.getOrDefault(curr, Collections.emptyList())) {
+            if (!visited.contains(next)) {
+                dfsCollect(graph, next, visited, component);
+            }
+        }
+    }
 }
