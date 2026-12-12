@@ -148,4 +148,12 @@ public class DSU_P4_SwimInRisingWater {
         }
         return false;
     }
+
+    /**
+     * Helper: Compute minimum elevation at start or destination as a quick lower bound.
+     */
+    public int minimumLowerBound(int[][] grid) {
+        int n = grid.length;
+        return Math.max(grid[0][0], grid[n - 1][n - 1]);
+    }
 }
