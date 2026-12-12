@@ -86,4 +86,56 @@ public class DSU_Graph_Solutions {
         }
         return cost;
     }
+
+    // 4. LC 778: Swim in Rising Water
+    public static int swimInWater(int[][] grid) {
+        int n = grid.length;
+        boolean[][] seen = new boolean[n][n];
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        pq.offer(new int[]{grid[0][0], 0, 0});
+        seen[0][0] = true;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        int maxT = 0;
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            maxT = Math.max(maxT, cur[0]);
+            if (cur[1] == n - 1 && cur[2] == n - 1) return maxT;
+            for (int[] d : dirs) {
+                int nr = cur[1] + d[0], nc = cur[2] + d[1];
+                if (nr >= 0 && nr < n && nc >= 0 && nc < n && !seen[nr][nc]) {
+                    seen[nr][nc] = true;
+                    pq.offer(new int[]{grid[nr][nc], nr, nc});
+                }
+            }
+        }
+        return -1;
+    }
+
+    // 5. LC 787: Cheapest Flights Within K Stops
+    public static int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+        final int inf = Integer.MAX_VALUE / 2;
+        int[] dist = new int[n];
+        Arrays.fill(dist, inf);
+        dist[src] = 0;
+        for (int i = 0; i <= k; i++) {
+            int[] next = Arrays.copyOf(dist, n);
+            for (int[] f : flights) {
+                if (dist[f[0]] < inf && dist[f[0]] + f[2] < next[f[1]]) {
+                    next[f[1]] = dist[f[0]] + f[2];
+                }
+            }
+            dist = next;
+        }
+        return dist[dst] >= inf ? -1 : dist[dst];
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Redundant Edge: "
+                + Arrays.toString(findRedundantConnection(new int[][]{{1, 2}, {1, 3}, {2, 3}})));
+        System.out.println("MST Cost: "
+                + minCostConnectPoints(new int[][]{{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}}));
+        System.out.println("Swim Time: " + swimInWater(new int[][]{{0, 2}, {1, 3}}));
+        System.out.println("Cheapest Flight: " + findCheapestPrice(
+                3, new int[][]{{0, 1, 100}, {1, 2, 100}, {0, 2, 500}}, 0, 2, 1));
+    }
 }
