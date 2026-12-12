@@ -50,4 +50,57 @@ public class DSU_P3_MinCostConnectPoints {
         }
         return totalCost;
     }
+
+    /**
+     * Approach 2: Kruskal's Algorithm with Disjoint Set Union.
+     * Time Complexity: O(N^2 log N), Space Complexity: O(N^2).
+     */
+    public int minCostKruskal(int[][] points) {
+        if (points == null || points.length <= 1) return 0;
+        int n = points.length;
+        int totalEdges = n * (n - 1) / 2;
+        int[][] edges = new int[totalEdges][3];
+        int idx = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                edges[idx][0] = manhattan(points[i], points[j]);
+                edges[idx][1] = i;
+                edges[idx][2] = j;
+                idx++;
+            }
+        }
+        Arrays.sort(edges, Comparator.comparingInt(e -> e[0]));
+
+        int[] parent = new int[n];
+        int[] rank = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+
+        int cost = 0;
+        int edgesUsed = 0;
+        for (int[] e : edges) {
+            if (union(parent, rank, e[1], e[2])) {
+                cost += e[0];
+                if (++edgesUsed == n - 1) break;
+            }
+        }
+        return cost;
+    }
+
+    private int find(int[] parent, int x) {
+        if (parent[x] != x) parent[x] = find(parent, parent[x]);
+        return parent[x];
+    }
+
+    private boolean union(int[] parent, int[] rank, int a, int b) {
+        int ra = find(parent, a);
+        int rb = find(parent, b);
+        if (ra == rb) return false;
+        if (rank[ra] < rank[rb]) parent[ra] = rb;
+        else if (rank[ra] > rank[rb]) parent[rb] = ra;
+        else {
+            parent[rb] = ra;
+            rank[ra]++;
+        }
+        return true;
+    }
 }
