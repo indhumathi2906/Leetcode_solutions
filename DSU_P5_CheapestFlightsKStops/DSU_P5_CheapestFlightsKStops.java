@@ -94,6 +94,7 @@ public class DSU_P5_CheapestFlightsKStops {
             int[] cur = pq.poll();
             int cost = cur[0], u = cur[1], edgesUsed = cur[2];
             if (u == dst) return cost;
+            // Allow revisiting a node only if reached with strictly fewer edges at higher cost
             if (edgesUsed > k || edgesUsed >= minSteps[u]) continue;
             minSteps[u] = edgesUsed;
 
