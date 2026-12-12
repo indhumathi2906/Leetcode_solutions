@@ -37,6 +37,7 @@ public class DSU_P3_MinCostConnectPoints {
             }
 
             inMst[curr] = true;
+            // Relax frontier distances from the newly added MST node `curr`
             totalCost += bestDist;
 
             for (int next = 0; next < n; next++) {
