@@ -11,6 +11,7 @@ public class DSU_P2_AccountsMerge {
 
     private int find(int[] parent, int x) {
         while (parent[x] != x) {
+            // Path halving keeps repeated find() lookups nearly constant
             parent[x] = parent[parent[x]];
             x = parent[x];
         }
