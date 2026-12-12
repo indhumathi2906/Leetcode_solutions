@@ -189,6 +189,23 @@ A structured collection of 5 classic Linked List and Fast-Slow Pointer problems 
 
 ---
 
+## Union-Find & Advanced Graphs Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Disjoint Set Union, MST, and constrained Shortest-Path problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **DSU P1** | [684. Redundant Connection](https://leetcode.com/problems/redundant-connection/) | [`DSU_P1_RedundantConnection/DSU_P1_RedundantConnection.java`](./DSU_P1_RedundantConnection/DSU_P1_RedundantConnection.java) | Path-Compressed DSU, DFS Cycle, Leaf Peel |
+| **DSU P2** | [721. Accounts Merge](https://leetcode.com/problems/accounts-merge/) | [`DSU_P2_AccountsMerge/DSU_P2_AccountsMerge.java`](./DSU_P2_AccountsMerge/DSU_P2_AccountsMerge.java) | DSU by Email Owner, Graph DFS, Graph BFS |
+| **DSU P3** | [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/) | [`DSU_P3_MinCostConnectPoints/DSU_P3_MinCostConnectPoints.java`](./DSU_P3_MinCostConnectPoints/DSU_P3_MinCostConnectPoints.java) | Dense Prim $O(N^2)$, Kruskal DSU, Heap Prim |
+| **DSU P4** | [778. Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/) | [`DSU_P4_SwimInRisingWater/DSU_P4_SwimInRisingWater.java`](./DSU_P4_SwimInRisingWater/DSU_P4_SwimInRisingWater.java) | Min-Max Dijkstra, Rising DSU, Binary Search |
+| **DSU P5** | [787. Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | [`DSU_P5_CheapestFlightsKStops/DSU_P5_CheapestFlightsKStops.java`](./DSU_P5_CheapestFlightsKStops/DSU_P5_CheapestFlightsKStops.java) | Layered Bellman-Ford, Hop BFS, State Dijkstra |
+
+- **Combined Master Java File:** [`DSU_Graph_Solutions.java`](./DSU_Graph_Solutions.java)
+- **Full Documentation & Guide:** [`DSU_Graph_Collection.md`](./DSU_Graph_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
