@@ -156,4 +156,19 @@ public class DSU_P4_SwimInRisingWater {
         int n = grid.length;
         return Math.max(grid[0][0], grid[n - 1][n - 1]);
     }
+
+    public static void main(String[] args) {
+        DSU_P4_SwimInRisingWater solver = new DSU_P4_SwimInRisingWater();
+        int[][] grid = {
+            {0, 1, 2, 3, 4},
+            {24, 23, 22, 21, 5},
+            {12, 13, 14, 15, 16},
+            {11, 17, 18, 19, 20},
+            {10, 9, 8, 7, 6}
+        };
+        System.out.println("Dijkstra Swim Time: " + solver.swimInWater(grid));
+        System.out.println("DSU Swim Time: " + solver.swimInWaterDSU(grid));
+        System.out.println("Binary Search Swim Time: " + solver.swimInWaterBinarySearch(grid));
+        System.out.println("Endpoint Lower Bound: " + solver.minimumLowerBound(grid));
+    }
 }
