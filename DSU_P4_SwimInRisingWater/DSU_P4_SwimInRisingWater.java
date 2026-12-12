@@ -50,4 +50,61 @@ public class DSU_P4_SwimInRisingWater {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: Disjoint Set Union by Rising Water Level.
+     * Sort cells by elevation and connect submerged neighbors until (0,0) links to (n-1,n-1).
+     * Time Complexity: O(N^2 log N), Space Complexity: O(N^2).
+     */
+    public int swimInWaterDSU(int[][] grid) {
+        int n = grid.length;
+        if (n <= 1) return grid[0][0];
+
+        int total = n * n;
+        int[][] posByTime = new int[total][2];
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                posByTime[grid[r][c]][0] = r;
+                posByTime[grid[r][c]][1] = c;
+            }
+        }
+
+        int[] parent = new int[total];
+        int[] rank = new int[total];
+        for (int i = 0; i < total; i++) parent[i] = i;
+
+        for (int t = 0; t < total; t++) {
+            int r = posByTime[t][0];
+            int c = posByTime[t][1];
+            int id = r * n + c;
+            for (int[] d : DIRS) {
+                int nr = r + d[0];
+                int nc = c + d[1];
+                if (inBounds(nr, nc, n) && grid[nr][nc] <= t) {
+                    union(parent, rank, id, nr * n + nc);
+                }
+            }
+            if (find(parent, 0) == find(parent, total - 1)) {
+                return t;
+            }
+        }
+        return total - 1;
+    }
+
+    private int find(int[] parent, int x) {
+        if (parent[x] != x) parent[x] = find(parent, parent[x]);
+        return parent[x];
+    }
+
+    private void union(int[] parent, int[] rank, int a, int b) {
+        int ra = find(parent, a);
+        int rb = find(parent, b);
+        if (ra == rb) return;
+        if (rank[ra] < rank[rb]) parent[ra] = rb;
+        else if (rank[ra] > rank[rb]) parent[rb] = ra;
+        else {
+            parent[rb] = ra;
+            rank[ra]++;
+        }
+    }
 }
