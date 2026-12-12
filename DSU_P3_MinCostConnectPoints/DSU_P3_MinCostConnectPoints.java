@@ -103,4 +103,34 @@ public class DSU_P3_MinCostConnectPoints {
         }
         return true;
     }
+
+    /**
+     * Approach 3: Min-Heap Prim's Algorithm.
+     */
+    public int minCostPrimHeap(int[][] points) {
+        if (points == null || points.length <= 1) return 0;
+        int n = points.length;
+        boolean[] visited = new boolean[n];
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        pq.offer(new int[]{0, 0});
+
+        int cost = 0;
+        int connected = 0;
+        while (connected < n && !pq.isEmpty()) {
+            int[] top = pq.poll();
+            int dist = top[0];
+            int u = top[1];
+            if (visited[u]) continue;
+            visited[u] = true;
+            cost += dist;
+            connected++;
+
+            for (int v = 0; v < n; v++) {
+                if (!visited[v]) {
+                    pq.offer(new int[]{manhattan(points[u], points[v]), v});
+                }
+            }
+        }
+        return cost;
+    }
 }
