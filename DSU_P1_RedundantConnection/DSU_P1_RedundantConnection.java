@@ -20,9 +20,41 @@ public class DSU_P1_RedundantConnection {
                 parent[i] = i;
             }
         }
+
+        int find(int x) {
+            if (parent[x] != x) {
+                parent[x] = find(parent[x]);
+            }
+            return parent[x];
+        }
+
+        boolean union(int a, int b) {
+            int ra = find(a);
+            int rb = find(b);
+            if (ra == rb) return false;
+            if (rank[ra] < rank[rb]) {
+                parent[ra] = rb;
+            } else if (rank[ra] > rank[rb]) {
+                parent[rb] = ra;
+            } else {
+                parent[rb] = ra;
+                rank[ra]++;
+            }
+            return true;
+        }
     }
 
+    /**
+     * Approach 1: Disjoint Set Union (Path Compression + Union by Rank).
+     * Time Complexity: O(N * alpha(N)), Space Complexity: O(N).
+     */
     public int[] findRedundantConnection(int[][] edges) {
+        DisjointSet dsu = new DisjointSet(edges.length);
+        for (int[] edge : edges) {
+            if (!dsu.union(edge[0], edge[1])) {
+                return edge;
+            }
+        }
         return new int[0];
     }
 }
