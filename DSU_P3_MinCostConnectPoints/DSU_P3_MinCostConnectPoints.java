@@ -8,7 +8,12 @@ import java.util.*;
  */
 public class DSU_P3_MinCostConnectPoints {
 
+    private int manhattan(int[] a, int[] b) {
+        return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+    }
+
     public int minCostConnectPoints(int[][] points) {
+        if (points == null || points.length <= 1) return 0;
         return 0;
     }
 }
