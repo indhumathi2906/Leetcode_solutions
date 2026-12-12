@@ -22,6 +22,7 @@ public class DSU_P5_CheapestFlightsKStops {
         dist[src] = 0;
 
         for (int step = 0; step <= k; step++) {
+            // Snapshot previous layer so one iteration advances by at most 1 edge
             int[] next = Arrays.copyOf(dist, n);
             boolean updated = false;
             for (int[] f : flights) {
