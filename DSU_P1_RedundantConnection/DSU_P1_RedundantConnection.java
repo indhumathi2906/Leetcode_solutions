@@ -145,4 +145,15 @@ public class DSU_P1_RedundantConnection {
         }
         return components;
     }
+
+    public static void main(String[] args) {
+        DSU_P1_RedundantConnection solver = new DSU_P1_RedundantConnection();
+        int[][] edges1 = {{1, 2}, {1, 3}, {2, 3}};
+        int[][] edges2 = {{1, 2}, {2, 3}, {3, 4}, {1, 4}, {1, 5}};
+        System.out.println("DSU Case 1: " + Arrays.toString(solver.findRedundantConnection(edges1)));
+        System.out.println("DFS Case 2: " + Arrays.toString(solver.findRedundantConnectionDFS(edges2)));
+        System.out.println("Leaf Peel Case 2: "
+                + Arrays.toString(solver.findRedundantConnectionLeafPeel(edges2)));
+        System.out.println("Components after Case 2: " + solver.countComponents(5, edges2));
+    }
 }
