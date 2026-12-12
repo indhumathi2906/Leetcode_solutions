@@ -9,6 +9,19 @@ import java.util.*;
  */
 public class DSU_P1_RedundantConnection {
 
+    private static class DisjointSet {
+        private final int[] parent;
+        private final int[] rank;
+
+        DisjointSet(int n) {
+            this.parent = new int[n + 1];
+            this.rank = new int[n + 1];
+            for (int i = 0; i <= n; i++) {
+                parent[i] = i;
+            }
+        }
+    }
+
     public int[] findRedundantConnection(int[][] edges) {
         return new int[0];
     }
