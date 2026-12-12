@@ -48,6 +48,7 @@ public class DSU_P2_AccountsMerge {
             List<String> acc = accounts.get(i);
             for (int j = 1; j < acc.size(); j++) {
                 String email = acc.get(j);
+                // First owner claims the email; subsequent owners merge into that account's set
                 Integer prevAcc = emailToAccount.putIfAbsent(email, i);
                 if (prevAcc != null) {
                     union(parent, size, i, prevAcc);
