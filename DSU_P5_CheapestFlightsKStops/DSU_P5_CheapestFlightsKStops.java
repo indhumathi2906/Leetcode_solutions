@@ -36,4 +36,41 @@ public class DSU_P5_CheapestFlightsKStops {
         }
         return dist[dst] >= INF ? -1 : dist[dst];
     }
+
+    /**
+     * Approach 2: Level-by-Level BFS (SPFA Bounded by K+1 Hops).
+     * Time Complexity: O(K * E), Space Complexity: O(N + E).
+     */
+    public int findCheapestPriceBFS(int n, int[][] flights, int src, int dst, int k) {
+        List<List<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] f : flights) {
+            adj.get(f[0]).add(new int[]{f[1], f[2]});
+        }
+
+        int[] best = new int[n];
+        Arrays.fill(best, INF);
+        best[src] = 0;
+
+        Deque<int[]> q = new ArrayDeque<>();
+        q.offer(new int[]{src, 0});
+        int stops = 0;
+
+        while (!q.isEmpty() && stops <= k) {
+            int sz = q.size();
+            for (int i = 0; i < sz; i++) {
+                int[] cur = q.poll();
+                int u = cur[0], cost = cur[1];
+                for (int[] edge : adj.get(u)) {
+                    int v = edge[0], price = edge[1];
+                    if (cost + price < best[v]) {
+                        best[v] = cost + price;
+                        q.offer(new int[]{v, best[v]});
+                    }
+                }
+            }
+            stops++;
+        }
+        return best[dst] >= INF ? -1 : best[dst];
+    }
 }
