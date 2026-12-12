@@ -11,7 +11,13 @@ public class DSU_P4_SwimInRisingWater {
 
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
+    private boolean inBounds(int r, int c, int n) {
+        return r >= 0 && r < n && c >= 0 && c < n;
+    }
+
     public int swimInWater(int[][] grid) {
+        int n = grid.length;
+        if (n <= 1) return grid[0][0];
         return 0;
     }
 }
