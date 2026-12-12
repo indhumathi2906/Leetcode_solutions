@@ -119,4 +119,45 @@ public class DSU_P2_AccountsMerge {
             }
         }
     }
+
+    /**
+     * Approach 3: Iterative BFS Connected Component Merge.
+     */
+    public List<List<String>> accountsMergeBFS(List<List<String>> accounts) {
+        Map<String, List<String>> adj = new HashMap<>();
+        Map<String, String> owner = new HashMap<>();
+        for (List<String> acc : accounts) {
+            String name = acc.get(0);
+            String anchor = acc.get(1);
+            owner.put(anchor, name);
+            adj.computeIfAbsent(anchor, k -> new ArrayList<>());
+            for (int i = 2; i < acc.size(); i++) {
+                String mail = acc.get(i);
+                owner.put(mail, name);
+                adj.get(anchor).add(mail);
+                adj.computeIfAbsent(mail, k -> new ArrayList<>()).add(anchor);
+            }
+        }
+
+        Set<String> seen = new HashSet<>();
+        List<List<String>> merged = new ArrayList<>();
+        for (String email : owner.keySet()) {
+            if (seen.add(email)) {
+                List<String> emails = new ArrayList<>();
+                Deque<String> q = new ArrayDeque<>();
+                q.offer(email);
+                while (!q.isEmpty()) {
+                    String cur = q.poll();
+                    emails.add(cur);
+                    for (String nxt : adj.getOrDefault(cur, Collections.emptyList())) {
+                        if (seen.add(nxt)) q.offer(nxt);
+                    }
+                }
+                Collections.sort(emails);
+                emails.add(0, owner.get(email));
+                merged.add(emails);
+            }
+        }
+        return merged;
+    }
 }
