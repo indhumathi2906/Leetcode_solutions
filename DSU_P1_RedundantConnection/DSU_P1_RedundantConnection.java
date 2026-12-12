@@ -57,4 +57,37 @@ public class DSU_P1_RedundantConnection {
         }
         return new int[0];
     }
+
+    /**
+     * Approach 2: Incremental DFS Cycle Check.
+     * Before adding edge (u, v), test if u can already reach v.
+     * Time Complexity: O(N^2), Space Complexity: O(N).
+     */
+    public int[] findRedundantConnectionDFS(int[][] edges) {
+        int n = edges.length;
+        List<List<Integer>> graph = new ArrayList<>();
+        for (int i = 0; i <= n; i++) graph.add(new ArrayList<>());
+
+        for (int[] edge : edges) {
+            boolean[] visited = new boolean[n + 1];
+            if (!graph.get(edge[0]).isEmpty() && !graph.get(edge[1]).isEmpty()
+                    && canReach(graph, edge[0], edge[1], visited)) {
+                return edge;
+            }
+            graph.get(edge[0]).add(edge[1]);
+            graph.get(edge[1]).add(edge[0]);
+        }
+        return new int[0];
+    }
+
+    private boolean canReach(List<List<Integer>> graph, int src, int dst, boolean[] visited) {
+        if (src == dst) return true;
+        visited[src] = true;
+        for (int next : graph.get(src)) {
+            if (!visited[next] && canReach(graph, next, dst, visited)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
