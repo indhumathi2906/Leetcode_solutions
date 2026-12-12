@@ -84,6 +84,7 @@ public class DSU_P4_SwimInRisingWater {
                     union(parent, rank, id, nr * n + nc);
                 }
             }
+            // Stop immediately at the first water level t bridging source and sink
             if (find(parent, 0) == find(parent, total - 1)) {
                 return t;
             }
