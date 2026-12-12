@@ -131,4 +131,18 @@ public class DSU_P1_RedundantConnection {
         }
         return new int[0];
     }
+
+    /**
+     * Helper: Count total connected components given N nodes and an edge list.
+     */
+    public int countComponents(int n, int[][] edges) {
+        DisjointSet dsu = new DisjointSet(n);
+        int components = n;
+        for (int[] e : edges) {
+            if (dsu.union(e[0], e[1])) {
+                components--;
+            }
+        }
+        return components;
+    }
 }
