@@ -31,6 +31,7 @@ public class DSU_P1_RedundantConnection {
         boolean union(int a, int b) {
             int ra = find(a);
             int rb = find(b);
+            // Both endpoints already share a root, so this edge closes a cycle
             if (ra == rb) return false;
             if (rank[ra] < rank[rb]) {
                 parent[ra] = rb;
