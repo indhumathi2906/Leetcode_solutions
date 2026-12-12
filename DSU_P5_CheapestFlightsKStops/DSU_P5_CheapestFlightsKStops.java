@@ -102,4 +102,11 @@ public class DSU_P5_CheapestFlightsKStops {
         }
         return -1;
     }
+
+    /**
+     * Helper: Return minimum cost without any stop limit (unconstrained Dijkstra / Bellman-Ford).
+     */
+    public int findCheapestUnconstrained(int n, int[][] flights, int src, int dst) {
+        return findCheapestPrice(n, flights, src, dst, n - 1);
+    }
 }
