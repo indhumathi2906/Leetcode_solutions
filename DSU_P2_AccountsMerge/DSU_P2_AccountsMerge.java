@@ -160,4 +160,14 @@ public class DSU_P2_AccountsMerge {
         }
         return merged;
     }
+
+    /**
+     * Helper: Sort merged accounts deterministically by owner then first email for testing.
+     */
+    public List<List<String>> canonicalize(List<List<String>> merged) {
+        List<List<String>> copy = new ArrayList<>(merged);
+        copy.sort(Comparator.comparing((List<String> l) -> l.get(0))
+                .thenComparing(l -> l.size() > 1 ? l.get(1) : ""));
+        return copy;
+    }
 }
