@@ -80,6 +80,7 @@ public class DSU_P3_MinCostConnectPoints {
         for (int[] e : edges) {
             if (union(parent, rank, e[1], e[2])) {
                 cost += e[0];
+                // An N-vertex spanning tree requires exactly N - 1 edges
                 if (++edgesUsed == n - 1) break;
             }
         }
