@@ -133,4 +133,34 @@ public class DSU_P3_MinCostConnectPoints {
         }
         return cost;
     }
+
+    /**
+     * Helper: Return the bottleneck (maximum single edge) weight in the MST.
+     */
+    public int bottleneckEdgeWeight(int[][] points) {
+        if (points == null || points.length <= 1) return 0;
+        int n = points.length;
+        int[] minDist = new int[n];
+        boolean[] inMst = new boolean[n];
+        Arrays.fill(minDist, Integer.MAX_VALUE);
+        minDist[0] = 0;
+
+        int maxEdge = 0;
+        for (int iter = 0; iter < n; iter++) {
+            int curr = -1;
+            for (int i = 0; i < n; i++) {
+                if (!inMst[i] && (curr == -1 || minDist[i] < minDist[curr])) {
+                    curr = i;
+                }
+            }
+            inMst[curr] = true;
+            maxEdge = Math.max(maxEdge, minDist[curr]);
+            for (int next = 0; next < n; next++) {
+                if (!inMst[next]) {
+                    minDist[next] = Math.min(minDist[next], manhattan(points[curr], points[next]));
+                }
+            }
+        }
+        return maxEdge;
+    }
 }
