@@ -163,4 +163,13 @@ public class DSU_P3_MinCostConnectPoints {
         }
         return maxEdge;
     }
+
+    public static void main(String[] args) {
+        DSU_P3_MinCostConnectPoints solver = new DSU_P3_MinCostConnectPoints();
+        int[][] pts = {{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}};
+        System.out.println("Dense Prim MST Cost: " + solver.minCostConnectPoints(pts));
+        System.out.println("Kruskal MST Cost: " + solver.minCostKruskal(pts));
+        System.out.println("Heap Prim MST Cost: " + solver.minCostPrimHeap(pts));
+        System.out.println("MST Bottleneck Edge: " + solver.bottleneckEdgeWeight(pts));
+    }
 }
