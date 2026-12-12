@@ -73,4 +73,33 @@ public class DSU_P5_CheapestFlightsKStops {
         }
         return best[dst] >= INF ? -1 : best[dst];
     }
+
+    /**
+     * Approach 3: Dijkstra with Hop-Count Pruning (stops[node] state tracking).
+     */
+    public int findCheapestPriceDijkstra(int n, int[][] flights, int src, int dst, int k) {
+        List<List<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] f : flights) {
+            adj.get(f[0]).add(new int[]{f[1], f[2]});
+        }
+
+        int[] minSteps = new int[n];
+        Arrays.fill(minSteps, Integer.MAX_VALUE);
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        pq.offer(new int[]{0, src, 0});
+
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            int cost = cur[0], u = cur[1], edgesUsed = cur[2];
+            if (u == dst) return cost;
+            if (edgesUsed > k || edgesUsed >= minSteps[u]) continue;
+            minSteps[u] = edgesUsed;
+
+            for (int[] edge : adj.get(u)) {
+                pq.offer(new int[]{cost + edge[1], edge[0], edgesUsed + 1});
+            }
+        }
+        return -1;
+    }
 }
