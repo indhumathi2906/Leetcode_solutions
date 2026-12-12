@@ -30,7 +30,44 @@ public class DSU_P2_AccountsMerge {
         }
     }
 
+    /**
+     * Approach 1: Index-Based Disjoint Set Union by Email Ownership.
+     * Time Complexity: O(E log E), where E is total emails across accounts.
+     */
     public List<List<String>> accountsMerge(List<List<String>> accounts) {
-        return new ArrayList<>();
+        int n = accounts.size();
+        int[] parent = new int[n];
+        int[] size = new int[n];
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+
+        Map<String, Integer> emailToAccount = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            List<String> acc = accounts.get(i);
+            for (int j = 1; j < acc.size(); j++) {
+                String email = acc.get(j);
+                Integer prevAcc = emailToAccount.putIfAbsent(email, i);
+                if (prevAcc != null) {
+                    union(parent, size, i, prevAcc);
+                }
+            }
+        }
+
+        Map<Integer, TreeSet<String>> grouped = new HashMap<>();
+        for (Map.Entry<String, Integer> entry : emailToAccount.entrySet()) {
+            int root = find(parent, entry.getValue());
+            grouped.computeIfAbsent(root, k -> new TreeSet<>()).add(entry.getKey());
+        }
+
+        List<List<String>> merged = new ArrayList<>();
+        for (Map.Entry<Integer, TreeSet<String>> entry : grouped.entrySet()) {
+            List<String> row = new ArrayList<>();
+            row.add(accounts.get(entry.getKey()).get(0));
+            row.addAll(entry.getValue());
+            merged.add(row);
+        }
+        return merged;
     }
 }
