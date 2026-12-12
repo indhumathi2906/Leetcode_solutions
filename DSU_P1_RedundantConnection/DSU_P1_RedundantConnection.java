@@ -90,4 +90,45 @@ public class DSU_P1_RedundantConnection {
         }
         return false;
     }
+
+    /**
+     * Approach 3: Iterative Kahn's Degree-1 Leaf Peeling.
+     * Nodes remaining with degree >= 2 form the single cycle.
+     */
+    public int[] findRedundantConnectionLeafPeel(int[][] edges) {
+        int n = edges.length;
+        int[] degree = new int[n + 1];
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());
+
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+            degree[e[0]]++;
+            degree[e[1]]++;
+        }
+
+        Deque<Integer> queue = new ArrayDeque<>();
+        for (int i = 1; i <= n; i++) {
+            if (degree[i] == 1) queue.offer(i);
+        }
+
+        while (!queue.isEmpty()) {
+            int leaf = queue.poll();
+            for (int nei : adj.get(leaf)) {
+                if (--degree[nei] == 1) {
+                    queue.offer(nei);
+                }
+            }
+        }
+
+        for (int i = edges.length - 1; i >= 0; i--) {
+            int u = edges[i][0];
+            int v = edges[i][1];
+            if (degree[u] >= 2 && degree[v] >= 2) {
+                return edges[i];
+            }
+        }
+        return new int[0];
+    }
 }
