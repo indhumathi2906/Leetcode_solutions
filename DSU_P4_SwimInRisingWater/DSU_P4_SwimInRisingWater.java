@@ -107,4 +107,45 @@ public class DSU_P4_SwimInRisingWater {
             rank[ra]++;
         }
     }
+
+    /**
+     * Approach 3: Binary Search on Time + BFS Reachability Check.
+     * Time Complexity: O(N^2 log N), Space Complexity: O(N^2).
+     */
+    public int swimInWaterBinarySearch(int[][] grid) {
+        int n = grid.length;
+        int lo = Math.max(grid[0][0], grid[n - 1][n - 1]);
+        int hi = n * n - 1;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (canReachAtTime(grid, mid)) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return lo;
+    }
+
+    private boolean canReachAtTime(int[][] grid, int t) {
+        int n = grid.length;
+        boolean[][] seen = new boolean[n][n];
+        Deque<int[]> q = new ArrayDeque<>();
+        q.offer(new int[]{0, 0});
+        seen[0][0] = true;
+
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+            if (cur[0] == n - 1 && cur[1] == n - 1) return true;
+            for (int[] d : DIRS) {
+                int nr = cur[0] + d[0];
+                int nc = cur[1] + d[1];
+                if (inBounds(nr, nc, n) && !seen[nr][nc] && grid[nr][nc] <= t) {
+                    seen[nr][nc] = true;
+                    q.offer(new int[]{nr, nc});
+                }
+            }
+        }
+        return false;
+    }
 }
