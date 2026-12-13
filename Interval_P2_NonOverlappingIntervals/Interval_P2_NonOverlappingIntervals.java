@@ -30,4 +30,29 @@ public class Interval_P2_NonOverlappingIntervals {
         }
         return intervals.length - kept;
     }
+
+    /**
+     * Approach 2: Greedy Sort by Start Time Ascending.
+     * On overlap, drop whichever interval ends later to leave more room ahead.
+     * Time Complexity: O(N log N), Space Complexity: O(log N).
+     */
+    public int eraseOverlapSortByStart(int[][] intervals) {
+        if (intervals == null || intervals.length <= 1) {
+            return 0;
+        }
+        Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0])
+                .thenComparingInt(a -> a[1]));
+
+        int removals = 0;
+        int prevEnd = intervals[0][1];
+        for (int i = 1; i < intervals.length; i++) {
+            if (intervals[i][0] < prevEnd) {
+                removals++;
+                prevEnd = Math.min(prevEnd, intervals[i][1]);
+            } else {
+                prevEnd = intervals[i][1];
+            }
+        }
+        return removals;
+    }
 }
