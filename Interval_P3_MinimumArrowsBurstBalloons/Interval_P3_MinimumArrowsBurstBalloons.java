@@ -18,6 +18,7 @@ public class Interval_P3_MinimumArrowsBurstBalloons {
         if (points == null || points.length == 0) {
             return 0;
         }
+        // Integer.compare prevents signed overflow on extreme coordinates
         Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1]));
 
         int arrows = 1;
