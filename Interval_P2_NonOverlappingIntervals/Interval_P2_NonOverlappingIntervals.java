@@ -48,6 +48,7 @@ public class Interval_P2_NonOverlappingIntervals {
         for (int i = 1; i < intervals.length; i++) {
             if (intervals[i][0] < prevEnd) {
                 removals++;
+                // Keeping the smaller end time greedily maximizes capacity for later intervals
                 prevEnd = Math.min(prevEnd, intervals[i][1]);
             } else {
                 prevEnd = intervals[i][1];
