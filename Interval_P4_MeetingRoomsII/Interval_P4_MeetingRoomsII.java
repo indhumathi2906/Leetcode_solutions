@@ -52,6 +52,7 @@ public class Interval_P4_MeetingRoomsII {
 
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
         for (int[] meeting : copy) {
+            // Reuse the earliest-freeing room if it ended on or before meeting[0]
             if (!minHeap.isEmpty() && minHeap.peek() <= meeting[0]) {
                 minHeap.poll();
             }
