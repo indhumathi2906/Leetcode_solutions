@@ -92,4 +92,15 @@ public class Interval_P3_MinimumArrowsBurstBalloons {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        Interval_P3_MinimumArrowsBurstBalloons solver = new Interval_P3_MinimumArrowsBurstBalloons();
+        int[][] balloons = {{10, 16}, {2, 8}, {1, 6}, {7, 12}};
+        int[][] overflowTest = {{-2147483646, -2147483645}, {2147483646, 2147483647}};
+        List<Integer> shots = solver.getArrowCoordinates(balloons);
+        System.out.println("Min Arrows (End Sort): " + solver.findMinArrowShots(balloons));
+        System.out.println("Min Arrows (Start Sort): " + solver.findMinArrowShotsByStart(balloons));
+        System.out.println("Overflow Edge Case: " + solver.findMinArrowShots(overflowTest));
+        System.out.println("Shots: " + shots + ", Valid: " + solver.verifyArrows(balloons, shots));
+    }
 }
