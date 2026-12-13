@@ -72,6 +72,7 @@ public class Interval_P1_InsertInterval {
     }
 
     private void addOrMerge(List<int[]> merged, int[] cur) {
+        // Append directly when strictly disjoint; otherwise expand previous end
         if (merged.isEmpty() || merged.get(merged.size() - 1)[1] < cur[0]) {
             merged.add(cur);
         } else {
