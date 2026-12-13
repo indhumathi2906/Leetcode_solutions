@@ -99,4 +99,14 @@ public class Interval_P2_NonOverlappingIntervals {
         if (intervals == null || intervals.length == 0) return 0;
         return intervals.length - eraseOverlapIntervals(intervals);
     }
+
+    public static void main(String[] args) {
+        Interval_P2_NonOverlappingIntervals solver = new Interval_P2_NonOverlappingIntervals();
+        int[][] iv1 = {{1, 2}, {2, 3}, {3, 4}, {1, 3}};
+        int[][] iv2 = {{1, 2}, {1, 2}, {1, 2}};
+        System.out.println("End-Sort Removals: " + solver.eraseOverlapIntervals(iv1));
+        System.out.println("Start-Sort Removals: " + solver.eraseOverlapSortByStart(iv2));
+        System.out.println("DP Binary Search Removals: " + solver.eraseOverlapDP(iv1));
+        System.out.println("Max Kept Count: " + solver.maxDisjointCount(iv1));
+    }
 }
