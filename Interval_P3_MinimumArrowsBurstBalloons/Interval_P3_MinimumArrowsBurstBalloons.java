@@ -53,4 +53,26 @@ public class Interval_P3_MinimumArrowsBurstBalloons {
         }
         return arrows;
     }
+
+    /**
+     * Approach 3: Return Exact Optimal X-Coordinates for Each Arrow Shot.
+     */
+    public List<Integer> getArrowCoordinates(int[][] points) {
+        List<Integer> coords = new ArrayList<>();
+        if (points == null || points.length == 0) {
+            return coords;
+        }
+        int[][] copy = Arrays.copyOf(points, points.length);
+        Arrays.sort(copy, (a, b) -> Integer.compare(a[1], b[1]));
+
+        int currentX = copy[0][1];
+        coords.add(currentX);
+        for (int i = 1; i < copy.length; i++) {
+            if (copy[i][0] > currentX) {
+                currentX = copy[i][1];
+                coords.add(currentX);
+            }
+        }
+        return coords;
+    }
 }
