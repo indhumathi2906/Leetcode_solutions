@@ -118,4 +118,48 @@ public class Interval_P5_MaxProfitJobScheduling {
         }
         return maxFinishedProfit;
     }
+
+    /**
+     * Helper: Reconstruct chosen job indices achieving the optimal total profit.
+     */
+    public List<Integer> reconstructSelectedJobs(int[] startTime, int[] endTime, int[] profit) {
+        int n = startTime.length;
+        int[][] indexed = new int[n][4];
+        for (int i = 0; i < n; i++) {
+            indexed[i][0] = startTime[i];
+            indexed[i][1] = endTime[i];
+            indexed[i][2] = profit[i];
+            indexed[i][3] = i;
+        }
+        Arrays.sort(indexed, Comparator.comparingInt(a -> a[1]));
+
+        int[] ends = new int[n];
+        for (int i = 0; i < n; i++) ends[i] = indexed[i][1];
+
+        int[] dp = new int[n + 1];
+        boolean[] picked = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            int pred = findLatestCompatible(ends, indexed[i][0], i);
+            int take = dp[pred] + indexed[i][2];
+            if (take > dp[i]) {
+                dp[i + 1] = take;
+                picked[i] = true;
+            } else {
+                dp[i + 1] = dp[i];
+            }
+        }
+
+        List<Integer> chosen = new ArrayList<>();
+        int idx = n - 1;
+        while (idx >= 0) {
+            if (picked[idx]) {
+                chosen.add(indexed[idx][3]);
+                idx = findLatestCompatible(ends, indexed[idx][0], idx) - 1;
+            } else {
+                idx--;
+            }
+        }
+        Collections.reverse(chosen);
+        return chosen;
+    }
 }
