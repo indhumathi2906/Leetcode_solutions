@@ -206,6 +206,23 @@ A structured collection of 5 classic Disjoint Set Union, MST, and constrained Sh
 
 ---
 
+## Intervals & Sweep-Line Scheduling Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Interval, Sweep-Line, and Weighted Scheduling problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **Interval P1** | [57. Insert Interval](https://leetcode.com/problems/insert-interval/) | [`Interval_P1_InsertInterval/Interval_P1_InsertInterval.java`](./Interval_P1_InsertInterval/Interval_P1_InsertInterval.java) | 3-Phase Scan, Binary Search, Single Pass |
+| **Interval P2** | [435. Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) | [`Interval_P2_NonOverlappingIntervals/Interval_P2_NonOverlappingIntervals.java`](./Interval_P2_NonOverlappingIntervals/Interval_P2_NonOverlappingIntervals.java) | End-Sort Greedy, Start-Sort, Binary-Search DP |
+| **Interval P3** | [452. Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) | [`Interval_P3_MinimumArrowsBurstBalloons/Interval_P3_MinimumArrowsBurstBalloons.java`](./Interval_P3_MinimumArrowsBurstBalloons/Interval_P3_MinimumArrowsBurstBalloons.java) | End-Sort Safe Compare, Intersection Narrow |
+| **Interval P4** | [253. Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) | [`Interval_P4_MeetingRoomsII/Interval_P4_MeetingRoomsII.java`](./Interval_P4_MeetingRoomsII/Interval_P4_MeetingRoomsII.java) | 2-Pointer Sweep, Min-Heap, TreeMap Events |
+| **Interval P5** | [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/) | [`Interval_P5_MaxProfitJobScheduling/Interval_P5_MaxProfitJobScheduling.java`](./Interval_P5_MaxProfitJobScheduling/Interval_P5_MaxProfitJobScheduling.java) | End-Sort DP, Start-Sort DP, Min-Heap Sweep |
+
+- **Combined Master Java File:** [`Interval_Solutions.java`](./Interval_Solutions.java)
+- **Full Documentation & Guide:** [`Interval_Collection.md`](./Interval_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
