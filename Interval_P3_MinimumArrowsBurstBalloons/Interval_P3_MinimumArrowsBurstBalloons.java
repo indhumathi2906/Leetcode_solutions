@@ -75,4 +75,21 @@ public class Interval_P3_MinimumArrowsBurstBalloons {
         }
         return coords;
     }
+
+    /**
+     * Helper: Verify that every balloon is pierced by at least one arrow coordinate.
+     */
+    public boolean verifyArrows(int[][] points, List<Integer> arrowXs) {
+        for (int[] balloon : points) {
+            boolean hit = false;
+            for (int x : arrowXs) {
+                if (x >= balloon[0] && x <= balloon[1]) {
+                    hit = true;
+                    break;
+                }
+            }
+            if (!hit) return false;
+        }
+        return true;
+    }
 }
