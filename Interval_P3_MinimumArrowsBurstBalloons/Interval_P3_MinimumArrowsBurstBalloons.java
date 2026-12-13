@@ -10,6 +10,9 @@ import java.util.*;
 public class Interval_P3_MinimumArrowsBurstBalloons {
 
     public int findMinArrowShots(int[][] points) {
-        return 0;
+        if (points == null || points.length == 0) {
+            return 0;
+        }
+        return 1;
     }
 }
