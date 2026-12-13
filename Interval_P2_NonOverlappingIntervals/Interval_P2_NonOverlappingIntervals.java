@@ -91,4 +91,12 @@ public class Interval_P2_NonOverlappingIntervals {
         }
         return lo;
     }
+
+    /**
+     * Helper: Return the maximum number of non-overlapping intervals that can be kept.
+     */
+    public int maxDisjointCount(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) return 0;
+        return intervals.length - eraseOverlapIntervals(intervals);
+    }
 }
