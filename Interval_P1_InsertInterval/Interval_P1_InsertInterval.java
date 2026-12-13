@@ -78,4 +78,30 @@ public class Interval_P1_InsertInterval {
             last[1] = Math.max(last[1], cur[1]);
         }
     }
+
+    /**
+     * Approach 3: Single-Pass Immutable Copy Scan without Mutating Input Arrays.
+     */
+    public int[][] insertSinglePass(int[][] intervals, int[] newInterval) {
+        List<int[]> out = new ArrayList<>();
+        int[] pending = new int[]{newInterval[0], newInterval[1]};
+        boolean placed = false;
+
+        for (int[] iv : intervals) {
+            if (iv[1] < pending[0]) {
+                out.add(iv);
+            } else if (iv[0] > pending[1]) {
+                if (!placed) {
+                    out.add(pending);
+                    placed = true;
+                }
+                out.add(iv);
+            } else {
+                pending[0] = Math.min(pending[0], iv[0]);
+                pending[1] = Math.max(pending[1], iv[1]);
+            }
+        }
+        if (!placed) out.add(pending);
+        return out.toArray(new int[out.size()][]);
+    }
 }
