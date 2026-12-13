@@ -23,6 +23,7 @@ public class Interval_P2_NonOverlappingIntervals {
         int kept = 1;
         int prevEnd = intervals[0][1];
         for (int i = 1; i < intervals.length; i++) {
+            // Boundary equality (start == prevEnd) is valid and non-overlapping
             if (intervals[i][0] >= prevEnd) {
                 kept++;
                 prevEnd = intervals[i][1];
