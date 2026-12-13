@@ -59,4 +59,25 @@ public class Interval_P4_MeetingRoomsII {
         }
         return minHeap.size();
     }
+
+    /**
+     * Approach 3: Sweep-Line Event Delta Map (TreeMap Difference Sweep).
+     * +1 at start, -1 at end; handles arbitrary integer timestamps cleanly.
+     */
+    public int minMeetingRoomsSweepLine(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) return 0;
+        TreeMap<Integer, Integer> events = new TreeMap<>();
+        for (int[] iv : intervals) {
+            events.merge(iv[0], 1, Integer::sum);
+            events.merge(iv[1], -1, Integer::sum);
+        }
+
+        int active = 0;
+        int peak = 0;
+        for (int delta : events.values()) {
+            active += delta;
+            peak = Math.max(peak, active);
+        }
+        return peak;
+    }
 }
