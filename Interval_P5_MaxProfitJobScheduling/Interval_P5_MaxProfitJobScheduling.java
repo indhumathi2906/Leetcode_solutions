@@ -108,6 +108,7 @@ public class Interval_P5_MaxProfitJobScheduling {
         PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
         int maxFinishedProfit = 0;
         for (Job job : jobs) {
+            // Pop all chains finishing at or before job.start to update best predecessor
             while (!pq.isEmpty() && pq.peek()[0] <= job.start) {
                 maxFinishedProfit = Math.max(maxFinishedProfit, pq.poll()[1]);
             }
