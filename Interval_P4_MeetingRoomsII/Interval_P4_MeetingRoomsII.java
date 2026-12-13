@@ -87,4 +87,15 @@ public class Interval_P4_MeetingRoomsII {
     public boolean canAttendAllMeetings(int[][] intervals) {
         return minMeetingRooms(intervals) <= 1;
     }
+
+    public static void main(String[] args) {
+        Interval_P4_MeetingRoomsII solver = new Interval_P4_MeetingRoomsII();
+        int[][] meetings = {{0, 30}, {5, 10}, {15, 20}};
+        int[][] singleRoom = {{7, 10}, {2, 4}};
+        System.out.println("Two-Pointer Sweep Rooms: " + solver.minMeetingRooms(meetings));
+        System.out.println("Min-Heap Rooms: " + solver.minMeetingRoomsHeap(meetings));
+        System.out.println("TreeMap Sweep Rooms: " + solver.minMeetingRoomsSweepLine(meetings));
+        System.out.println("Can attend all [[7,10],[2,4]]: "
+                + solver.canAttendAllMeetings(singleRoom));
+    }
 }
