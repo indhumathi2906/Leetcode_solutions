@@ -40,4 +40,23 @@ public class Interval_P4_MeetingRoomsII {
         }
         return maxRooms;
     }
+
+    /**
+     * Approach 2: Min-Heap Tracking Earliest Ending Occupied Room.
+     * Time Complexity: O(N log N), Space Complexity: O(N).
+     */
+    public int minMeetingRoomsHeap(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) return 0;
+        int[][] copy = Arrays.copyOf(intervals, intervals.length);
+        Arrays.sort(copy, Comparator.comparingInt(a -> a[0]));
+
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for (int[] meeting : copy) {
+            if (!minHeap.isEmpty() && minHeap.peek() <= meeting[0]) {
+                minHeap.poll();
+            }
+            minHeap.offer(meeting[1]);
+        }
+        return minHeap.size();
+    }
 }
