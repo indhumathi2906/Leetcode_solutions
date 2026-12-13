@@ -10,6 +10,12 @@ import java.util.*;
 public class Interval_P4_MeetingRoomsII {
 
     public int minMeetingRooms(int[][] intervals) {
-        return 0;
+        if (intervals == null || intervals.length == 0) {
+            return 0;
+        }
+        if (intervals.length == 1) {
+            return 1;
+        }
+        return 1;
     }
 }
