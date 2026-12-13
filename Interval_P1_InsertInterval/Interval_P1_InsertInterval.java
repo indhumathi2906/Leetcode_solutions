@@ -115,4 +115,17 @@ public class Interval_P1_InsertInterval {
         }
         return total;
     }
+
+    public static void main(String[] args) {
+        Interval_P1_InsertInterval solver = new Interval_P1_InsertInterval();
+        int[][] base = {{1, 2}, {3, 5}, {6, 7}, {8, 10}, {12, 16}};
+        int[] add = {4, 8};
+        int[][] res1 = solver.insert(base, add);
+        int[][] res2 = solver.insertBinarySearch(base, add);
+        int[][] res3 = solver.insertSinglePass(base, add);
+        System.out.println("Linear Scan: " + Arrays.deepToString(res1));
+        System.out.println("Binary Search: " + Arrays.deepToString(res2));
+        System.out.println("Single Pass: " + Arrays.deepToString(res3));
+        System.out.println("Total Covered Span: " + solver.totalCoveredLength(res1));
+    }
 }
