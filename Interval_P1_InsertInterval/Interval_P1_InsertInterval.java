@@ -29,6 +29,7 @@ public class Interval_P1_InsertInterval {
             i++;
         }
 
+        // Merge every existing interval touching or overlapping [start, end]
         while (i < n && intervals[i][0] <= end) {
             start = Math.min(start, intervals[i][0]);
             end = Math.max(end, intervals[i][1]);
