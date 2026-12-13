@@ -104,4 +104,15 @@ public class Interval_P1_InsertInterval {
         if (!placed) out.add(pending);
         return out.toArray(new int[out.size()][]);
     }
+
+    /**
+     * Helper: Compute total covered length of a disjoint sorted interval array.
+     */
+    public long totalCoveredLength(int[][] intervals) {
+        long total = 0;
+        for (int[] iv : intervals) {
+            total += (long) iv[1] - iv[0];
+        }
+        return total;
+    }
 }
