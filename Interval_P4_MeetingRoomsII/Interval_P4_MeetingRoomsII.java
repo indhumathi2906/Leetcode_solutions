@@ -80,4 +80,11 @@ public class Interval_P4_MeetingRoomsII {
         }
         return peak;
     }
+
+    /**
+     * Helper: Determine if a single conference room can host every meeting (LeetCode 252).
+     */
+    public boolean canAttendAllMeetings(int[][] intervals) {
+        return minMeetingRooms(intervals) <= 1;
+    }
 }
