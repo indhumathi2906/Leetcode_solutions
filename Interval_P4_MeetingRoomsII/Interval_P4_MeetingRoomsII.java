@@ -29,6 +29,7 @@ public class Interval_P4_MeetingRoomsII {
         int maxRooms = 0;
         int sPtr = 0, ePtr = 0;
         while (sPtr < n) {
+            // Strict '<' frees rooms ending at exact timestamp before new starts
             if (starts[sPtr] < ends[ePtr]) {
                 rooms++;
                 maxRooms = Math.max(maxRooms, rooms);
