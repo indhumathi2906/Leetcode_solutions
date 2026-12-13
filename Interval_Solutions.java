@@ -50,4 +50,64 @@ public class Interval_Solutions {
         }
         return arrows;
     }
+
+    // 4. LC 253: Meeting Rooms II
+    public static int minMeetingRooms(int[][] intervals) {
+        int n = intervals.length;
+        int[] starts = new int[n];
+        int[] ends = new int[n];
+        for (int i = 0; i < n; i++) {
+            starts[i] = intervals[i][0];
+            ends[i] = intervals[i][1];
+        }
+        Arrays.sort(starts);
+        Arrays.sort(ends);
+        int rooms = 0, best = 0, s = 0, e = 0;
+        while (s < n) {
+            if (starts[s] < ends[e]) {
+                best = Math.max(best, ++rooms);
+                s++;
+            } else {
+                rooms--;
+                e++;
+            }
+        }
+        return best;
+    }
+
+    // 5. LC 1235: Maximum Profit in Job Scheduling
+    public static int jobScheduling(int[] startTime, int[] endTime, int[] profit) {
+        int n = startTime.length;
+        int[][] jobs = new int[n][3];
+        for (int i = 0; i < n; i++) {
+            jobs[i][0] = startTime[i];
+            jobs[i][1] = endTime[i];
+            jobs[i][2] = profit[i];
+        }
+        Arrays.sort(jobs, Comparator.comparingInt(a -> a[1]));
+        int[] dp = new int[n + 1];
+        for (int i = 0; i < n; i++) {
+            int lo = 0, hi = i;
+            while (lo < hi) {
+                int mid = lo + (hi - lo) / 2;
+                if (jobs[mid][1] <= jobs[i][0]) lo = mid + 1;
+                else hi = mid;
+            }
+            dp[i + 1] = Math.max(dp[i], dp[lo] + jobs[i][2]);
+        }
+        return dp[n];
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Insert Interval count: "
+                + insert(new int[][]{{1, 3}, {6, 9}}, new int[]{2, 5}).length);
+        System.out.println("Erase Overlaps: "
+                + eraseOverlapIntervals(new int[][]{{1, 2}, {2, 3}, {3, 4}, {1, 3}}));
+        System.out.println("Min Arrows: "
+                + findMinArrowShots(new int[][]{{10, 16}, {2, 8}, {1, 6}, {7, 12}}));
+        System.out.println("Meeting Rooms: "
+                + minMeetingRooms(new int[][]{{0, 30}, {5, 10}, {15, 20}}));
+        System.out.println("Job Profit: " + jobScheduling(
+                new int[]{1, 2, 3, 3}, new int[]{3, 4, 5, 6}, new int[]{50, 10, 40, 70}));
+    }
 }
