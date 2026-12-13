@@ -59,4 +59,36 @@ public class Interval_P5_MaxProfitJobScheduling {
         }
         return lo;
     }
+
+    /**
+     * Approach 2: Sort by Start Time + Bottom-Up Backward DP + Binary Search.
+     * Time Complexity: O(N log N), Space Complexity: O(N).
+     */
+    public int jobSchedulingByStart(int[] startTime, int[] endTime, int[] profit) {
+        int n = startTime.length;
+        Job[] jobs = new Job[n];
+        for (int i = 0; i < n; i++) {
+            jobs[i] = new Job(startTime[i], endTime[i], profit[i]);
+        }
+        Arrays.sort(jobs, Comparator.comparingInt(j -> j.start));
+
+        int[] dp = new int[n + 1];
+        for (int i = n - 1; i >= 0; i--) {
+            int nextIdx = findFirstAtOrAfter(jobs, jobs[i].end, i + 1, n);
+            dp[i] = Math.max(dp[i + 1], jobs[i].profit + dp[nextIdx]);
+        }
+        return dp[0];
+    }
+
+    private int findFirstAtOrAfter(Job[] jobs, int targetEnd, int lo, int hi) {
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (jobs[mid].start < targetEnd) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        return lo;
+    }
 }
