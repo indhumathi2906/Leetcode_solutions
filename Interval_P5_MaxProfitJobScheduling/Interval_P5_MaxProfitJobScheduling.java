@@ -40,6 +40,7 @@ public class Interval_P5_MaxProfitJobScheduling {
         int[] dp = new int[n + 1];
         for (int i = 0; i < n; i++) {
             int latestCompatible = findLatestCompatible(ends, jobs[i].start, i);
+            // Recurrence compares taking job i (with best non-overlapping prefix) vs skipping
             int takeProfit = dp[latestCompatible] + jobs[i].profit;
             int skipProfit = dp[i];
             dp[i + 1] = Math.max(skipProfit, takeProfit);
