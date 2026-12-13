@@ -42,4 +42,40 @@ public class Interval_P1_InsertInterval {
         }
         return result.toArray(new int[result.size()][]);
     }
+
+    /**
+     * Approach 2: Binary Search Insertion Index + Merge Pass.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
+    public int[][] insertBinarySearch(int[][] intervals, int[] newInterval) {
+        int n = intervals.length;
+        int lo = 0, hi = n;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (intervals[mid][0] < newInterval[0]) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+
+        List<int[]> merged = new ArrayList<>(n + 1);
+        for (int i = 0; i < lo; i++) {
+            addOrMerge(merged, intervals[i]);
+        }
+        addOrMerge(merged, new int[]{newInterval[0], newInterval[1]});
+        for (int i = lo; i < n; i++) {
+            addOrMerge(merged, intervals[i]);
+        }
+        return merged.toArray(new int[merged.size()][]);
+    }
+
+    private void addOrMerge(List<int[]> merged, int[] cur) {
+        if (merged.isEmpty() || merged.get(merged.size() - 1)[1] < cur[0]) {
+            merged.add(cur);
+        } else {
+            int[] last = merged.get(merged.size() - 1);
+            last[1] = Math.max(last[1], cur[1]);
+        }
+    }
 }
