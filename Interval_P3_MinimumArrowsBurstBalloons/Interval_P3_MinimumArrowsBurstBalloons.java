@@ -30,4 +30,27 @@ public class Interval_P3_MinimumArrowsBurstBalloons {
         }
         return arrows;
     }
+
+    /**
+     * Approach 2: Sort by Start Coordinate + Intersection Tightening.
+     * Time Complexity: O(N log N), Space Complexity: O(log N).
+     */
+    public int findMinArrowShotsByStart(int[][] points) {
+        if (points == null || points.length == 0) {
+            return 0;
+        }
+        Arrays.sort(points, (a, b) -> Integer.compare(a[0], b[0]));
+
+        int arrows = 1;
+        int activeEnd = points[0][1];
+        for (int i = 1; i < points.length; i++) {
+            if (points[i][0] <= activeEnd) {
+                activeEnd = Math.min(activeEnd, points[i][1]);
+            } else {
+                arrows++;
+                activeEnd = points[i][1];
+            }
+        }
+        return arrows;
+    }
 }
