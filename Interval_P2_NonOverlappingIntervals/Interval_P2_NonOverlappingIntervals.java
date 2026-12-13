@@ -55,4 +55,40 @@ public class Interval_P2_NonOverlappingIntervals {
         }
         return removals;
     }
+
+    /**
+     * Approach 3: Maximum Disjoint Subset DP with Binary Search.
+     * Verifies greedy optimality via weighted/unweighted interval DP.
+     */
+    public int eraseOverlapDP(int[][] intervals) {
+        if (intervals == null || intervals.length <= 1) {
+            return 0;
+        }
+        int n = intervals.length;
+        int[][] sorted = Arrays.copyOf(intervals, n);
+        Arrays.sort(sorted, Comparator.comparingInt(a -> a[1]));
+
+        int[] ends = new int[n];
+        for (int i = 0; i < n; i++) ends[i] = sorted[i][1];
+
+        int[] dp = new int[n + 1];
+        for (int i = 0; i < n; i++) {
+            int pred = upperBound(ends, sorted[i][0], i);
+            dp[i + 1] = Math.max(dp[i], dp[pred] + 1);
+        }
+        return n - dp[n];
+    }
+
+    private int upperBound(int[] ends, int targetStart, int limit) {
+        int lo = 0, hi = limit;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (ends[mid] <= targetStart) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        return lo;
+    }
 }
