@@ -10,6 +10,9 @@ import java.util.*;
 public class Interval_P1_InsertInterval {
 
     public int[][] insert(int[][] intervals, int[] newInterval) {
+        if (intervals == null || intervals.length == 0) {
+            return new int[][]{{newInterval[0], newInterval[1]}};
+        }
         return new int[0][];
     }
 }
