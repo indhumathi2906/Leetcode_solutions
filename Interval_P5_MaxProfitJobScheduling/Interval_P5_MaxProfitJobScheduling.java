@@ -91,4 +91,31 @@ public class Interval_P5_MaxProfitJobScheduling {
         }
         return lo;
     }
+
+    /**
+     * Approach 3: Min-Heap Chain Sweep DP (Sorted by Start Time).
+     * Maintains active jobs ordered by end time and tracks best finished chain profit.
+     */
+    public int jobSchedulingMinHeap(int[] startTime, int[] endTime, int[] profit) {
+        int n = startTime.length;
+        Job[] jobs = new Job[n];
+        for (int i = 0; i < n; i++) {
+            jobs[i] = new Job(startTime[i], endTime[i], profit[i]);
+        }
+        Arrays.sort(jobs, Comparator.comparingInt(j -> j.start));
+
+        // Heap stores {endTime, cumulativeProfit}
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        int maxFinishedProfit = 0;
+        for (Job job : jobs) {
+            while (!pq.isEmpty() && pq.peek()[0] <= job.start) {
+                maxFinishedProfit = Math.max(maxFinishedProfit, pq.poll()[1]);
+            }
+            pq.offer(new int[]{job.end, maxFinishedProfit + job.profit});
+        }
+        while (!pq.isEmpty()) {
+            maxFinishedProfit = Math.max(maxFinishedProfit, pq.poll()[1]);
+        }
+        return maxFinishedProfit;
+    }
 }
