@@ -46,6 +46,7 @@ public class Interval_P3_MinimumArrowsBurstBalloons {
         int activeEnd = points[0][1];
         for (int i = 1; i < points.length; i++) {
             if (points[i][0] <= activeEnd) {
+                // Narrow current piercing window to the right endpoint of the intersection
                 activeEnd = Math.min(activeEnd, points[i][1]);
             } else {
                 arrows++;
