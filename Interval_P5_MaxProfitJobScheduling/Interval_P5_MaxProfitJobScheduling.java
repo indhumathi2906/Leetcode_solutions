@@ -162,4 +162,18 @@ public class Interval_P5_MaxProfitJobScheduling {
         Collections.reverse(chosen);
         return chosen;
     }
+
+    public static void main(String[] args) {
+        Interval_P5_MaxProfitJobScheduling solver = new Interval_P5_MaxProfitJobScheduling();
+        int[] start = {1, 2, 3, 4, 6};
+        int[] end = {3, 5, 10, 6, 9};
+        int[] profit = {20, 20, 100, 70, 60};
+        System.out.println("End-Sort DP Profit: " + solver.jobScheduling(start, end, profit));
+        System.out.println("Start-Sort DP Profit: "
+                + solver.jobSchedulingByStart(start, end, profit));
+        System.out.println("Min-Heap Chain Profit: "
+                + solver.jobSchedulingMinHeap(start, end, profit));
+        System.out.println("Chosen Job Indices: "
+                + solver.reconstructSelectedJobs(start, end, profit));
+    }
 }
