@@ -104,4 +104,36 @@ public class RangeQuery_P2_CountSmallerAfterSelf {
             idx[k++] = tmp[j++];
         }
     }
+
+    /**
+     * Approach 3: Iterative Segment Tree Over Compressed Ranks.
+     */
+    public List<Integer> countSmallerSegmentTree(int[] nums) {
+        int[] uniq = coordinateCompress(nums);
+        int m = uniq.length;
+        int[] tree = new int[2 * m];
+        Integer[] ans = new Integer[nums.length];
+
+        for (int i = nums.length - 1; i >= 0; i--) {
+            int rank = Arrays.binarySearch(uniq, nums[i]);
+            ans[i] = segQuery(tree, m, 0, rank);
+            segIncrement(tree, m, rank);
+        }
+        return Arrays.asList(ans);
+    }
+
+    private void segIncrement(int[] tree, int m, int pos) {
+        for (tree[pos += m]++; pos > 1; pos >>= 1) {
+            tree[pos >> 1] = tree[pos] + tree[pos ^ 1];
+        }
+    }
+
+    private int segQuery(int[] tree, int m, int l, int r) {
+        int sum = 0;
+        for (l += m, r += m; l < r; l >>= 1, r >>= 1) {
+            if ((l & 1) == 1) sum += tree[l++];
+            if ((r & 1) == 1) sum += tree[--r];
+        }
+        return sum;
+    }
 }
