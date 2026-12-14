@@ -6,7 +6,14 @@ package RangeQuery_P1_RangeSumQueryMutable;
  */
 public class RangeQuery_P1_RangeSumQueryMutable {
 
+    private final int n;
+    private final int[] nums;
+    private final int[] bit;
+
     public RangeQuery_P1_RangeSumQueryMutable(int[] nums) {
+        this.n = nums.length;
+        this.nums = new int[n];
+        this.bit = new int[n + 1];
     }
 
     public void update(int index, int val) {
