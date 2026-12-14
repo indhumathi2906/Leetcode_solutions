@@ -223,6 +223,23 @@ A structured collection of 5 classic Interval, Sweep-Line, and Weighted Scheduli
 
 ---
 
+## Segment Tree & Fenwick Tree Range Queries Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Range Query, Binary Indexed Tree, Segment Tree, and Inversion Counting problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **RangeQuery P1** | [307. Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) | [`RangeQuery_P1_RangeSumQueryMutable/RangeQuery_P1_RangeSumQueryMutable.java`](./RangeQuery_P1_RangeSumQueryMutable/RangeQuery_P1_RangeSumQueryMutable.java) | Fenwick Tree, Iterative SegTree, Sqrt Blocks |
+| **RangeQuery P2** | [315. Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | [`RangeQuery_P2_CountSmallerAfterSelf/RangeQuery_P2_CountSmallerAfterSelf.java`](./RangeQuery_P2_CountSmallerAfterSelf/RangeQuery_P2_CountSmallerAfterSelf.java) | Compressed BIT, Merge Sort, SegTree |
+| **RangeQuery P3** | [715. Range Module](https://leetcode.com/problems/range-module/) | [`RangeQuery_P3_RangeModule/RangeQuery_P3_RangeModule.java`](./RangeQuery_P3_RangeModule/RangeQuery_P3_RangeModule.java) | `TreeMap` Intervals, Lazy Dynamic SegTree |
+| **RangeQuery P4** | [493. Reverse Pairs](https://leetcode.com/problems/reverse-pairs/) | [`RangeQuery_P4_ReversePairs/RangeQuery_P4_ReversePairs.java`](./RangeQuery_P4_ReversePairs/RangeQuery_P4_ReversePairs.java) | Merge Sort `2L`, Compressed BIT, SegTree |
+| **RangeQuery P5** | [699. Falling Squares](https://leetcode.com/problems/falling-squares/) | [`RangeQuery_P5_FallingSquares/RangeQuery_P5_FallingSquares.java`](./RangeQuery_P5_FallingSquares/RangeQuery_P5_FallingSquares.java) | Lazy Max SegTree, Linear Scan, `TreeMap` |
+
+- **Combined Master Java File:** [`RangeQuery_Solutions.java`](./RangeQuery_Solutions.java)
+- **Full Documentation & Guide:** [`RangeQuery_Collection.md`](./RangeQuery_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
