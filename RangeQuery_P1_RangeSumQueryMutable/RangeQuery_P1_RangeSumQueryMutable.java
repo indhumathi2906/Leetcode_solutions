@@ -142,4 +142,18 @@ public class RangeQuery_P1_RangeSumQueryMutable {
         }
         return pos;
     }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 5, 7, 9, 11};
+        RangeQuery_P1_RangeSumQueryMutable bit = new RangeQuery_P1_RangeSumQueryMutable(arr);
+        IterativeSegmentTree seg = new IterativeSegmentTree(arr);
+        SqrtDecomposition sqrt = new SqrtDecomposition(arr);
+        System.out.println("Initial sum [1..4] (BIT): " + bit.sumRange(1, 4));
+        bit.update(2, 10);
+        seg.update(2, 10);
+        sqrt.update(2, 10);
+        System.out.println("Updated sum [1..4] (BIT/Seg/Sqrt): "
+                + bit.sumRange(1, 4) + " / " + seg.sumRange(1, 4) + " / " + sqrt.sumRange(1, 4));
+        System.out.println("Prefix >= 15 index: " + bit.lowerBoundPrefix(15));
+    }
 }
