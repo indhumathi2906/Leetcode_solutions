@@ -81,6 +81,7 @@ public class RangeQuery_P1_RangeSumQueryMutable {
         public int sumRange(int left, int right) {
             int sum = 0;
             for (left += n, right += n + 1; left < right; left >>= 1, right >>= 1) {
+                // Odd left index is a right child, so include it and advance right
                 if ((left & 1) == 1) sum += tree[left++];
                 if ((right & 1) == 1) sum += tree[--right];
             }
