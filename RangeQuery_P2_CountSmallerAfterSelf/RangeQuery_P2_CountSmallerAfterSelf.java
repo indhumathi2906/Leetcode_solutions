@@ -136,4 +136,15 @@ public class RangeQuery_P2_CountSmallerAfterSelf {
         }
         return sum;
     }
+
+    /**
+     * Helper: Compute total inversion count across the entire array.
+     */
+    public long totalInversions(int[] nums) {
+        long sum = 0;
+        for (int c : countSmaller(nums)) {
+            sum += c;
+        }
+        return sum;
+    }
 }
