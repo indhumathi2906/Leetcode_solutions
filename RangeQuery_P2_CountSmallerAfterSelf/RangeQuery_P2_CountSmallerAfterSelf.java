@@ -147,4 +147,13 @@ public class RangeQuery_P2_CountSmallerAfterSelf {
         }
         return sum;
     }
+
+    public static void main(String[] args) {
+        RangeQuery_P2_CountSmallerAfterSelf solver = new RangeQuery_P2_CountSmallerAfterSelf();
+        int[] nums = {5, 2, 6, 1};
+        System.out.println("Fenwick Tree: " + solver.countSmaller(nums));
+        System.out.println("Merge Sort: " + solver.countSmallerMergeSort(nums));
+        System.out.println("Segment Tree: " + solver.countSmallerSegmentTree(nums));
+        System.out.println("Total Inversions: " + solver.totalInversions(nums));
+    }
 }
