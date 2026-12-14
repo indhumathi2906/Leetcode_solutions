@@ -28,6 +28,7 @@ public class RangeQuery_P4_ReversePairs {
 
         int j = mid + 1;
         for (int i = left; i <= mid; i++) {
+            // Two-pointer monotonic advance exploits sorted halves before merging
             while (j <= right && (long) arr[i] > 2L * arr[j]) {
                 j++;
             }
