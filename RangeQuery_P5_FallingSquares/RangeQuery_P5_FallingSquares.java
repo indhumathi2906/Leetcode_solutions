@@ -112,4 +112,44 @@ public class RangeQuery_P5_FallingSquares {
         }
         return ans;
     }
+
+    /**
+     * Approach 3: TreeMap Skyline Contour Maintenance.
+     * Stores piecewise-constant heights by interval start key.
+     */
+    public List<Integer> fallingSquaresTreeMap(int[][] positions) {
+        TreeMap<Integer, Integer> contour = new TreeMap<>();
+        contour.put(0, 0);
+        List<Integer> ans = new ArrayList<>(positions.length);
+        int maxH = 0;
+
+        for (int[] sq : positions) {
+            int l = sq[0];
+            int r = l + sq[1];
+            int base = 0;
+            Integer start = contour.floorKey(l);
+            int endHeight = contour.floorEntry(r).getValue();
+
+            Map.Entry<Integer, Integer> cur = contour.floorEntry(l);
+            List<Integer> toRemove = new ArrayList<>();
+            while (cur != null && cur.getKey() < r) {
+                base = Math.max(base, cur.getValue());
+                if (cur.getKey() > l) {
+                    toRemove.add(cur.getKey());
+                }
+                cur = contour.higherEntry(cur.getKey());
+            }
+            for (int key : toRemove) contour.remove(key);
+
+            int top = base + sq[1];
+            contour.put(l, top);
+            contour.putIfAbsent(r, endHeight);
+            if (start != null && contour.get(r) == null) {
+                contour.put(r, endHeight);
+            }
+            maxH = Math.max(maxH, top);
+            ans.add(maxH);
+        }
+        return ans;
+    }
 }
