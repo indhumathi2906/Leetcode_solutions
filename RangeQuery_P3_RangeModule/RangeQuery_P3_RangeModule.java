@@ -47,6 +47,7 @@ public class RangeQuery_P3_RangeModule {
             int oldStart = floor.getKey();
             int oldEnd = floor.getValue();
             intervals.put(oldStart, left);
+            // Split interval into [oldStart, left) and [right, oldEnd) when hole stays inside
             if (oldEnd > right) {
                 intervals.put(right, oldEnd);
                 return;
