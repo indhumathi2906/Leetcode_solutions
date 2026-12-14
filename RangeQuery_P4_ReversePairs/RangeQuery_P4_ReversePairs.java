@@ -155,4 +155,17 @@ public class RangeQuery_P4_ReversePairs {
         }
         return sum;
     }
+
+    /**
+     * Helper: Brute-force O(N^2) verifier for small test validation.
+     */
+    public int reversePairsBruteForce(int[] nums) {
+        int count = 0;
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                if ((long) nums[i] > 2L * nums[j]) count++;
+            }
+        }
+        return count;
+    }
 }
