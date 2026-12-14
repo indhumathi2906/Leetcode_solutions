@@ -14,6 +14,7 @@ public class RangeQuery_P5_FallingSquares {
         int[] raw = new int[2 * n];
         for (int i = 0; i < n; i++) {
             raw[2 * i] = positions[i][0];
+            // Use [left, left + side - 1] closed span so edge-touching squares remain disjoint
             raw[2 * i + 1] = positions[i][0] + positions[i][1] - 1;
         }
         Arrays.sort(raw);
