@@ -86,4 +86,43 @@ public class RangeQuery_P1_RangeSumQueryMutable {
             return sum;
         }
     }
+
+    /**
+     * Approach 3: Square-Root Block Decomposition (O(sqrt(N)) query, O(1) update).
+     */
+    public static class SqrtDecomposition {
+        private final int[] nums;
+        private final int[] blocks;
+        private final int blockSize;
+
+        public SqrtDecomposition(int[] nums) {
+            this.nums = nums.clone();
+            this.blockSize = Math.max(1, (int) Math.sqrt(nums.length));
+            int numBlocks = (nums.length + blockSize - 1) / blockSize;
+            this.blocks = new int[numBlocks];
+            for (int i = 0; i < nums.length; i++) {
+                blocks[i / blockSize] += nums[i];
+            }
+        }
+
+        public void update(int index, int val) {
+            blocks[index / blockSize] += val - nums[index];
+            nums[index] = val;
+        }
+
+        public int sumRange(int left, int right) {
+            int sum = 0;
+            int startBlock = left / blockSize;
+            int endBlock = right / blockSize;
+            if (startBlock == endBlock) {
+                for (int i = left; i <= right; i++) sum += nums[i];
+            } else {
+                int firstEnd = (startBlock + 1) * blockSize;
+                for (int i = left; i < firstEnd; i++) sum += nums[i];
+                for (int b = startBlock + 1; b < endBlock; b++) sum += blocks[b];
+                for (int i = endBlock * blockSize; i <= right; i++) sum += nums[i];
+            }
+            return sum;
+        }
+    }
 }
