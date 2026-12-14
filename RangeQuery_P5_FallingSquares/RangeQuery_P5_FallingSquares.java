@@ -152,4 +152,12 @@ public class RangeQuery_P5_FallingSquares {
         }
         return ans;
     }
+
+    /**
+     * Helper: Return only the final maximum skyline height after all squares settle.
+     */
+    public int finalMaxHeight(int[][] positions) {
+        List<Integer> history = fallingSquares(positions);
+        return history.isEmpty() ? 0 : history.get(history.size() - 1);
+    }
 }
