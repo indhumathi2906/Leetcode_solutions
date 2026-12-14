@@ -127,4 +127,15 @@ public class RangeQuery_P3_RangeModule {
             return ok;
         }
     }
+
+    /**
+     * Helper: Count total covered integer span currently stored in the TreeMap.
+     */
+    public long totalTrackedLength() {
+        long total = 0;
+        for (Map.Entry<Integer, Integer> entry : intervals.entrySet()) {
+            total += (long) entry.getValue() - entry.getKey();
+        }
+        return total;
+    }
 }
