@@ -75,6 +75,7 @@ public class RangeQuery_P4_ReversePairs {
         int pairs = 0;
         for (int i = 0; i < n; i++) {
             int doubledRank = lowerBound(allVals, unique, 2L * nums[i]);
+            // Count previously seen elements strictly greater than 2 * nums[i]
             pairs += i - queryBit(bit, doubledRank + 1);
             int valRank = lowerBound(allVals, unique, nums[i]);
             updateBit(bit, valRank + 1, 1);
