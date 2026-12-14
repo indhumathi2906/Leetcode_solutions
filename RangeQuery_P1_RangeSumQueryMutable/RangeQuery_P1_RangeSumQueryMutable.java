@@ -21,6 +21,7 @@ public class RangeQuery_P1_RangeSumQueryMutable {
         for (int i = 0; i < n; i++) {
             this.nums[i] = nums[i];
             this.bit[i + 1] += nums[i];
+            // Linear O(N) Fenwick construction propagates each slot to its immediate ancestor
             int parent = i + 1 + ((i + 1) & -(i + 1));
             if (parent <= n) {
                 this.bit[parent] += this.bit[i + 1];
