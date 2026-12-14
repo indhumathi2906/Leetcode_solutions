@@ -160,4 +160,14 @@ public class RangeQuery_P5_FallingSquares {
         List<Integer> history = fallingSquares(positions);
         return history.isEmpty() ? 0 : history.get(history.size() - 1);
     }
+
+    public static void main(String[] args) {
+        RangeQuery_P5_FallingSquares solver = new RangeQuery_P5_FallingSquares();
+        int[][] squares = {{1, 2}, {2, 3}, {6, 1}};
+        int[][] edgeTouch = {{100, 100}, {200, 100}};
+        System.out.println("Lazy SegTree: " + solver.fallingSquares(squares));
+        System.out.println("Linear Overlap: " + solver.fallingSquaresLinear(squares));
+        System.out.println("TreeMap Contour: " + solver.fallingSquaresTreeMap(squares));
+        System.out.println("Edge Touch Final Height: " + solver.finalMaxHeight(edgeTouch));
+    }
 }
