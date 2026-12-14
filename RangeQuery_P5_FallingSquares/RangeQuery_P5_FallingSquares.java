@@ -103,6 +103,7 @@ public class RangeQuery_P5_FallingSquares {
             for (int j = 0; j < i; j++) {
                 int l2 = positions[j][0];
                 int r2 = l2 + positions[j][1];
+                // Strict inequalities ensure squares sharing only a vertical boundary do not stack
                 if (l1 < r2 && l2 < r1) {
                     base = Math.max(base, heights[j]);
                 }
