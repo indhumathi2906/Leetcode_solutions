@@ -168,4 +168,15 @@ public class RangeQuery_P4_ReversePairs {
         }
         return count;
     }
+
+    public static void main(String[] args) {
+        RangeQuery_P4_ReversePairs solver = new RangeQuery_P4_ReversePairs();
+        int[] nums = {2, 4, 3, 5, 1};
+        int[] overflow = {2147483647, 2147483647, -2147483647, -2147483647};
+        System.out.println("Merge Sort: " + solver.reversePairs(nums));
+        System.out.println("Fenwick Tree: " + solver.reversePairsFenwick(nums));
+        System.out.println("Segment Tree: " + solver.reversePairsSegmentTree(nums));
+        System.out.println("Overflow Edge Case: " + solver.reversePairs(overflow)
+                + " (brute=" + solver.reversePairsBruteForce(overflow) + ")");
+    }
 }
