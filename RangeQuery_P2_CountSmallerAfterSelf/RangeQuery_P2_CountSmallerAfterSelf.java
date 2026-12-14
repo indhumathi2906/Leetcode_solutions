@@ -52,4 +52,56 @@ public class RangeQuery_P2_CountSmallerAfterSelf {
         }
         return sum;
     }
+
+    /**
+     * Approach 2: Merge Sort Inversion Tracking with Index Permutation.
+     * Time Complexity: O(N log N), Space Complexity: O(N).
+     */
+    public List<Integer> countSmallerMergeSort(int[] nums) {
+        int n = nums.length;
+        int[] counts = new int[n];
+        int[] indices = new int[n];
+        int[] tmpIndices = new int[n];
+        for (int i = 0; i < n; i++) indices[i] = i;
+
+        mergeSort(nums, indices, tmpIndices, counts, 0, n - 1);
+        List<Integer> res = new ArrayList<>(n);
+        for (int c : counts) res.add(c);
+        return res;
+    }
+
+    private void mergeSort(
+            int[] nums, int[] idx, int[] tmp, int[] counts, int left, int right) {
+        if (left >= right) return;
+        int mid = left + (right - left) / 2;
+        mergeSort(nums, idx, tmp, counts, left, mid);
+        mergeSort(nums, idx, tmp, counts, mid + 1, right);
+        merge(nums, idx, tmp, counts, left, mid, right);
+    }
+
+    private void merge(
+            int[] nums, int[] idx, int[] tmp, int[] counts, int left, int mid, int right) {
+        System.arraycopy(idx, left, tmp, left, right - left + 1);
+        int i = left;
+        int j = mid + 1;
+        int k = left;
+        int rightMoved = 0;
+
+        while (i <= mid && j <= right) {
+            if (nums[tmp[j]] < nums[tmp[i]]) {
+                rightMoved++;
+                idx[k++] = tmp[j++];
+            } else {
+                counts[tmp[i]] += rightMoved;
+                idx[k++] = tmp[i++];
+            }
+        }
+        while (i <= mid) {
+            counts[tmp[i]] += rightMoved;
+            idx[k++] = tmp[i++];
+        }
+        while (j <= right) {
+            idx[k++] = tmp[j++];
+        }
+    }
 }
