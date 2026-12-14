@@ -89,6 +89,7 @@ public class RangeQuery_P2_CountSmallerAfterSelf {
         int rightMoved = 0;
 
         while (i <= mid && j <= right) {
+            // Elements pulled from right half before tmp[i] contribute to inversions
             if (nums[tmp[j]] < nums[tmp[i]]) {
                 rightMoved++;
                 idx[k++] = tmp[j++];
