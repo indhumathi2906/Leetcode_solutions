@@ -100,4 +100,59 @@ public class RangeQuery_P4_ReversePairs {
         for (int i = idx; i > 0; i -= i & -i) sum += bit[i];
         return sum;
     }
+
+    /**
+     * Approach 3: Iterative Segment Tree Over Compressed Coordinates (Right-to-Left).
+     */
+    public int reversePairsSegmentTree(int[] nums) {
+        if (nums == null || nums.length <= 1) return 0;
+        int n = nums.length;
+        long[] uniq = new long[2 * n];
+        for (int i = 0; i < n; i++) {
+            uniq[2 * i] = nums[i];
+            uniq[2 * i + 1] = 2L * nums[i];
+        }
+        Arrays.sort(uniq);
+        int m = 0;
+        for (long v : uniq) {
+            if (m == 0 || uniq[m - 1] != v) uniq[m++] = v;
+        }
+
+        int[] tree = new int[2 * m];
+        int count = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            int limitRank = lowerBound(uniq, m, (long) nums[i]);
+            int twiceSmallerLimit = strictlyLessTargetRank(uniq, m, (long) nums[i]);
+            count += segQuery(tree, m, 0, twiceSmallerLimit);
+            int doubleRank = lowerBound(uniq, m, 2L * nums[i]);
+            segInc(tree, m, doubleRank);
+            if (limitRank < 0) break;
+        }
+        return count;
+    }
+
+    private int strictlyLessTargetRank(long[] uniq, int len, long target) {
+        int lo = 0, hi = len;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (uniq[mid] < target) lo = mid + 1;
+            else hi = mid;
+        }
+        return lo;
+    }
+
+    private void segInc(int[] tree, int m, int pos) {
+        for (tree[pos += m]++; pos > 1; pos >>= 1) {
+            tree[pos >> 1] = tree[pos] + tree[pos ^ 1];
+        }
+    }
+
+    private int segQuery(int[] tree, int m, int l, int r) {
+        int sum = 0;
+        for (l += m, r += m; l < r; l >>= 1, r >>= 1) {
+            if ((l & 1) == 1) sum += tree[l++];
+            if ((r & 1) == 1) sum += tree[--r];
+        }
+        return sum;
+    }
 }
