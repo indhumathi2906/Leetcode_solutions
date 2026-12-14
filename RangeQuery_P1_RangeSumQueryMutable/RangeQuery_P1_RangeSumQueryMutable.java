@@ -125,4 +125,21 @@ public class RangeQuery_P1_RangeSumQueryMutable {
             return sum;
         }
     }
+
+    /**
+     * Helper: Find smallest index i whose prefix sum >= target (assuming non-negative entries).
+     */
+    public int lowerBoundPrefix(int target) {
+        int pos = 0;
+        int acc = 0;
+        int maxBit = Integer.highestOneBit(Math.max(1, n));
+        for (int step = maxBit; step > 0; step >>= 1) {
+            int next = pos + step;
+            if (next <= n && acc + bit[next] < target) {
+                acc += bit[next];
+                pos = next;
+            }
+        }
+        return pos;
+    }
 }
