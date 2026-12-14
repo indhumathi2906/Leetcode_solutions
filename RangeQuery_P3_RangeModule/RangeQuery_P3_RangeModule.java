@@ -138,4 +138,15 @@ public class RangeQuery_P3_RangeModule {
         }
         return total;
     }
+
+    /**
+     * Helper: Return snapshot of currently active disjoint intervals.
+     */
+    public List<int[]> snapshotIntervals() {
+        List<int[]> list = new ArrayList<>(intervals.size());
+        for (Map.Entry<Integer, Integer> entry : intervals.entrySet()) {
+            list.add(new int[]{entry.getKey(), entry.getValue()});
+        }
+        return list;
+    }
 }
