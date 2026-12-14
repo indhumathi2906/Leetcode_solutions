@@ -149,4 +149,20 @@ public class RangeQuery_P3_RangeModule {
         }
         return list;
     }
+
+    public static void main(String[] args) {
+        RangeQuery_P3_RangeModule rm = new RangeQuery_P3_RangeModule();
+        DynamicSegTreeRangeModule segRm = new DynamicSegTreeRangeModule();
+        rm.addRange(10, 20);
+        segRm.addRange(10, 20);
+        rm.removeRange(14, 16);
+        segRm.removeRange(14, 16);
+        System.out.println("Query [10,14) TreeMap/Seg: "
+                + rm.queryRange(10, 14) + " / " + segRm.queryRange(10, 14));
+        System.out.println("Query [13,15) TreeMap/Seg: "
+                + rm.queryRange(13, 15) + " / " + segRm.queryRange(13, 15));
+        System.out.println("Query [16,17) TreeMap/Seg: "
+                + rm.queryRange(16, 17) + " / " + segRm.queryRange(16, 17));
+        System.out.println("Tracked Length: " + rm.totalTrackedLength());
+    }
 }
