@@ -8,16 +8,21 @@ import java.util.*;
  */
 public class RangeQuery_P3_RangeModule {
 
+    private final TreeMap<Integer, Integer> intervals = new TreeMap<>();
+
     public RangeQuery_P3_RangeModule() {
     }
 
     public void addRange(int left, int right) {
+        if (left >= right) return;
     }
 
     public boolean queryRange(int left, int right) {
+        if (left >= right) return true;
         return false;
     }
 
     public void removeRange(int left, int right) {
+        if (left >= right) return;
     }
 }
