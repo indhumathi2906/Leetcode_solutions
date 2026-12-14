@@ -62,4 +62,69 @@ public class RangeQuery_P3_RangeModule {
             cur = intervals.ceilingEntry(left);
         }
     }
+
+    /**
+     * Approach 2: Dynamic Implicit Segment Tree with Lazy Coverage Tagging.
+     */
+    public static class DynamicSegTreeRangeModule {
+        private static final int MAX_COORD = 1_000_000_000;
+
+        private static class Node {
+            Node left, right;
+            boolean covered;
+            int lazy; // 0 = no pending, 1 = mark covered, -1 = mark uncovered
+        }
+
+        private final Node root = new Node();
+
+        public void addRange(int left, int right) {
+            update(root, 0, MAX_COORD, left, right - 1, 1);
+        }
+
+        public boolean queryRange(int left, int right) {
+            return query(root, 0, MAX_COORD, left, right - 1);
+        }
+
+        public void removeRange(int left, int right) {
+            update(root, 0, MAX_COORD, left, right - 1, -1);
+        }
+
+        private void pushDown(Node node) {
+            if (node.left == null) node.left = new Node();
+            if (node.right == null) node.right = new Node();
+            if (node.lazy != 0) {
+                boolean val = node.lazy == 1;
+                node.left.covered = val;
+                node.left.lazy = node.lazy;
+                node.right.covered = val;
+                node.right.lazy = node.lazy;
+                node.lazy = 0;
+            }
+        }
+
+        private void update(Node node, int l, int r, int ql, int qr, int op) {
+            if (ql <= l && r <= qr) {
+                node.covered = (op == 1);
+                node.lazy = op;
+                return;
+            }
+            pushDown(node);
+            int mid = l + (r - l) / 2;
+            if (ql <= mid) update(node.left, l, mid, ql, qr, op);
+            if (qr > mid) update(node.right, mid + 1, r, ql, qr, op);
+            node.covered = node.left.covered && node.right.covered;
+        }
+
+        private boolean query(Node node, int l, int r, int ql, int qr) {
+            if (ql <= l && r <= qr) return node.covered;
+            if (node.lazy == 1) return true;
+            if (node.lazy == -1) return false;
+            pushDown(node);
+            int mid = l + (r - l) / 2;
+            boolean ok = true;
+            if (ql <= mid) ok = query(node.left, l, mid, ql, qr);
+            if (ok && qr > mid) ok = query(node.right, mid + 1, r, ql, qr);
+            return ok;
+        }
+    }
 }
