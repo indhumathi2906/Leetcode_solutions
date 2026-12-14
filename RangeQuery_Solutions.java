@@ -97,4 +97,55 @@ public class RangeQuery_Solutions {
             }
         }
     }
+
+    // 4. LC 493: Reverse Pairs (Merge Sort)
+    public static int reversePairs(int[] nums) {
+        return mergeCount(nums.clone(), new int[nums.length], 0, nums.length - 1);
+    }
+
+    private static int mergeCount(int[] a, int[] tmp, int l, int r) {
+        if (l >= r) return 0;
+        int mid = l + (r - l) / 2;
+        int cnt = mergeCount(a, tmp, l, mid) + mergeCount(a, tmp, mid + 1, r);
+        for (int i = l, j = mid + 1; i <= mid; i++) {
+            while (j <= r && (long) a[i] > 2L * a[j]) j++;
+            cnt += j - (mid + 1);
+        }
+        System.arraycopy(a, l, tmp, l, r - l + 1);
+        int i = l, j = mid + 1, k = l;
+        while (i <= mid && j <= r) a[k++] = tmp[i] <= tmp[j] ? tmp[i++] : tmp[j++];
+        while (i <= mid) a[k++] = tmp[i++];
+        while (j <= r) a[k++] = tmp[j++];
+        return cnt;
+    }
+
+    // 5. LC 699: Falling Squares
+    public static List<Integer> fallingSquares(int[][] positions) {
+        int n = positions.length;
+        int[] heights = new int[n];
+        List<Integer> ans = new ArrayList<>(n);
+        int best = 0;
+        for (int i = 0; i < n; i++) {
+            int l = positions[i][0], r = l + positions[i][1];
+            int base = 0;
+            for (int j = 0; j < i; j++) {
+                int l2 = positions[j][0], r2 = l2 + positions[j][1];
+                if (l < r2 && l2 < r) base = Math.max(base, heights[j]);
+            }
+            heights[i] = base + positions[i][1];
+            best = Math.max(best, heights[i]);
+            ans.add(best);
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        NumArray na = new NumArray(new int[]{1, 3, 5});
+        System.out.println("Sum [0..2]: " + na.sumRange(0, 2));
+        na.update(1, 2);
+        System.out.println("Updated Sum [0..2]: " + na.sumRange(0, 2));
+        System.out.println("Count Smaller: " + countSmaller(new int[]{5, 2, 6, 1}));
+        System.out.println("Reverse Pairs: " + reversePairs(new int[]{2, 4, 3, 5, 1}));
+        System.out.println("Falling Squares: " + fallingSquares(new int[][]{{1, 2}, {2, 3}, {6, 1}}));
+    }
 }
