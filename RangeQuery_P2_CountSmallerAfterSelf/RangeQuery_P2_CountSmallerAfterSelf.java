@@ -33,6 +33,7 @@ public class RangeQuery_P2_CountSmallerAfterSelf {
 
         for (int i = nums.length - 1; i >= 0; i--) {
             int rank = Arrays.binarySearch(uniq, nums[i]) + 1;
+            // Strictly smaller means summing frequencies for ranks [1 .. rank - 1]
             ans[i] = queryBit(bit, rank - 1);
             updateBit(bit, rank, 1);
         }
