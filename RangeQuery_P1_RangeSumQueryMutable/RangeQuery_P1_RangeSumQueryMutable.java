@@ -51,4 +51,39 @@ public class RangeQuery_P1_RangeSumQueryMutable {
     public int sumRange(int left, int right) {
         return prefixSum(right) - (left > 0 ? prefixSum(left - 1) : 0);
     }
+
+    /**
+     * Approach 2: Bottom-Up Iterative Segment Tree (2N array).
+     */
+    public static class IterativeSegmentTree {
+        private final int n;
+        private final int[] tree;
+
+        public IterativeSegmentTree(int[] nums) {
+            this.n = nums.length;
+            this.tree = new int[2 * n];
+            System.arraycopy(nums, 0, tree, n, n);
+            for (int i = n - 1; i > 0; i--) {
+                tree[i] = tree[i << 1] + tree[(i << 1) | 1];
+            }
+        }
+
+        public void update(int pos, int val) {
+            pos += n;
+            tree[pos] = val;
+            while (pos > 1) {
+                pos >>= 1;
+                tree[pos] = tree[pos << 1] + tree[(pos << 1) | 1];
+            }
+        }
+
+        public int sumRange(int left, int right) {
+            int sum = 0;
+            for (left += n, right += n + 1; left < right; left >>= 1, right >>= 1) {
+                if ((left & 1) == 1) sum += tree[left++];
+                if ((right & 1) == 1) sum += tree[--right];
+            }
+            return sum;
+        }
+    }
 }
