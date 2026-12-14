@@ -84,4 +84,32 @@ public class RangeQuery_P5_FallingSquares {
         if (qr > mid) updateRange(tree, lazy, (node << 1) | 1, mid + 1, r, ql, qr, val);
         tree[node] = Math.max(tree[node << 1], tree[(node << 1) | 1]);
     }
+
+    /**
+     * Approach 2: Interval Overlap Linear Scan.
+     * Simple O(N^2) solution ideal when N <= 1000.
+     */
+    public List<Integer> fallingSquaresLinear(int[][] positions) {
+        int n = positions.length;
+        int[] heights = new int[n];
+        List<Integer> ans = new ArrayList<>(n);
+        int best = 0;
+
+        for (int i = 0; i < n; i++) {
+            int l1 = positions[i][0];
+            int r1 = l1 + positions[i][1];
+            int base = 0;
+            for (int j = 0; j < i; j++) {
+                int l2 = positions[j][0];
+                int r2 = l2 + positions[j][1];
+                if (l1 < r2 && l2 < r1) {
+                    base = Math.max(base, heights[j]);
+                }
+            }
+            heights[i] = base + positions[i][1];
+            best = Math.max(best, heights[i]);
+            ans.add(best);
+        }
+        return ans;
+    }
 }
