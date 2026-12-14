@@ -21,6 +21,7 @@ public class RangeQuery_P3_RangeModule {
     public void addRange(int left, int right) {
         if (left >= right) return;
         Integer start = intervals.floorKey(left);
+        // Absorb adjacent or overlapping left interval because [a,b) and [b,c) merge
         if (start != null && intervals.get(start) >= left) {
             left = start;
         }
