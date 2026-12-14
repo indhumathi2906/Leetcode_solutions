@@ -24,8 +24,64 @@ public class RangeQuery_P5_FallingSquares {
         return Arrays.copyOf(raw, uniq);
     }
 
+    /**
+     * Approach 1: Coordinate-Compressed Lazy Max Segment Tree.
+     * Time Complexity: O(N log N), Space Complexity: O(N).
+     */
     public List<Integer> fallingSquares(int[][] positions) {
-        if (positions == null || positions.length == 0) return new ArrayList<>();
-        return new ArrayList<>();
+        List<Integer> ans = new ArrayList<>();
+        if (positions == null || positions.length == 0) return ans;
+
+        int[] coords = compressCoordinates(positions);
+        int m = coords.length;
+        int[] tree = new int[4 * m];
+        int[] lazy = new int[4 * m];
+
+        int maxSkyline = 0;
+        for (int[] sq : positions) {
+            int l = Arrays.binarySearch(coords, sq[0]);
+            int r = Arrays.binarySearch(coords, sq[0] + sq[1] - 1);
+            int baseHeight = queryMax(tree, lazy, 1, 0, m - 1, l, r);
+            int newHeight = baseHeight + sq[1];
+            updateRange(tree, lazy, 1, 0, m - 1, l, r, newHeight);
+            maxSkyline = Math.max(maxSkyline, newHeight);
+            ans.add(maxSkyline);
+        }
+        return ans;
+    }
+
+    private void pushDown(int[] tree, int[] lazy, int node) {
+        if (lazy[node] != 0) {
+            int v = lazy[node];
+            tree[node << 1] = v;
+            lazy[node << 1] = v;
+            tree[(node << 1) | 1] = v;
+            lazy[(node << 1) | 1] = v;
+            lazy[node] = 0;
+        }
+    }
+
+    private int queryMax(int[] tree, int[] lazy, int node, int l, int r, int ql, int qr) {
+        if (ql <= l && r <= qr) return tree[node];
+        pushDown(tree, lazy, node);
+        int mid = l + (r - l) / 2;
+        int res = 0;
+        if (ql <= mid) res = Math.max(res, queryMax(tree, lazy, node << 1, l, mid, ql, qr));
+        if (qr > mid) res = Math.max(res, queryMax(tree, lazy, (node << 1) | 1, mid + 1, r, ql, qr));
+        return res;
+    }
+
+    private void updateRange(
+            int[] tree, int[] lazy, int node, int l, int r, int ql, int qr, int val) {
+        if (ql <= l && r <= qr) {
+            tree[node] = val;
+            lazy[node] = val;
+            return;
+        }
+        pushDown(tree, lazy, node);
+        int mid = l + (r - l) / 2;
+        if (ql <= mid) updateRange(tree, lazy, node << 1, l, mid, ql, qr, val);
+        if (qr > mid) updateRange(tree, lazy, (node << 1) | 1, mid + 1, r, ql, qr, val);
+        tree[node] = Math.max(tree[node << 1], tree[(node << 1) | 1]);
     }
 }
