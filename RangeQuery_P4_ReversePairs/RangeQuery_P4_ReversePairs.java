@@ -9,6 +9,7 @@ import java.util.*;
 public class RangeQuery_P4_ReversePairs {
 
     public int reversePairs(int[] nums) {
+        if (nums == null || nums.length <= 1) return 0;
         return 0;
     }
 }
