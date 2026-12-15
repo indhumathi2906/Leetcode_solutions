@@ -60,4 +60,23 @@ public class StringMatch_P3_ShortestPalindrome {
         String add = new StringBuilder(s.substring(bestEnd + 1)).reverse().toString();
         return add + s;
     }
+
+    /**
+     * Approach 3: Two-Pointer Recursive Prefix Shrink.
+     * Guaranteed to shrink the search space on mismatched characters.
+     */
+    public String shortestPalindromeRecursive(String s) {
+        int left = 0;
+        for (int right = s.length() - 1; right >= 0; right--) {
+            if (s.charAt(right) == s.charAt(left)) {
+                left++;
+            }
+        }
+        if (left == s.length()) {
+            return s;
+        }
+        String nonPalSuffix = s.substring(left);
+        String prefix = new StringBuilder(nonPalSuffix).reverse().toString();
+        return prefix + shortestPalindromeRecursive(s.substring(0, left)) + nonPalSuffix;
+    }
 }
