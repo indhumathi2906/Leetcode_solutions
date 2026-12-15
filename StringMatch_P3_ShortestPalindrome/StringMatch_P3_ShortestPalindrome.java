@@ -15,6 +15,7 @@ public class StringMatch_P3_ShortestPalindrome {
             return s == null ? "" : s;
         }
         String rev = new StringBuilder(s).reverse().toString();
+        // Sentinel '#' prevents LPS borders from crossing from reverse(s) back into s
         String combined = s + "#" + rev;
         int n = combined.length();
         int[] lps = new int[n];
