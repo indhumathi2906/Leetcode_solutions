@@ -51,4 +51,62 @@ public class StringMatch_Solutions {
         int keep = lps[lps.length - 1];
         return rev.substring(0, s.length() - keep) + s;
     }
+
+    // 4. LC 1044: Longest Duplicate Substring (Binary Search + Rolling Hash)
+    public static String longestDupSubstring(String s) {
+        int n = s.length(), lo = 1, hi = n - 1, bestIdx = -1, bestLen = 0;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            int hit = findDup(s, mid);
+            if (hit != -1) {
+                bestIdx = hit;
+                bestLen = mid;
+                lo = mid + 1;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        return bestIdx == -1 ? "" : s.substring(bestIdx, bestIdx + bestLen);
+    }
+
+    private static int findDup(String s, int len) {
+        final long base = 31L, mod = 1_000_000_007L;
+        long h = 0L, pow = 1L;
+        for (int i = 0; i < len; i++) {
+            h = (h * base + (s.charAt(i) - 'a' + 1)) % mod;
+            if (i > 0) pow = (pow * base) % mod;
+        }
+        Map<Long, List<Integer>> map = new HashMap<>();
+        map.computeIfAbsent(h, k -> new ArrayList<>()).add(0);
+        for (int start = 1; start <= s.length() - len; start++) {
+            h = (h - ((s.charAt(start - 1) - 'a' + 1) * pow) % mod + mod) % mod;
+            h = (h * base + (s.charAt(start + len - 1) - 'a' + 1)) % mod;
+            List<Integer> list = map.get(h);
+            if (list != null) {
+                for (int prev : list) {
+                    if (s.regionMatches(prev, s, start, len)) return start;
+                }
+                list.add(start);
+            } else {
+                List<Integer> entry = new ArrayList<>(1);
+                entry.add(start);
+                map.put(h, entry);
+            }
+        }
+        return -1;
+    }
+
+    // 5. LC 1392: Longest Happy Prefix
+    public static String longestPrefix(String s) {
+        int[] lps = buildLps(s);
+        return s.substring(0, lps[s.length() - 1]);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("strStr('sadbutsad','sad'): " + strStr("sadbutsad", "sad"));
+        System.out.println("Repeated('abab'): " + repeatedSubstringPattern("abab"));
+        System.out.println("Shortest Pal('aacecaaa'): " + shortestPalindrome("aacecaaa"));
+        System.out.println("Longest Dup('banana'): " + longestDupSubstring("banana"));
+        System.out.println("Happy Prefix('level'): " + longestPrefix("level"));
+    }
 }
