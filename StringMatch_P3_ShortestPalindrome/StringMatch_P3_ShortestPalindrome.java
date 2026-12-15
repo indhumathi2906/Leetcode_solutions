@@ -54,6 +54,7 @@ public class StringMatch_P3_ShortestPalindrome {
             forward = (forward * base + val) % mod;
             backward = (backward + val * pow) % mod;
             pow = (pow * base) % mod;
+            // Matching forward and backward polynomial hashes indicate a candidate palindrome prefix
             if (forward == backward) {
                 bestEnd = i;
             }
