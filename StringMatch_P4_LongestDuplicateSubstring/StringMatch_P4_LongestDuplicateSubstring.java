@@ -121,4 +121,31 @@ public class StringMatch_P4_LongestDuplicateSubstring {
         }
         return -1;
     }
+
+    /**
+     * Approach 3: Suffix Array + Kasai LCP Comparison Baseline (Deterministic O(N log^2 N)).
+     */
+    public String longestDupSubstringSuffixSort(String s) {
+        if (s == null || s.length() <= 1) return "";
+        int n = s.length();
+        String[] suffixes = new String[n];
+        for (int i = 0; i < n; i++) suffixes[i] = s.substring(i);
+        Arrays.sort(suffixes);
+
+        String best = "";
+        for (int i = 1; i < n; i++) {
+            int lcp = commonPrefixLen(suffixes[i - 1], suffixes[i]);
+            if (lcp > best.length()) {
+                best = suffixes[i].substring(0, lcp);
+            }
+        }
+        return best;
+    }
+
+    private int commonPrefixLen(String a, String b) {
+        int limit = Math.min(a.length(), b.length());
+        int i = 0;
+        while (i < limit && a.charAt(i) == b.charAt(i)) i++;
+        return i;
+    }
 }
