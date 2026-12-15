@@ -40,4 +40,30 @@ public class StringMatch_P2_RepeatedSubstringPattern {
         String trimmed = doubled.substring(1, doubled.length() - 1);
         return trimmed.contains(s);
     }
+
+    /**
+     * Approach 3: Divisor Period Brute Verification (Largest Proper Divisor First).
+     * Often breaks early without allocating an LPS array.
+     */
+    public boolean repeatedSubstringDivisors(String s) {
+        if (s == null || s.length() <= 1) return false;
+        int n = s.length();
+        for (int len = n / 2; len >= 1; len--) {
+            if (n % len != 0) continue;
+            if (matchesPeriod(s, len)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean matchesPeriod(String s, int period) {
+        int n = s.length();
+        for (int i = period; i < n; i++) {
+            if (s.charAt(i) != s.charAt(i - period)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
