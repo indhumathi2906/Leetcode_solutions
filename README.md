@@ -240,6 +240,23 @@ A structured collection of 5 classic Range Query, Binary Indexed Tree, Segment T
 
 ---
 
+## String Matching, KMP & Rolling Hash Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic KMP, Z-Algorithm, and Rolling Hash string problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **StringMatch P1** | [28. Find First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) | [`StringMatch_P1_FindFirstOccurrence/StringMatch_P1_FindFirstOccurrence.java`](./StringMatch_P1_FindFirstOccurrence/StringMatch_P1_FindFirstOccurrence.java) | KMP, Rabin-Karp, Z-Algorithm |
+| **StringMatch P2** | [459. Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/) | [`StringMatch_P2_RepeatedSubstringPattern/StringMatch_P2_RepeatedSubstringPattern.java`](./StringMatch_P2_RepeatedSubstringPattern/StringMatch_P2_RepeatedSubstringPattern.java) | KMP Period, Rotation `(s+s)`, Divisors |
+| **StringMatch P3** | [214. Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/) | [`StringMatch_P3_ShortestPalindrome/StringMatch_P3_ShortestPalindrome.java`](./StringMatch_P3_ShortestPalindrome/StringMatch_P3_ShortestPalindrome.java) | KMP Sentinel, Rolling Hash, Recursive |
+| **StringMatch P4** | [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) | [`StringMatch_P4_LongestDuplicateSubstring/StringMatch_P4_LongestDuplicateSubstring.java`](./StringMatch_P4_LongestDuplicateSubstring/StringMatch_P4_LongestDuplicateSubstring.java) | Binary Search + Rabin-Karp, Double Hash |
+| **StringMatch P5** | [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/) | [`StringMatch_P5_LongestHappyPrefix/StringMatch_P5_LongestHappyPrefix.java`](./StringMatch_P5_LongestHappyPrefix/StringMatch_P5_LongestHappyPrefix.java) | KMP `lps[n-1]`, Rolling Hash, Z-Function |
+
+- **Combined Master Java File:** [`StringMatch_Solutions.java`](./StringMatch_Solutions.java)
+- **Full Documentation & Guide:** [`StringMatch_Collection.md`](./StringMatch_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
