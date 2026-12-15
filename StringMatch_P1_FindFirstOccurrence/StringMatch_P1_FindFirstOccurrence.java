@@ -9,6 +9,8 @@ import java.util.*;
 public class StringMatch_P1_FindFirstOccurrence {
 
     public int strStr(String haystack, String needle) {
+        if (needle == null || needle.isEmpty()) return 0;
+        if (haystack == null || haystack.length() < needle.length()) return -1;
         return -1;
     }
 }
