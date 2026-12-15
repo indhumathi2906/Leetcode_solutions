@@ -56,6 +56,7 @@ public class StringMatch_P4_LongestDuplicateSubstring {
             List<Integer> candidates = seen.get(hash);
             if (candidates != null) {
                 for (int prevStart : candidates) {
+                    // Verify exact substring equality to eliminate birthday-paradox false positives
                     if (s.regionMatches(prevStart, s, start, len)) {
                         return start;
                     }
