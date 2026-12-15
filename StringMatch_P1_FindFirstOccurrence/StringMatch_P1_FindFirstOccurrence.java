@@ -51,4 +51,41 @@ public class StringMatch_P1_FindFirstOccurrence {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: Rabin-Karp Rolling Hash Search.
+     * Expected Time Complexity: O(N + M), Space Complexity: O(1).
+     */
+    public int strStrRabinKarp(String haystack, String needle) {
+        if (needle.isEmpty()) return 0;
+        int n = haystack.length();
+        int m = needle.length();
+        if (n < m) return -1;
+
+        final long base = 31L;
+        final long mod = 1_000_000_007L;
+        long highestPow = 1L;
+        for (int i = 0; i < m - 1; i++) {
+            highestPow = (highestPow * base) % mod;
+        }
+
+        long targetHash = 0L;
+        long windowHash = 0L;
+        for (int i = 0; i < m; i++) {
+            targetHash = (targetHash * base + (needle.charAt(i) - 'a' + 1)) % mod;
+            windowHash = (windowHash * base + (haystack.charAt(i) - 'a' + 1)) % mod;
+        }
+
+        for (int start = 0; start <= n - m; start++) {
+            if (windowHash == targetHash && haystack.regionMatches(start, needle, 0, m)) {
+                return start;
+            }
+            if (start < n - m) {
+                long leading = ((haystack.charAt(start) - 'a' + 1) * highestPow) % mod;
+                windowHash = (windowHash - leading + mod) % mod;
+                windowHash = (windowHash * base + (haystack.charAt(start + m) - 'a' + 1)) % mod;
+            }
+        }
+        return -1;
+    }
 }
