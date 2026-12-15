@@ -69,4 +69,56 @@ public class StringMatch_P4_LongestDuplicateSubstring {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: Double-Hash Binary Search (Collision-Resistant 64-bit Key).
+     */
+    public String longestDupSubstringDoubleHash(String s) {
+        if (s == null || s.length() <= 1) return "";
+        int n = s.length();
+        int lo = 1, hi = n - 1;
+        int bestIdx = -1, bestLen = 0;
+
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            int hit = searchDoubleHash(s, mid);
+            if (hit != -1) {
+                bestIdx = hit;
+                bestLen = mid;
+                lo = mid + 1;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        return bestIdx == -1 ? "" : s.substring(bestIdx, bestIdx + bestLen);
+    }
+
+    private int searchDoubleHash(String s, int len) {
+        final long b1 = 31L, m1 = 1_000_000_007L;
+        final long b2 = 37L, m2 = 1_000_000_009L;
+        long h1 = 0L, h2 = 0L, p1 = 1L, p2 = 1L;
+        for (int i = 0; i < len; i++) {
+            int c = s.charAt(i) - 'a' + 1;
+            h1 = (h1 * b1 + c) % m1;
+            h2 = (h2 * b2 + c) % m2;
+            if (i > 0) {
+                p1 = (p1 * b1) % m1;
+                p2 = (p2 * b2) % m2;
+            }
+        }
+        Set<Long> seen = new HashSet<>();
+        seen.add((h1 << 32) ^ h2);
+
+        for (int start = 1; start <= s.length() - len; start++) {
+            int out = s.charAt(start - 1) - 'a' + 1;
+            int in = s.charAt(start + len - 1) - 'a' + 1;
+            h1 = ((h1 - (out * p1) % m1 + m1) * b1 + in) % m1;
+            h2 = ((h2 - (out * p2) % m2 + m2) * b2 + in) % m2;
+            long packed = (h1 << 32) ^ h2;
+            if (!seen.add(packed)) {
+                return start;
+            }
+        }
+        return -1;
+    }
 }
