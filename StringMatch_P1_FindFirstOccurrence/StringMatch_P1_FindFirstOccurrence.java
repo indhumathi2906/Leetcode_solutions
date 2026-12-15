@@ -147,4 +147,14 @@ public class StringMatch_P1_FindFirstOccurrence {
         }
         return hits;
     }
+
+    public static void main(String[] args) {
+        StringMatch_P1_FindFirstOccurrence solver = new StringMatch_P1_FindFirstOccurrence();
+        System.out.println("KMP ('sadbutsad','sad'): " + solver.strStr("sadbutsad", "sad"));
+        System.out.println("Rabin-Karp ('mississippi','issip'): "
+                + solver.strStrRabinKarp("mississippi", "issip"));
+        System.out.println("Z-Algo ('hello','ll'): " + solver.strStrZAlgorithm("hello", "ll"));
+        System.out.println("All matches ('ababa','aba'): "
+                + solver.findAllOccurrences("ababa", "aba"));
+    }
 }
