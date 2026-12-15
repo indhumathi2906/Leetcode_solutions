@@ -7,6 +7,9 @@ package StringMatch_P2_RepeatedSubstringPattern;
 public class StringMatch_P2_RepeatedSubstringPattern {
 
     public boolean repeatedSubstringPattern(String s) {
+        if (s == null || s.length() <= 1) {
+            return false;
+        }
         return false;
     }
 }
