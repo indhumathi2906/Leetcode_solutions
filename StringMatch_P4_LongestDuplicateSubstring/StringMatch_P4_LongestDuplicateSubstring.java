@@ -115,6 +115,7 @@ public class StringMatch_P4_LongestDuplicateSubstring {
             int in = s.charAt(start + len - 1) - 'a' + 1;
             h1 = ((h1 - (out * p1) % m1 + m1) * b1 + in) % m1;
             h2 = ((h2 - (out * p2) % m2 + m2) * b2 + in) % m2;
+            // Combine two independent modulo hashes into one 64-bit fingerprint
             long packed = (h1 << 32) ^ h2;
             if (!seen.add(packed)) {
                 return start;
