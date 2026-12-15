@@ -61,6 +61,7 @@ public class StringMatch_P2_RepeatedSubstringPattern {
     private boolean matchesPeriod(String s, int period) {
         int n = s.length();
         for (int i = period; i < n; i++) {
+            // Periodic string satisfies s[i] == s[i - period] across all positions
             if (s.charAt(i) != s.charAt(i - period)) {
                 return false;
             }
