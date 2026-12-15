@@ -58,4 +58,32 @@ public class StringMatch_P5_LongestHappyPrefix {
         }
         return s.substring(0, bestLen);
     }
+
+    /**
+     * Approach 3: Z-Function Suffix-to-End Check.
+     * Position i has a border reaching the string end iff i + z[i] == n.
+     */
+    public String longestPrefixZFunction(String s) {
+        if (s == null || s.length() <= 1) return "";
+        int n = s.length();
+        int[] z = new int[n];
+        int l = 0, r = 0;
+
+        for (int i = 1; i < n; i++) {
+            if (i <= r) {
+                z[i] = Math.min(r - i + 1, z[i - l]);
+            }
+            while (i + z[i] < n && s.charAt(z[i]) == s.charAt(i + z[i])) {
+                z[i]++;
+            }
+            if (i + z[i] - 1 > r) {
+                l = i;
+                r = i + z[i] - 1;
+            }
+            if (i + z[i] == n) {
+                return s.substring(i);
+            }
+        }
+        return "";
+    }
 }
