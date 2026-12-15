@@ -7,6 +7,9 @@ package StringMatch_P3_ShortestPalindrome;
 public class StringMatch_P3_ShortestPalindrome {
 
     public String shortestPalindrome(String s) {
+        if (s == null || s.length() <= 1) {
+            return s == null ? "" : s;
+        }
         return s;
     }
 }
