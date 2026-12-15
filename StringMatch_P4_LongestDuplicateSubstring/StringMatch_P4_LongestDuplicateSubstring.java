@@ -148,4 +148,15 @@ public class StringMatch_P4_LongestDuplicateSubstring {
         while (i < limit && a.charAt(i) == b.charAt(i)) i++;
         return i;
     }
+
+    /**
+     * Helper: Check if a duplicate substring of at least `minLen` exists.
+     */
+    public boolean hasDuplicateAtLeast(String s, int minLen) {
+        if (minLen <= 0) return true;
+        if (s == null || minLen >= s.length()) return false;
+        int[] nums = new int[s.length()];
+        for (int i = 0; i < s.length(); i++) nums[i] = s.charAt(i) - 'a' + 1;
+        return findDuplicateOfLength(s, nums, minLen) != -1;
+    }
 }
