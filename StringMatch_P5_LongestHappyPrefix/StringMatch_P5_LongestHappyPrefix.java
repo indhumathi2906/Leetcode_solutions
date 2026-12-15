@@ -80,6 +80,7 @@ public class StringMatch_P5_LongestHappyPrefix {
                 l = i;
                 r = i + z[i] - 1;
             }
+            // The smallest i reaching index n yields the longest matching suffix-prefix
             if (i + z[i] == n) {
                 return s.substring(i);
             }
