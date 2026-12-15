@@ -29,4 +29,15 @@ public class StringMatch_P2_RepeatedSubstringPattern {
         int period = n - longestBorder;
         return longestBorder > 0 && n % period == 0;
     }
+
+    /**
+     * Approach 2: Doubled-String Rotation Property ((s + s).substring(1, 2n - 1) contains s).
+     * Time Complexity: O(N) with KMP / O(N^2) worst case with naive indexOf.
+     */
+    public boolean repeatedSubstringRotation(String s) {
+        if (s == null || s.length() <= 1) return false;
+        String doubled = s + s;
+        String trimmed = doubled.substring(1, doubled.length() - 1);
+        return trimmed.contains(s);
+    }
 }
