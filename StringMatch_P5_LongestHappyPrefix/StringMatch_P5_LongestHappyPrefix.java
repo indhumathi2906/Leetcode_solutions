@@ -28,4 +28,34 @@ public class StringMatch_P5_LongestHappyPrefix {
         }
         return s.substring(0, lps[n - 1]);
     }
+
+    /**
+     * Approach 2: Constant-Space Bidirectional Rolling Hash.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public String longestPrefixRollingHash(String s) {
+        if (s == null || s.length() <= 1) return "";
+        int n = s.length();
+        final long base = 31L;
+        final long mod = 1_000_000_007L;
+
+        long prefixHash = 0L;
+        long suffixHash = 0L;
+        long pow = 1L;
+        int bestLen = 0;
+
+        for (int i = 0; i < n - 1; i++) {
+            int pChar = s.charAt(i) - 'a' + 1;
+            int sChar = s.charAt(n - 1 - i) - 'a' + 1;
+
+            prefixHash = (prefixHash * base + pChar) % mod;
+            suffixHash = (suffixHash + sChar * pow) % mod;
+            pow = (pow * base) % mod;
+
+            if (prefixHash == suffixHash && s.charAt(0) == s.charAt(n - 1 - i)) {
+                bestLen = i + 1;
+            }
+        }
+        return s.substring(0, bestLen);
+    }
 }
