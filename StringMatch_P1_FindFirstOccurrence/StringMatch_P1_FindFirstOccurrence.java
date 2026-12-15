@@ -77,6 +77,7 @@ public class StringMatch_P1_FindFirstOccurrence {
         }
 
         for (int start = 0; start <= n - m; start++) {
+            // Guard against hash collisions with an exact region check on hash equality
             if (windowHash == targetHash && haystack.regionMatches(start, needle, 0, m)) {
                 return start;
             }
