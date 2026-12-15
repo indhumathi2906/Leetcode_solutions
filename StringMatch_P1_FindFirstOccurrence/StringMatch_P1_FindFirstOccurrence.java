@@ -88,4 +88,36 @@ public class StringMatch_P1_FindFirstOccurrence {
         }
         return -1;
     }
+
+    /**
+     * Approach 3: Z-Algorithm Pattern Matching Over "needle#haystack".
+     * Time Complexity: O(N + M), Space Complexity: O(N + M).
+     */
+    public int strStrZAlgorithm(String haystack, String needle) {
+        if (needle.isEmpty()) return 0;
+        if (haystack.length() < needle.length()) return -1;
+
+        String combined = needle + "\0" + haystack;
+        int total = combined.length();
+        int[] z = new int[total];
+        int l = 0, r = 0;
+        int m = needle.length();
+
+        for (int i = 1; i < total; i++) {
+            if (i <= r) {
+                z[i] = Math.min(r - i + 1, z[i - l]);
+            }
+            while (i + z[i] < total && combined.charAt(z[i]) == combined.charAt(i + z[i])) {
+                z[i]++;
+            }
+            if (i + z[i] - 1 > r) {
+                l = i;
+                r = i + z[i] - 1;
+            }
+            if (i > m && z[i] == m) {
+                return i - m - 1;
+            }
+        }
+        return -1;
+    }
 }
