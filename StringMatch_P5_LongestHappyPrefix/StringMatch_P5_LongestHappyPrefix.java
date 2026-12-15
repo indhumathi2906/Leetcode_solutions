@@ -86,4 +86,25 @@ public class StringMatch_P5_LongestHappyPrefix {
         }
         return "";
     }
+
+    /**
+     * Helper: Return all valid happy prefix lengths in descending order by walking the border tree.
+     */
+    public java.util.List<Integer> allBorderLengths(String s) {
+        java.util.List<Integer> lengths = new java.util.ArrayList<>();
+        if (s == null || s.length() <= 1) return lengths;
+        int n = s.length();
+        int[] lps = new int[n];
+        for (int i = 1, len = 0; i < n; ) {
+            if (s.charAt(i) == s.charAt(len)) lps[i++] = ++len;
+            else if (len > 0) len = lps[len - 1];
+            else lps[i++] = 0;
+        }
+        int cur = lps[n - 1];
+        while (cur > 0) {
+            lengths.add(cur);
+            cur = lps[cur - 1];
+        }
+        return lengths;
+    }
 }
