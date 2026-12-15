@@ -33,4 +33,31 @@ public class StringMatch_P3_ShortestPalindrome {
         String suffixToPrepend = rev.substring(0, s.length() - palPrefixLen);
         return suffixToPrepend + s;
     }
+
+    /**
+     * Approach 2: Rolling Hash Tracking Forward & Backward Prefix Hashes.
+     * Time Complexity: O(N), Space Complexity: O(1) auxiliary beyond output.
+     */
+    public String shortestPalindromeRollingHash(String s) {
+        if (s == null || s.length() <= 1) return s == null ? "" : s;
+        final long base = 131L;
+        final long mod = 1_000_000_009L;
+
+        long forward = 0L;
+        long backward = 0L;
+        long pow = 1L;
+        int bestEnd = -1;
+
+        for (int i = 0; i < s.length(); i++) {
+            int val = s.charAt(i) - 'a' + 1;
+            forward = (forward * base + val) % mod;
+            backward = (backward + val * pow) % mod;
+            pow = (pow * base) % mod;
+            if (forward == backward) {
+                bestEnd = i;
+            }
+        }
+        String add = new StringBuilder(s.substring(bestEnd + 1)).reverse().toString();
+        return add + s;
+    }
 }
