@@ -82,4 +82,16 @@ public class StringMatch_P2_RepeatedSubstringPattern {
         int period = n - lps[n - 1];
         return s.substring(0, period);
     }
+
+    public static void main(String[] args) {
+        StringMatch_P2_RepeatedSubstringPattern solver =
+                new StringMatch_P2_RepeatedSubstringPattern();
+        String[] samples = {"abab", "aba", "abcabcabcabc", "aabaaba"};
+        for (String sample : samples) {
+            System.out.println(sample + " -> KMP: " + solver.repeatedSubstringPattern(sample)
+                    + ", Rotation: " + solver.repeatedSubstringRotation(sample)
+                    + ", Divisors: " + solver.repeatedSubstringDivisors(sample)
+                    + ", Unit: " + solver.findPrimitiveUnit(sample));
+        }
+    }
 }
