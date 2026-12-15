@@ -102,6 +102,7 @@ public class StringMatch_P5_LongestHappyPrefix {
             else lps[i++] = 0;
         }
         int cur = lps[n - 1];
+        // Walking lps[cur - 1] enumerates every prefix-suffix border from longest to shortest
         while (cur > 0) {
             lengths.add(cur);
             cur = lps[cur - 1];
