@@ -107,4 +107,12 @@ public class StringMatch_P5_LongestHappyPrefix {
         }
         return lengths;
     }
+
+    public static void main(String[] args) {
+        StringMatch_P5_LongestHappyPrefix solver = new StringMatch_P5_LongestHappyPrefix();
+        System.out.println("KMP ('level'): " + solver.longestPrefix("level"));
+        System.out.println("Rolling Hash ('ababab'): " + solver.longestPrefixRollingHash("ababab"));
+        System.out.println("Z-Function ('ababa'): " + solver.longestPrefixZFunction("ababa"));
+        System.out.println("All Borders ('ababa'): " + solver.allBorderLengths("ababa"));
+    }
 }
