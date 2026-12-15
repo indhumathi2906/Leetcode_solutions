@@ -17,6 +17,7 @@ public class StringMatch_P1_FindFirstOccurrence {
             if (pattern.charAt(i) == pattern.charAt(len)) {
                 lps[i++] = ++len;
             } else if (len > 0) {
+                // Fall back to the longest shorter border prefix rather than restarting from 0
                 len = lps[len - 1];
             } else {
                 lps[i++] = 0;
