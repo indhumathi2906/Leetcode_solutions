@@ -7,6 +7,9 @@ package StringMatch_P5_LongestHappyPrefix;
 public class StringMatch_P5_LongestHappyPrefix {
 
     public String longestPrefix(String s) {
+        if (s == null || s.length() <= 1) {
+            return "";
+        }
         return "";
     }
 }
