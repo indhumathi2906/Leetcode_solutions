@@ -79,4 +79,14 @@ public class StringMatch_P3_ShortestPalindrome {
         String prefix = new StringBuilder(nonPalSuffix).reverse().toString();
         return prefix + shortestPalindromeRecursive(s.substring(0, left)) + nonPalSuffix;
     }
+
+    /**
+     * Helper: Return the length of the longest palindromic prefix of s.
+     */
+    public int longestPalindromicPrefixLength(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        String shortest = shortestPalindrome(s);
+        int prepended = shortest.length() - s.length();
+        return s.length() - prepended;
+    }
 }
