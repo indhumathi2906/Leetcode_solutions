@@ -89,4 +89,14 @@ public class StringMatch_P3_ShortestPalindrome {
         int prepended = shortest.length() - s.length();
         return s.length() - prepended;
     }
+
+    public static void main(String[] args) {
+        StringMatch_P3_ShortestPalindrome solver = new StringMatch_P3_ShortestPalindrome();
+        System.out.println("KMP ('aacecaaa'): " + solver.shortestPalindrome("aacecaaa"));
+        System.out.println("Rolling Hash ('abcd'): "
+                + solver.shortestPalindromeRollingHash("abcd"));
+        System.out.println("Recursive ('aba'): " + solver.shortestPalindromeRecursive("aba"));
+        System.out.println("Longest Pal Prefix len ('aacecaaa'): "
+                + solver.longestPalindromicPrefixLength("aacecaaa"));
+    }
 }
