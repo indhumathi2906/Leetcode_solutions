@@ -66,4 +66,20 @@ public class StringMatch_P2_RepeatedSubstringPattern {
         }
         return true;
     }
+
+    /**
+     * Helper: Return the primitive repeating unit of s (or s itself if non-periodic).
+     */
+    public String findPrimitiveUnit(String s) {
+        if (!repeatedSubstringPattern(s)) return s;
+        int n = s.length();
+        int[] lps = new int[n];
+        for (int i = 1, len = 0; i < n; ) {
+            if (s.charAt(i) == s.charAt(len)) lps[i++] = ++len;
+            else if (len > 0) len = lps[len - 1];
+            else lps[i++] = 0;
+        }
+        int period = n - lps[n - 1];
+        return s.substring(0, period);
+    }
 }
