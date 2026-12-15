@@ -120,4 +120,31 @@ public class StringMatch_P1_FindFirstOccurrence {
         }
         return -1;
     }
+
+    /**
+     * Helper: Find all non-overlapping or overlapping starting indices of needle in haystack.
+     */
+    public List<Integer> findAllOccurrences(String haystack, String needle) {
+        List<Integer> hits = new ArrayList<>();
+        if (needle == null || needle.isEmpty() || haystack.length() < needle.length()) {
+            return hits;
+        }
+        int[] lps = buildLps(needle);
+        int i = 0, j = 0;
+        while (i < haystack.length()) {
+            if (haystack.charAt(i) == needle.charAt(j)) {
+                i++;
+                j++;
+                if (j == needle.length()) {
+                    hits.add(i - j);
+                    j = lps[j - 1];
+                }
+            } else if (j > 0) {
+                j = lps[j - 1];
+            } else {
+                i++;
+            }
+        }
+        return hits;
+    }
 }
