@@ -159,4 +159,16 @@ public class StringMatch_P4_LongestDuplicateSubstring {
         for (int i = 0; i < s.length(); i++) nums[i] = s.charAt(i) - 'a' + 1;
         return findDuplicateOfLength(s, nums, minLen) != -1;
     }
+
+    public static void main(String[] args) {
+        StringMatch_P4_LongestDuplicateSubstring solver =
+                new StringMatch_P4_LongestDuplicateSubstring();
+        System.out.println("Rolling Hash ('banana'): " + solver.longestDupSubstring("banana"));
+        System.out.println("Double Hash ('banana'): "
+                + solver.longestDupSubstringDoubleHash("banana"));
+        System.out.println("Suffix Sort ('mississippi'): "
+                + solver.longestDupSubstringSuffixSort("mississippi"));
+        System.out.println("Has dup >= 3 in 'banana': "
+                + solver.hasDuplicateAtLeast("banana", 3));
+    }
 }
