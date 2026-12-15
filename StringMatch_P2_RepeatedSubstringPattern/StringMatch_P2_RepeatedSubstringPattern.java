@@ -26,6 +26,7 @@ public class StringMatch_P2_RepeatedSubstringPattern {
             }
         }
         int longestBorder = lps[n - 1];
+        // Period length equals string length minus longest proper border
         int period = n - longestBorder;
         return longestBorder > 0 && n % period == 0;
     }
