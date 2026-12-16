@@ -124,4 +124,11 @@ public class MathTheory_P5_MaxPointsOnLine {
         }
         return best;
     }
+
+    /**
+     * Helper: Test whether any 3 distinct points in the set are strictly collinear.
+     */
+    public boolean hasCollinearTriple(int[][] points) {
+        return maxPoints(points) >= 3;
+    }
 }
