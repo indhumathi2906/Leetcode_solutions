@@ -121,6 +121,7 @@ public class MathTheory_P4_FractionRecurringDecimal {
 
         long rem = 10 % den;
         int len = 1;
+        // Multiplicative order of 10 modulo den' equals exact decimal period length
         while (rem != 1) {
             rem = (rem * 10) % den;
             len++;
