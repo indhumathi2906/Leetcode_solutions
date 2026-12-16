@@ -76,4 +76,19 @@ public class MathTheory_P2_CountPrimes {
         }
         return primes.size();
     }
+
+    /**
+     * Helper: Factorize x > 1 into primes using Trial Division up to sqrt(x).
+     */
+    public List<Integer> primeFactors(int x) {
+        List<Integer> factors = new ArrayList<>();
+        for (int p = 2; (long) p * p <= x; p++) {
+            while (x % p == 0) {
+                factors.add(p);
+                x /= p;
+            }
+        }
+        if (x > 1) factors.add(x);
+        return factors;
+    }
 }
