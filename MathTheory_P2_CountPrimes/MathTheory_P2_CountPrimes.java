@@ -91,4 +91,12 @@ public class MathTheory_P2_CountPrimes {
         if (x > 1) factors.add(x);
         return factors;
     }
+
+    public static void main(String[] args) {
+        MathTheory_P2_CountPrimes solver = new MathTheory_P2_CountPrimes();
+        System.out.println("Primes < 10 (Sieve): " + solver.countPrimes(10));
+        System.out.println("Primes < 100 (Odd Sieve): " + solver.countPrimesOddSieve(100));
+        System.out.println("Primes < 100 (Linear Sieve): " + solver.countPrimesLinearSieve(100));
+        System.out.println("Factors of 360: " + solver.primeFactors(360));
+    }
 }
