@@ -126,4 +126,11 @@ public class MathTheory_P4_FractionRecurringDecimal {
         }
         return len;
     }
+
+    /**
+     * Helper: Determine whether reduced fraction a / b terminates in base 10.
+     */
+    public boolean isTerminatingDecimal(int numerator, int denominator) {
+        return repeatingCycleLength(numerator, denominator) == 0;
+    }
 }
