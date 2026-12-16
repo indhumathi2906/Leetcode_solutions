@@ -90,4 +90,14 @@ public class MathTheory_P3_SuperPow {
         if (n > 1) result -= result / n;
         return result;
     }
+
+    public static void main(String[] args) {
+        MathTheory_P3_SuperPow solver = new MathTheory_P3_SuperPow();
+        System.out.println("2^[1,0] mod 1337 (Iter): " + solver.superPow(2, new int[]{1, 0}));
+        System.out.println("2147483647^[2,0,0] (Rec): "
+                + solver.superPowRecursive(2147483647, new int[]{2, 0, 0}));
+        System.out.println("Euler Totient (7^[2,0,0]): "
+                + solver.superPowEulerTotient(7, new int[]{2, 0, 0}));
+        System.out.println("phi(1337) = " + solver.eulerPhi(1337));
+    }
 }
