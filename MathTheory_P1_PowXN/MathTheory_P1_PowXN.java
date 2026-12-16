@@ -48,4 +48,23 @@ public class MathTheory_P1_PowXN {
         double half = fastPow(x, exp >> 1);
         return (exp & 1L) == 0L ? half * half : half * half * x;
     }
+
+    /**
+     * Approach 3: Modular Fast Exponentiation Helper ((base^exp) % mod).
+     * Common building block for cryptography and competitive modular arithmetic.
+     */
+    public long modPow(long base, long exp, long mod) {
+        if (mod == 1L) return 0L;
+        long res = 1L;
+        base %= mod;
+        if (base < 0) base += mod;
+        while (exp > 0) {
+            if ((exp & 1L) == 1L) {
+                res = (res * base) % mod;
+            }
+            base = (base * base) % mod;
+            exp >>= 1;
+        }
+        return res;
+    }
 }
