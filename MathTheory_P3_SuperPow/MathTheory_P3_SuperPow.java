@@ -75,4 +75,19 @@ public class MathTheory_P3_SuperPow {
         }
         return modPow(a, exp);
     }
+
+    /**
+     * Helper: Compute Euler's totient function phi(n) in O(sqrt(N)) time.
+     */
+    public int eulerPhi(int n) {
+        int result = n;
+        for (int p = 2; (long) p * p <= n; p++) {
+            if (n % p == 0) {
+                while (n % p == 0) n /= p;
+                result -= result / p;
+            }
+        }
+        if (n > 1) result -= result / n;
+        return result;
+    }
 }
