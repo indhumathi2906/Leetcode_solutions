@@ -58,4 +58,34 @@ public class MathTheory_P5_MaxPointsOnLine {
         }
         return maxLine;
     }
+
+    /**
+     * Approach 2: Cross-Product Collinearity Check (Zero Division/Hash Allocation).
+     * Three points (i, j, k) are collinear iff (xj - xi)*(yk - yi) == (yj - yi)*(xk - xi).
+     */
+    public int maxPointsCrossProduct(int[][] points) {
+        if (points == null) return 0;
+        int n = points.length;
+        if (n <= 2) return n;
+
+        int best = 2;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                long dx1 = points[j][0] - points[i][0];
+                long dy1 = points[j][1] - points[i][1];
+                if (dx1 == 0 && dy1 == 0) continue;
+
+                int count = 2;
+                for (int k = j + 1; k < n; k++) {
+                    long dx2 = points[k][0] - points[i][0];
+                    long dy2 = points[k][1] - points[i][1];
+                    if (dx1 * dy2 == dy1 * dx2) {
+                        count++;
+                    }
+                }
+                best = Math.max(best, count);
+            }
+        }
+        return best;
+    }
 }
