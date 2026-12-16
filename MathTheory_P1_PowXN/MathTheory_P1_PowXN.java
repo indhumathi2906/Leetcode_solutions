@@ -30,4 +30,22 @@ public class MathTheory_P1_PowXN {
         }
         return result;
     }
+
+    /**
+     * Approach 2: Recursive Divide-and-Conquer Fast Exponentiation.
+     * Time Complexity: O(log |N|), Space Complexity: O(log |N|).
+     */
+    public double myPowRecursive(double x, int n) {
+        long exp = n;
+        if (exp < 0) {
+            return 1.0 / fastPow(x, -exp);
+        }
+        return fastPow(x, exp);
+    }
+
+    private double fastPow(double x, long exp) {
+        if (exp == 0) return 1.0;
+        double half = fastPow(x, exp >> 1);
+        return (exp & 1L) == 0L ? half * half : half * half * x;
+    }
 }
