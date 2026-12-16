@@ -71,6 +71,7 @@ public class MathTheory_P3_SuperPow {
                 exp %= phi;
             }
         }
+        // Generalized Euler reduction remains exact even when gcd(a, 1337) > 1
         if (large) {
             exp += phi;
         }
