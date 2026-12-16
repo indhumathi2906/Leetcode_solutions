@@ -131,4 +131,14 @@ public class MathTheory_P5_MaxPointsOnLine {
     public boolean hasCollinearTriple(int[][] points) {
         return maxPoints(points) >= 3;
     }
+
+    public static void main(String[] args) {
+        MathTheory_P5_MaxPointsOnLine solver = new MathTheory_P5_MaxPointsOnLine();
+        int[][] pts = {{1, 1}, {3, 2}, {5, 3}, {4, 1}, {2, 3}, {1, 4}};
+        int[][] vertical = {{0, 0}, {0, 1}, {0, -5}, {2, 3}};
+        System.out.println("Packed Slope Map: " + solver.maxPoints(pts));
+        System.out.println("Cross Product: " + solver.maxPointsCrossProduct(pts));
+        System.out.println("Vertical String Slope: " + solver.maxPointsStringSlope(vertical));
+        System.out.println("Has collinear triple: " + solver.hasCollinearTriple(pts));
+    }
 }
