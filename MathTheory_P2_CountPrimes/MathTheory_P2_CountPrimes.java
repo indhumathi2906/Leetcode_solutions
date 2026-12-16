@@ -9,6 +9,10 @@ import java.util.*;
 public class MathTheory_P2_CountPrimes {
 
     public int countPrimes(int n) {
+        if (n <= 2) {
+            return 0;
+        }
+        boolean[] isComposite = new boolean[n];
         return 0;
     }
 }
