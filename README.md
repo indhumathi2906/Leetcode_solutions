@@ -257,6 +257,23 @@ A structured collection of 5 classic KMP, Z-Algorithm, and Rolling Hash string p
 
 ---
 
+## Math & Number Theory Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Math, Number Theory, Modular Arithmetic, and Exact Geometry problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **MathTheory P1** | [50. Pow(x, n)](https://leetcode.com/problems/powx-n/) | [`MathTheory_P1_PowXN/MathTheory_P1_PowXN.java`](./MathTheory_P1_PowXN/MathTheory_P1_PowXN.java) | Iterative Squaring, Recursive, `modPow` |
+| **MathTheory P2** | [204. Count Primes](https://leetcode.com/problems/count-primes/) | [`MathTheory_P2_CountPrimes/MathTheory_P2_CountPrimes.java`](./MathTheory_P2_CountPrimes/MathTheory_P2_CountPrimes.java) | Eratosthenes, Odd Sieve, Euler Linear Sieve |
+| **MathTheory P3** | [372. Super Pow](https://leetcode.com/problems/super-pow/) | [`MathTheory_P3_SuperPow/MathTheory_P3_SuperPow.java`](./MathTheory_P3_SuperPow/MathTheory_P3_SuperPow.java) | Base-10 Iterative, Recursive, Euler Totient |
+| **MathTheory P4** | [166. Fraction to Recurring Decimal](https://leetcode.com/problems/fraction-to-recurring-decimal/) | [`MathTheory_P4_FractionRecurringDecimal/MathTheory_P4_FractionRecurringDecimal.java`](./MathTheory_P4_FractionRecurringDecimal/MathTheory_P4_FractionRecurringDecimal.java) | Remainder Map, GCD Reduced, Cycle Length |
+| **MathTheory P5** | [149. Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) | [`MathTheory_P5_MaxPointsOnLine/MathTheory_P5_MaxPointsOnLine.java`](./MathTheory_P5_MaxPointsOnLine/MathTheory_P5_MaxPointsOnLine.java) | Packed GCD Slope, Cross Product, String Key |
+
+- **Combined Master Java File:** [`MathTheory_Solutions.java`](./MathTheory_Solutions.java)
+- **Full Documentation & Guide:** [`MathTheory_Collection.md`](./MathTheory_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
