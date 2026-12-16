@@ -22,6 +22,7 @@ public class MathTheory_P1_PowXN {
         double result = 1.0;
         double currentProduct = x;
         while (exp > 0) {
+            // Multiply result by current power whenever lowest bit of remaining exponent is 1
             if ((exp & 1L) == 1L) {
                 result *= currentProduct;
             }
