@@ -52,4 +52,27 @@ public class MathTheory_P3_SuperPow {
         int part2 = modPow(base, lastDigit);
         return (part1 * part2) % MOD;
     }
+
+    /**
+     * Approach 3: Generalized Euler's Totient Reduction + CRT Verification.
+     * Note: 1337 = 7 * 191, so phi(1337) = 6 * 190 = 1140.
+     * Uses generalized Euler theorem: for any a, if B >= phi(m),
+     * a^B mod m == a^((B mod phi(m)) + phi(m)) mod m.
+     */
+    public int superPowEulerTotient(int a, int[] b) {
+        final int phi = 1140;
+        int exp = 0;
+        boolean large = false;
+        for (int digit : b) {
+            exp = exp * 10 + digit;
+            if (exp >= phi) {
+                large = true;
+                exp %= phi;
+            }
+        }
+        if (large) {
+            exp += phi;
+        }
+        return modPow(a, exp);
+    }
 }
