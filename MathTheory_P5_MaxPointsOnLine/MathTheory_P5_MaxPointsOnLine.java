@@ -18,9 +18,44 @@ public class MathTheory_P5_MaxPointsOnLine {
         return a;
     }
 
+    /**
+     * Approach 1: Normalized Integer Slope HashMap per Anchor Point.
+     * Avoids floating-point precision drift using reduced (dy / g, dx / g) packed as 64-bit key.
+     * Time Complexity: O(N^2), Space Complexity: O(N).
+     */
     public int maxPoints(int[][] points) {
         if (points == null) return 0;
-        if (points.length <= 2) return points.length;
-        return 2;
+        int n = points.length;
+        if (n <= 2) return n;
+
+        int maxLine = 2;
+        for (int i = 0; i < n; i++) {
+            Map<Long, Integer> slopeCounts = new HashMap<>();
+            int duplicates = 0;
+            int localMax = 0;
+
+            for (int j = i + 1; j < n; j++) {
+                int dx = points[j][0] - points[i][0];
+                int dy = points[j][1] - points[i][1];
+                if (dx == 0 && dy == 0) {
+                    duplicates++;
+                    continue;
+                }
+                int g = gcd(Math.abs(dx), Math.abs(dy));
+                dx /= g;
+                dy /= g;
+                if (dx < 0 || (dx == 0 && dy < 0)) {
+                    dx = -dx;
+                    dy = -dy;
+                }
+                long key = (((long) dy) << 32) ^ (dx & 0xffffffffL);
+                int cnt = slopeCounts.getOrDefault(key, 0) + 1;
+                slopeCounts.put(key, cnt);
+                localMax = Math.max(localMax, cnt);
+            }
+            maxLine = Math.max(maxLine, localMax + duplicates + 1);
+            if (maxLine >= n - i) break;
+        }
+        return maxLine;
     }
 }
