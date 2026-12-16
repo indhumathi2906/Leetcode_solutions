@@ -43,6 +43,7 @@ public class MathTheory_P2_CountPrimes {
 
         for (int i = 3; (long) i * i < n; i += 2) {
             if (!isComposite[i]) {
+                // Odd * odd = odd; adding 2 * i skips all even numbers cleanly
                 for (int m = i * i; m < n; m += 2 * i) {
                     if (!isComposite[m]) {
                         isComposite[m] = true;
