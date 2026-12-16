@@ -53,4 +53,27 @@ public class MathTheory_P2_CountPrimes {
         }
         return count;
     }
+
+    /**
+     * Approach 3: Euler's Linear Sieve + Smallest Prime Factor (SPF) Table.
+     * Marks each composite exactly once via its smallest prime factor in O(N) time.
+     */
+    public int countPrimesLinearSieve(int n) {
+        if (n <= 2) return 0;
+        int[] spf = new int[n];
+        List<Integer> primes = new ArrayList<>();
+
+        for (int i = 2; i < n; i++) {
+            if (spf[i] == 0) {
+                spf[i] = i;
+                primes.add(i);
+            }
+            for (int p : primes) {
+                long next = (long) i * p;
+                if (p > spf[i] || next >= n) break;
+                spf[(int) next] = p;
+            }
+        }
+        return primes.size();
+    }
 }
