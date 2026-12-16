@@ -47,4 +47,61 @@ public class MathTheory_P4_FractionRecurringDecimal {
         }
         return sb.toString();
     }
+
+    /**
+     * Approach 2: Reduced Fraction via GCD + Two-Phase Exact Cycle Finder.
+     * Removes factors of 2 and 5 first to distinguish terminating decimals upfront.
+     */
+    public String fractionToDecimalReduced(int numerator, int denominator) {
+        if (numerator == 0) return "0";
+        StringBuilder sb = new StringBuilder();
+        if ((numerator < 0) ^ (denominator < 0)) sb.append('-');
+
+        long num = Math.abs((long) numerator);
+        long den = Math.abs((long) denominator);
+        long g = gcd(num, den);
+        num /= g;
+        den /= g;
+
+        sb.append(num / den);
+        long rem = num % den;
+        if (rem == 0) return sb.toString();
+
+        sb.append('.');
+        long stripped = den;
+        while (stripped % 2 == 0) stripped /= 2;
+        while (stripped % 5 == 0) stripped /= 5;
+
+        if (stripped == 1) {
+            while (rem != 0) {
+                rem *= 10;
+                sb.append(rem / den);
+                rem %= den;
+            }
+            return sb.toString();
+        }
+
+        Map<Long, Integer> seen = new HashMap<>();
+        while (rem != 0) {
+            if (seen.containsKey(rem)) {
+                sb.insert(seen.get(rem), "(");
+                sb.append(')');
+                break;
+            }
+            seen.put(rem, sb.length());
+            rem *= 10;
+            sb.append(rem / den);
+            rem %= den;
+        }
+        return sb.toString();
+    }
+
+    private long gcd(long a, long b) {
+        while (b != 0) {
+            long t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
 }
