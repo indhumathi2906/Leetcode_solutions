@@ -74,4 +74,13 @@ public class MathTheory_P1_PowXN {
     public long modInversePrime(long a, long primeMod) {
         return modPow(a, primeMod - 2L, primeMod);
     }
+
+    public static void main(String[] args) {
+        MathTheory_P1_PowXN solver = new MathTheory_P1_PowXN();
+        System.out.println("2.0^10 (Iterative): " + solver.myPow(2.0, 10));
+        System.out.println("2.0^-2 (Recursive): " + solver.myPowRecursive(2.0, -2));
+        System.out.println("1.0^MIN_VALUE: " + solver.myPow(1.0, Integer.MIN_VALUE));
+        System.out.println("3^13 mod 1000000007: " + solver.modPow(3, 13, 1_000_000_007L));
+        System.out.println("inv(3) mod 11: " + solver.modInversePrime(3, 11));
+    }
 }
