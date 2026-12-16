@@ -55,6 +55,7 @@ public class MathTheory_P5_MaxPointsOnLine {
                 localMax = Math.max(localMax, cnt);
             }
             maxLine = Math.max(maxLine, localMax + duplicates + 1);
+            // Remaining points cannot exceed maxLine once n - i <= maxLine
             if (maxLine >= n - i) break;
         }
         return maxLine;
