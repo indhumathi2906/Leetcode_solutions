@@ -104,4 +104,26 @@ public class MathTheory_P4_FractionRecurringDecimal {
         }
         return a;
     }
+
+    /**
+     * Approach 3: Floyd's Cycle Detection Variant for Fractional Remainder Sequence.
+     * Computes repeating period length in O(1) memory before formatting.
+     */
+    public int repeatingCycleLength(int numerator, int denominator) {
+        long num = Math.abs((long) numerator);
+        long den = Math.abs((long) denominator);
+        long g = gcd(num, den);
+        den /= g;
+        while (den % 2 == 0) den /= 2;
+        while (den % 5 == 0) den /= 5;
+        if (den == 1) return 0;
+
+        long rem = 10 % den;
+        int len = 1;
+        while (rem != 1) {
+            rem = (rem * 10) % den;
+            len++;
+        }
+        return len;
+    }
 }
