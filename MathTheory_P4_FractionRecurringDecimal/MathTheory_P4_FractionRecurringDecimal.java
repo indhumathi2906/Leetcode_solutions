@@ -133,4 +133,15 @@ public class MathTheory_P4_FractionRecurringDecimal {
     public boolean isTerminatingDecimal(int numerator, int denominator) {
         return repeatingCycleLength(numerator, denominator) == 0;
     }
+
+    public static void main(String[] args) {
+        MathTheory_P4_FractionRecurringDecimal solver =
+                new MathTheory_P4_FractionRecurringDecimal();
+        System.out.println("4 / 333: " + solver.fractionToDecimal(4, 333));
+        System.out.println("-1 / -2147483648: "
+                + solver.fractionToDecimal(Integer.MIN_VALUE, -1));
+        System.out.println("1 / 6 (Reduced): " + solver.fractionToDecimalReduced(1, 6));
+        System.out.println("Cycle len of 1/7: " + solver.repeatingCycleLength(1, 7)
+                + ", Terminates(3/8): " + solver.isTerminatingDecimal(3, 8));
+    }
 }
