@@ -44,6 +44,7 @@ public class MathTheory_P5_MaxPointsOnLine {
                 int g = gcd(Math.abs(dx), Math.abs(dy));
                 dx /= g;
                 dy /= g;
+                // Canonicalize vector sign so (-dx, -dy) and (dx, dy) share one key
                 if (dx < 0 || (dx == 0 && dy < 0)) {
                     dx = -dx;
                     dy = -dy;
