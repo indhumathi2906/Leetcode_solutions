@@ -35,4 +35,21 @@ public class MathTheory_P3_SuperPow {
         }
         return result;
     }
+
+    /**
+     * Approach 2: Recursive Suffix-Digit Decomposition.
+     * Time Complexity: O(N), Space Complexity: O(N) call stack.
+     */
+    public int superPowRecursive(int a, int[] b) {
+        if (b == null || b.length == 0) return 1;
+        return helper(a % MOD, b, b.length);
+    }
+
+    private int helper(int base, int[] b, int len) {
+        if (len == 0) return 1;
+        int lastDigit = b[len - 1];
+        int part1 = modPow(helper(base, b, len - 1), 10);
+        int part2 = modPow(base, lastDigit);
+        return (part1 * part2) % MOD;
+    }
 }
