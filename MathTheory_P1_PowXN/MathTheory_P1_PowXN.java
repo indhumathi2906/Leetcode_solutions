@@ -67,4 +67,11 @@ public class MathTheory_P1_PowXN {
         }
         return res;
     }
+
+    /**
+     * Helper: Compute modular multiplicative inverse for prime modulus using Fermat's Little Theorem.
+     */
+    public long modInversePrime(long a, long primeMod) {
+        return modPow(a, primeMod - 2L, primeMod);
+    }
 }
