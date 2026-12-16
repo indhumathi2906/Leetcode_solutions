@@ -31,6 +31,7 @@ public class MathTheory_P3_SuperPow {
         a %= MOD;
         int result = 1;
         for (int digit : b) {
+            // Shift prior exponent by base 10 via res^10 then multiply by a^digit
             result = (modPow(result, 10) * modPow(a, digit)) % MOD;
         }
         return result;
