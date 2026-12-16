@@ -70,6 +70,7 @@ public class MathTheory_P2_CountPrimes {
             }
             for (int p : primes) {
                 long next = (long) i * p;
+                // Stop at p == spf[i] so every composite is touched exclusively by its smallest prime factor
                 if (p > spf[i] || next >= n) break;
                 spf[(int) next] = p;
             }
