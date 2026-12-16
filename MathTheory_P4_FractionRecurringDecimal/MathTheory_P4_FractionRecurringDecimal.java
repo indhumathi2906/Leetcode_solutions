@@ -10,6 +10,17 @@ import java.util.*;
 public class MathTheory_P4_FractionRecurringDecimal {
 
     public String fractionToDecimal(int numerator, int denominator) {
-        return "";
+        if (numerator == 0) return "0";
+        StringBuilder sb = new StringBuilder();
+        if ((numerator < 0) ^ (denominator < 0)) {
+            sb.append('-');
+        }
+        long num = Math.abs((long) numerator);
+        long den = Math.abs((long) denominator);
+        sb.append(num / den);
+        long rem = num % den;
+        if (rem == 0) return sb.toString();
+        sb.append('.');
+        return sb.toString();
     }
 }
