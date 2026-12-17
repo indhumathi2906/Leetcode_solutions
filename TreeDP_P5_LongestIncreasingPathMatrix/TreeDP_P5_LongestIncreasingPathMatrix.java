@@ -107,6 +107,7 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
                 idx++;
             }
         }
+        // Reverse-sorted values yield a valid topological ordering for the DAG
         Arrays.sort(cells, (a, b) -> Integer.compare(b[0], a[0]));
 
         int[][] dp = new int[rows][cols];
