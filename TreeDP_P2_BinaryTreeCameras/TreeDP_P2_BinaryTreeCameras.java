@@ -114,4 +114,27 @@ public class TreeDP_P2_BinaryTreeCameras {
         if (state.get(root) == UNCOVERED) cams++;
         return cams;
     }
+
+    /**
+     * Helper: Collect node values where greedy post-order places cameras.
+     */
+    public java.util.List<Integer> cameraNodeValues(TreeNode root) {
+        java.util.List<Integer> list = new java.util.ArrayList<>();
+        collectCameras(root, list);
+        return list;
+    }
+
+    private int collectCameras(TreeNode node, java.util.List<Integer> list) {
+        if (node == null) return COVERED;
+        int l = collectCameras(node.left, list);
+        int r = collectCameras(node.right, list);
+        if (l == UNCOVERED || r == UNCOVERED) {
+            list.add(node.val);
+            return HAS_CAMERA;
+        }
+        if (l == HAS_CAMERA || r == HAS_CAMERA) {
+            return COVERED;
+        }
+        return UNCOVERED;
+    }
 }
