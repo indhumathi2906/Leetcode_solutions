@@ -88,4 +88,40 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
         }
         return levels;
     }
+
+    /**
+     * Approach 3: Value-Sorted Bottom-Up Grid DP (Implicit DAG Order).
+     * Processes cells in descending order so larger neighbors already hold final DP values.
+     */
+    public int longestIncreasingPathSortedDP(int[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return 0;
+        int rows = matrix.length, cols = matrix[0].length;
+        int[][] cells = new int[rows * cols][3];
+        int idx = 0;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                cells[idx][0] = matrix[r][c];
+                cells[idx][1] = r;
+                cells[idx][2] = c;
+                idx++;
+            }
+        }
+        Arrays.sort(cells, (a, b) -> Integer.compare(b[0], a[0]));
+
+        int[][] dp = new int[rows][cols];
+        int ans = 1;
+        for (int[] cell : cells) {
+            int r = cell[1], c = cell[2];
+            dp[r][c] = 1;
+            for (int[] d : DIRS) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols
+                        && matrix[nr][nc] > matrix[r][c]) {
+                    dp[r][c] = Math.max(dp[r][c], 1 + dp[nr][nc]);
+                }
+            }
+            ans = Math.max(ans, dp[r][c]);
+        }
+        return ans;
+    }
 }
