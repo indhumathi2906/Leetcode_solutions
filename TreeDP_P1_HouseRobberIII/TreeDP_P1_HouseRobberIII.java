@@ -38,4 +38,32 @@ public class TreeDP_P1_HouseRobberIII {
         int robNode = node.val + left[0] + right[0];
         return new int[]{skipNode, robNode};
     }
+
+    /**
+     * Approach 2: Top-Down Subtree Memoization.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
+    public int robMemo(TreeNode root) {
+        return robMemoHelper(root, new HashMap<>());
+    }
+
+    private int robMemoHelper(TreeNode node, Map<TreeNode, Integer> memo) {
+        if (node == null) return 0;
+        Integer cached = memo.get(node);
+        if (cached != null) return cached;
+
+        int take = node.val;
+        if (node.left != null) {
+            take += robMemoHelper(node.left.left, memo)
+                    + robMemoHelper(node.left.right, memo);
+        }
+        if (node.right != null) {
+            take += robMemoHelper(node.right.left, memo)
+                    + robMemoHelper(node.right.right, memo);
+        }
+        int skip = robMemoHelper(node.left, memo) + robMemoHelper(node.right, memo);
+        int best = Math.max(take, skip);
+        memo.put(node, best);
+        return best;
+    }
 }
