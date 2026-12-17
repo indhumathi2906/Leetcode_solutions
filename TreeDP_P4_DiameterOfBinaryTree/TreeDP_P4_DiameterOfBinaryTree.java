@@ -19,6 +19,9 @@ public class TreeDP_P4_DiameterOfBinaryTree {
     }
 
     public int diameterOfBinaryTree(TreeNode root) {
+        if (root == null || (root.left == null && root.right == null)) {
+            return 0;
+        }
         return 0;
     }
 }
