@@ -51,6 +51,7 @@ public class TreeDP_P3_SumOfDistancesInTree {
             int u, int parent, int n, List<List<Integer>> adj, int[] count, int[] ans) {
         for (int v : adj.get(u)) {
             if (v == parent) continue;
+            // Shifting root from u to v brings count[v] nodes 1 step closer and (n - count[v]) 1 farther
             ans[v] = ans[u] - count[v] + (n - count[v]);
             preOrder(v, u, n, adj, count, ans);
         }
