@@ -40,6 +40,7 @@ public class TreeDP_P2_BinaryTreeCameras {
         int left = dfsState(node.left, cameras);
         int right = dfsState(node.right, cameras);
 
+        // Any uncovered child obligates placing a camera on the current parent
         if (left == UNCOVERED || right == UNCOVERED) {
             cameras[0]++;
             return HAS_CAMERA;
