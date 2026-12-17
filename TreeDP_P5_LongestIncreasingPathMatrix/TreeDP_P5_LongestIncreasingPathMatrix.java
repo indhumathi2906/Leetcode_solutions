@@ -30,6 +30,7 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
     }
 
     private int dfs(int[][] grid, int r, int c, int rows, int cols, int[][] memo) {
+        // Strictly increasing edge constraints guarantee an acyclic DAG with safe caching
         if (memo[r][c] != 0) return memo[r][c];
         int maxChild = 0;
         for (int[] d : DIRS) {
