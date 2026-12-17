@@ -124,4 +124,46 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
         }
         return ans;
     }
+
+    /**
+     * Helper: Reconstruct an actual longest increasing path sequence of cell values.
+     */
+    public List<Integer> reconstructIncreasingPath(int[][] matrix) {
+        List<Integer> path = new ArrayList<>();
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return path;
+        int rows = matrix.length, cols = matrix[0].length;
+        int[][] memo = new int[rows][cols];
+        int bestR = 0, bestC = 0, bestLen = 0;
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                int len = dfs(matrix, r, c, rows, cols, memo);
+                if (len > bestLen) {
+                    bestLen = len;
+                    bestR = r;
+                    bestC = c;
+                }
+            }
+        }
+
+        int r = bestR, c = bestC;
+        while (true) {
+            path.add(matrix[r][c]);
+            int nextR = -1, nextC = -1;
+            for (int[] d : DIRS) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols
+                        && matrix[nr][nc] > matrix[r][c]
+                        && memo[nr][nc] == memo[r][c] - 1) {
+                    nextR = nr;
+                    nextC = nc;
+                    break;
+                }
+            }
+            if (nextR == -1) break;
+            r = nextR;
+            c = nextC;
+        }
+        return path;
+    }
 }
