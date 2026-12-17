@@ -125,4 +125,18 @@ public class TreeDP_P3_SumOfDistancesInTree {
         }
         return ans;
     }
+
+    /**
+     * Helper: Find tree centroid(s) — node(s) minimizing total distance sum.
+     */
+    public List<Integer> findMinDistanceRoots(int n, int[][] edges) {
+        int[] sums = sumOfDistancesIterative(n, edges);
+        int minSum = Integer.MAX_VALUE;
+        for (int s : sums) minSum = Math.min(minSum, s);
+        List<Integer> centroids = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (sums[i] == minSum) centroids.add(i);
+        }
+        return centroids;
+    }
 }
