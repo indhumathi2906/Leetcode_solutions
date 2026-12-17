@@ -52,4 +52,34 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         int diameter = Math.max(l[0] + r[0], Math.max(l[1], r[1]));
         return new int[]{height, diameter};
     }
+
+    /**
+     * Approach 3: Iterative Post-Order Stack with Height Map.
+     */
+    public int diameterIterative(TreeNode root) {
+        if (root == null) return 0;
+        Map<TreeNode, Integer> hMap = new HashMap<>();
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode cur = root, last = null;
+        int best = 0;
+
+        while (cur != null || !stack.isEmpty()) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.left;
+            }
+            TreeNode peek = stack.peek();
+            if (peek.right != null && last != peek.right) {
+                cur = peek.right;
+            } else {
+                stack.pop();
+                int lh = hMap.getOrDefault(peek.left, 0);
+                int rh = hMap.getOrDefault(peek.right, 0);
+                best = Math.max(best, lh + rh);
+                hMap.put(peek, 1 + Math.max(lh, rh));
+                last = peek;
+            }
+        }
+        return best;
+    }
 }
