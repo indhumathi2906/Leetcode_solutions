@@ -90,4 +90,17 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         if (root == null) return -1;
         return 1 + Math.max(maxDepthEdges(root.left), maxDepthEdges(root.right));
     }
+
+    public static void main(String[] args) {
+        TreeDP_P4_DiameterOfBinaryTree solver = new TreeDP_P4_DiameterOfBinaryTree();
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+        System.out.println("Post-Order Diameter: " + solver.diameterOfBinaryTree(root));
+        System.out.println("Pure Pair DP Diameter: " + solver.diameterPureDP(root));
+        System.out.println("Iterative Diameter: " + solver.diameterIterative(root));
+        System.out.println("Max Depth (edges): " + solver.maxDepthEdges(root));
+    }
 }
