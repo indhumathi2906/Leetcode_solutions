@@ -82,4 +82,12 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         }
         return best;
     }
+
+    /**
+     * Helper: Find tree height (max edges to leaf) for quick bounds checking.
+     */
+    public int maxDepthEdges(TreeNode root) {
+        if (root == null) return -1;
+        return 1 + Math.max(maxDepthEdges(root.left), maxDepthEdges(root.right));
+    }
 }
