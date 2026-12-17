@@ -137,4 +137,17 @@ public class TreeDP_P2_BinaryTreeCameras {
         }
         return UNCOVERED;
     }
+
+    public static void main(String[] args) {
+        TreeDP_P2_BinaryTreeCameras solver = new TreeDP_P2_BinaryTreeCameras();
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.left.left = new TreeNode(3);
+        root.left.left.left = new TreeNode(4);
+        root.left.left.left.right = new TreeNode(5);
+        System.out.println("Greedy Cameras: " + solver.minCameraCover(root));
+        System.out.println("Exact DP Cameras: " + solver.minCameraCoverDP(root));
+        System.out.println("Iterative Cameras: " + solver.minCameraCoverIterative(root));
+        System.out.println("Camera node values: " + solver.cameraNodeValues(root));
+    }
 }
