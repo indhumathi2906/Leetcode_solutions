@@ -55,4 +55,46 @@ public class TreeDP_P3_SumOfDistancesInTree {
             preOrder(v, u, n, adj, count, ans);
         }
     }
+
+    /**
+     * Approach 2: Iterative Topological + BFS Re-rooting DP (Stack-Overflow Safe for Deep Trees).
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
+    public int[] sumOfDistancesIterative(int n, int[][] edges) {
+        if (n <= 1) return new int[n];
+        List<List<Integer>> adj = buildGraph(n, edges);
+
+        int[] parent = new int[n];
+        Arrays.fill(parent, -1);
+        int[] order = new int[n];
+        int head = 0, tail = 0;
+        order[tail++] = 0;
+
+        while (head < tail) {
+            int u = order[head++];
+            for (int v : adj.get(u)) {
+                if (v != parent[u] && v != 0) {
+                    parent[v] = u;
+                    order[tail++] = v;
+                }
+            }
+        }
+
+        int[] count = new int[n];
+        int[] ans = new int[n];
+        Arrays.fill(count, 1);
+        for (int i = n - 1; i >= 1; i--) {
+            int v = order[i];
+            int p = parent[v];
+            count[p] += count[v];
+            ans[p] += ans[v] + count[v];
+        }
+
+        for (int i = 1; i < n; i++) {
+            int v = order[i];
+            int p = parent[v];
+            ans[v] = ans[p] - count[v] + (n - count[v]);
+        }
+        return ans;
+    }
 }
