@@ -274,6 +274,23 @@ A structured collection of 5 classic Math, Number Theory, Modular Arithmetic, an
 
 ---
 
+## Tree DP, Re-rooting & DAG DP Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Tree Dynamic Programming, Re-rooting, and DAG DP problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **TreeDP P1** | [337. House Robber III](https://leetcode.com/problems/house-robber-iii/) | [`TreeDP_P1_HouseRobberIII/TreeDP_P1_HouseRobberIII.java`](./TreeDP_P1_HouseRobberIII/TreeDP_P1_HouseRobberIII.java) | Pair DP, Subtree Memo, Iterative Post-Order |
+| **TreeDP P2** | [968. Binary Tree Cameras](https://leetcode.com/problems/binary-tree-cameras/) | [`TreeDP_P2_BinaryTreeCameras/TreeDP_P2_BinaryTreeCameras.java`](./TreeDP_P2_BinaryTreeCameras/TreeDP_P2_BinaryTreeCameras.java) | 3-State Greedy, Exact Tuple DP, Iterative |
+| **TreeDP P3** | [834. Sum of Distances in Tree](https://leetcode.com/problems/sum-of-distances-in-tree/) | [`TreeDP_P3_SumOfDistancesInTree/TreeDP_P3_SumOfDistancesInTree.java`](./TreeDP_P3_SumOfDistancesInTree/TreeDP_P3_SumOfDistancesInTree.java) | 2-Pass Re-rooting, Iterative BFS, Baseline |
+| **TreeDP P4** | [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) | [`TreeDP_P4_DiameterOfBinaryTree/TreeDP_P4_DiameterOfBinaryTree.java`](./TreeDP_P4_DiameterOfBinaryTree/TreeDP_P4_DiameterOfBinaryTree.java) | Height DP, Pure Pair DP, Iterative Stack |
+| **TreeDP P5** | [329. Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | [`TreeDP_P5_LongestIncreasingPathMatrix/TreeDP_P5_LongestIncreasingPathMatrix.java`](./TreeDP_P5_LongestIncreasingPathMatrix/TreeDP_P5_LongestIncreasingPathMatrix.java) | DAG Memo DFS, Kahn's BFS, Value-Sorted DP |
+
+- **Combined Master Java File:** [`TreeDP_Solutions.java`](./TreeDP_Solutions.java)
+- **Full Documentation & Guide:** [`TreeDP_Collection.md`](./TreeDP_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
