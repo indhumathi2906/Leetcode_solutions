@@ -106,4 +106,17 @@ public class TreeDP_P1_HouseRobberIII {
         if (root == null) return 0;
         return 1 + countNodes(root.left) + countNodes(root.right);
     }
+
+    public static void main(String[] args) {
+        TreeDP_P1_HouseRobberIII solver = new TreeDP_P1_HouseRobberIII();
+        TreeNode root = new TreeNode(3);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.right = new TreeNode(3);
+        root.right.right = new TreeNode(1);
+        System.out.println("Pair DP Max Loot: " + solver.rob(root));
+        System.out.println("Memo DP Max Loot: " + solver.robMemo(root));
+        System.out.println("Iterative Post-Order Max Loot: " + solver.robIterative(root));
+        System.out.println("Node count: " + solver.countNodes(root));
+    }
 }
