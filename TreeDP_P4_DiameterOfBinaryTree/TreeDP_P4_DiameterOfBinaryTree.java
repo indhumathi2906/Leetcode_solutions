@@ -18,10 +18,22 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         }
     }
 
+    /**
+     * Approach 1: Bottom-Up Height + Global Max Diameter Update.
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
     public int diameterOfBinaryTree(TreeNode root) {
-        if (root == null || (root.left == null && root.right == null)) {
-            return 0;
-        }
-        return 0;
+        if (root == null) return 0;
+        int[] maxDiameter = {0};
+        height(root, maxDiameter);
+        return maxDiameter[0];
+    }
+
+    private int height(TreeNode node, int[] maxDiameter) {
+        if (node == null) return 0;
+        int lh = height(node.left, maxDiameter);
+        int rh = height(node.right, maxDiameter);
+        maxDiameter[0] = Math.max(maxDiameter[0], lh + rh);
+        return 1 + Math.max(lh, rh);
     }
 }
