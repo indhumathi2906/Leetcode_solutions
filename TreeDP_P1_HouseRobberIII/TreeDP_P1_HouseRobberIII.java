@@ -66,4 +66,36 @@ public class TreeDP_P1_HouseRobberIII {
         memo.put(node, best);
         return best;
     }
+
+    /**
+     * Approach 3: Iterative Post-Order Stack DP (Zero Recursion Depth Risk).
+     */
+    public int robIterative(TreeNode root) {
+        if (root == null) return 0;
+        Map<TreeNode, int[]> dp = new HashMap<>();
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode lastVisited = null;
+        TreeNode cur = root;
+
+        while (cur != null || !stack.isEmpty()) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.left;
+            }
+            TreeNode peek = stack.peek();
+            if (peek.right != null && lastVisited != peek.right) {
+                cur = peek.right;
+            } else {
+                stack.pop();
+                int[] l = dp.getOrDefault(peek.left, new int[]{0, 0});
+                int[] r = dp.getOrDefault(peek.right, new int[]{0, 0});
+                int skip = Math.max(l[0], l[1]) + Math.max(r[0], r[1]);
+                int take = peek.val + l[0] + r[0];
+                dp.put(peek, new int[]{skip, take});
+                lastVisited = peek;
+            }
+        }
+        int[] rootState = dp.get(root);
+        return Math.max(rootState[0], rootState[1]);
+    }
 }
