@@ -84,6 +84,7 @@ public class TreeDP_P3_SumOfDistancesInTree {
         int[] count = new int[n];
         int[] ans = new int[n];
         Arrays.fill(count, 1);
+        // Reverse BFS order visits every child strictly before its parent
         for (int i = n - 1; i >= 1; i--) {
             int v = order[i];
             int p = parent[v];
