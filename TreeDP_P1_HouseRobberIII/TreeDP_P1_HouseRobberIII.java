@@ -19,9 +19,23 @@ public class TreeDP_P1_HouseRobberIII {
         }
     }
 
+    /**
+     * Approach 1: Bottom-Up Post-Order Pair DP.
+     * Pair[0] = max gain skipping node; Pair[1] = max gain robbing node.
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
     public int rob(TreeNode root) {
-        if (root == null) return 0;
-        if (root.left == null && root.right == null) return root.val;
-        return 0;
+        int[] state = dfsPair(root);
+        return Math.max(state[0], state[1]);
+    }
+
+    private int[] dfsPair(TreeNode node) {
+        if (node == null) return new int[]{0, 0};
+        int[] left = dfsPair(node.left);
+        int[] right = dfsPair(node.right);
+
+        int skipNode = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
+        int robNode = node.val + left[0] + right[0];
+        return new int[]{skipNode, robNode};
     }
 }
