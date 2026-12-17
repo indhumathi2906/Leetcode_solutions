@@ -34,6 +34,7 @@ public class TreeDP_P1_HouseRobberIII {
         int[] left = dfsPair(node.left);
         int[] right = dfsPair(node.right);
 
+        // Skipping node allows each child to independently pick its better state
         int skipNode = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
         int robNode = node.val + left[0] + right[0];
         return new int[]{skipNode, robNode};
