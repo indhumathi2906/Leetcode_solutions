@@ -97,4 +97,32 @@ public class TreeDP_P3_SumOfDistancesInTree {
         }
         return ans;
     }
+
+    /**
+     * Approach 3: All-Roots BFS Baseline for Small Trees (O(N^2)).
+     */
+    public int[] sumOfDistancesBFSBaseline(int n, int[][] edges) {
+        List<List<Integer>> adj = buildGraph(n, edges);
+        int[] ans = new int[n];
+        for (int src = 0; src < n; src++) {
+            int[] dist = new int[n];
+            Arrays.fill(dist, -1);
+            Deque<Integer> q = new ArrayDeque<>();
+            q.offer(src);
+            dist[src] = 0;
+            int sum = 0;
+            while (!q.isEmpty()) {
+                int u = q.poll();
+                for (int v : adj.get(u)) {
+                    if (dist[v] == -1) {
+                        dist[v] = dist[u] + 1;
+                        sum += dist[v];
+                        q.offer(v);
+                    }
+                }
+            }
+            ans[src] = sum;
+        }
+        return ans;
+    }
 }
