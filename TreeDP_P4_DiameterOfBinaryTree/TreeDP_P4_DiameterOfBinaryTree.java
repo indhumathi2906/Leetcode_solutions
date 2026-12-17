@@ -36,4 +36,20 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         maxDiameter[0] = Math.max(maxDiameter[0], lh + rh);
         return 1 + Math.max(lh, rh);
     }
+
+    /**
+     * Approach 2: Pure Functional Pair DP Returning {height, bestDiameter} without Shared State.
+     */
+    public int diameterPureDP(TreeNode root) {
+        return dfsPure(root)[1];
+    }
+
+    private int[] dfsPure(TreeNode node) {
+        if (node == null) return new int[]{0, 0};
+        int[] l = dfsPure(node.left);
+        int[] r = dfsPure(node.right);
+        int height = 1 + Math.max(l[0], r[0]);
+        int diameter = Math.max(l[0] + r[0], Math.max(l[1], r[1]));
+        return new int[]{height, diameter};
+    }
 }
