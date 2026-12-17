@@ -41,4 +41,51 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
         memo[r][c] = 1 + maxChild;
         return memo[r][c];
     }
+
+    /**
+     * Approach 2: Kahn's Out-Degree Topological Onion Peeling BFS.
+     * Peels local maxima layer by layer without recursion.
+     * Time Complexity: O(R * C), Space Complexity: O(R * C).
+     */
+    public int longestIncreasingPathTopological(int[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return 0;
+        int rows = matrix.length, cols = matrix[0].length;
+        int[][] outDegree = new int[rows][cols];
+        Deque<int[]> q = new ArrayDeque<>();
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                for (int[] d : DIRS) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols
+                            && matrix[nr][nc] > matrix[r][c]) {
+                        outDegree[r][c]++;
+                    }
+                }
+                if (outDegree[r][c] == 0) {
+                    q.offer(new int[]{r, c});
+                }
+            }
+        }
+
+        int levels = 0;
+        while (!q.isEmpty()) {
+            levels++;
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                int[] cur = q.poll();
+                int r = cur[0], c = cur[1];
+                for (int[] d : DIRS) {
+                    int pr = r + d[0], pc = c + d[1];
+                    if (pr >= 0 && pr < rows && pc >= 0 && pc < cols
+                            && matrix[pr][pc] < matrix[r][c]) {
+                        if (--outDegree[pr][pc] == 0) {
+                            q.offer(new int[]{pr, pc});
+                        }
+                    }
+                }
+            }
+        }
+        return levels;
+    }
 }
