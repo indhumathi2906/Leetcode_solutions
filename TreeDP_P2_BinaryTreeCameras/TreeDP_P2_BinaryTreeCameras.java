@@ -17,7 +17,13 @@ public class TreeDP_P2_BinaryTreeCameras {
         }
     }
 
+    private static final int UNCOVERED = 0;
+    private static final int HAS_CAMERA = 1;
+    private static final int COVERED = 2;
+
     public int minCameraCover(TreeNode root) {
+        if (root == null) return 0;
+        if (root.left == null && root.right == null) return 1;
         return 0;
     }
 }
