@@ -72,6 +72,7 @@ public class TreeDP_P2_BinaryTreeCameras {
         int lMin12 = Math.min(l[0], l[1]);
         int rMin12 = Math.min(r[0], r[1]);
 
+        // Placing a camera at `node` covers both children, so they may be in state 0, 1, or 2
         int placeHere = 1 + Math.min(l[2], lMin12) + Math.min(r[2], rMin12);
         int coveredByChild = Math.min(l[0] + rMin12, r[0] + lMin12);
         int uncoveredWaitParent = l[1] + r[1];
