@@ -98,4 +98,12 @@ public class TreeDP_P1_HouseRobberIII {
         int[] rootState = dp.get(root);
         return Math.max(rootState[0], rootState[1]);
     }
+
+    /**
+     * Helper: Count total tree nodes for complexity/sizing diagnostics.
+     */
+    public int countNodes(TreeNode root) {
+        if (root == null) return 0;
+        return 1 + countNodes(root.left) + countNodes(root.right);
+    }
 }
