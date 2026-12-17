@@ -11,6 +11,9 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
     public int longestIncreasingPath(int[][] matrix) {
-        return 0;
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return 0;
+        }
+        return 1;
     }
 }
