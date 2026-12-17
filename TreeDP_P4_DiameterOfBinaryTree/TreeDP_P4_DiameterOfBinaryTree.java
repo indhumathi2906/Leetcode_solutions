@@ -50,6 +50,7 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         int[] l = dfsPure(node.left);
         int[] r = dfsPure(node.right);
         int height = 1 + Math.max(l[0], r[0]);
+        // Compare spanning path through `node` against best internal subtree diameters
         int diameter = Math.max(l[0] + r[0], Math.max(l[1], r[1]));
         return new int[]{height, diameter};
     }
