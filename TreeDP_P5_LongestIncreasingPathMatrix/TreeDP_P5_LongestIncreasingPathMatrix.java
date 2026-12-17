@@ -166,4 +166,20 @@ public class TreeDP_P5_LongestIncreasingPathMatrix {
         }
         return path;
     }
+
+    public static void main(String[] args) {
+        TreeDP_P5_LongestIncreasingPathMatrix solver =
+                new TreeDP_P5_LongestIncreasingPathMatrix();
+        int[][] grid = {
+            {9, 9, 4},
+            {6, 6, 8},
+            {2, 1, 1}
+        };
+        System.out.println("Memo DFS Path Len: " + solver.longestIncreasingPath(grid));
+        System.out.println("Topological Peel Len: "
+                + solver.longestIncreasingPathTopological(grid));
+        System.out.println("Value-Sorted DP Len: "
+                + solver.longestIncreasingPathSortedDP(grid));
+        System.out.println("Reconstructed Path: " + solver.reconstructIncreasingPath(grid));
+    }
 }
