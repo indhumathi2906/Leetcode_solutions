@@ -20,6 +20,8 @@ public class TreeDP_P1_HouseRobberIII {
     }
 
     public int rob(TreeNode root) {
+        if (root == null) return 0;
+        if (root.left == null && root.right == null) return root.val;
         return 0;
     }
 }
