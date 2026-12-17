@@ -49,4 +49,31 @@ public class TreeDP_P2_BinaryTreeCameras {
         }
         return UNCOVERED;
     }
+
+    /**
+     * Approach 2: Exact 3-State Dynamic Programming Tuple.
+     * state[0]: strict subtree covered, camera placed AT node.
+     * state[1]: strict subtree covered, NO camera at node (monitored by child).
+     * state[2]: children covered, node itself left unmonitored for parent to cover.
+     */
+    public int minCameraCoverDP(TreeNode root) {
+        int[] dp = solveDP(root);
+        return Math.min(dp[0], dp[1]);
+    }
+
+    private int[] solveDP(TreeNode node) {
+        if (node == null) {
+            return new int[]{Integer.MAX_VALUE / 4, 0, 0};
+        }
+        int[] l = solveDP(node.left);
+        int[] r = solveDP(node.right);
+
+        int lMin12 = Math.min(l[0], l[1]);
+        int rMin12 = Math.min(r[0], r[1]);
+
+        int placeHere = 1 + Math.min(l[2], lMin12) + Math.min(r[2], rMin12);
+        int coveredByChild = Math.min(l[0] + rMin12, r[0] + lMin12);
+        int uncoveredWaitParent = l[1] + r[1];
+        return new int[]{placeHere, coveredByChild, uncoveredWaitParent};
+    }
 }
