@@ -76,4 +76,42 @@ public class TreeDP_P2_BinaryTreeCameras {
         int uncoveredWaitParent = l[1] + r[1];
         return new int[]{placeHere, coveredByChild, uncoveredWaitParent};
     }
+
+    /**
+     * Approach 3: Level-Safe Iterative Post-Order 3-State Greedy.
+     */
+    public int minCameraCoverIterative(TreeNode root) {
+        if (root == null) return 0;
+        java.util.Map<TreeNode, Integer> state = new java.util.HashMap<>();
+        java.util.Deque<TreeNode> stack = new java.util.ArrayDeque<>();
+        TreeNode cur = root;
+        TreeNode last = null;
+        int cams = 0;
+
+        while (cur != null || !stack.isEmpty()) {
+            while (cur != null) {
+                stack.push(cur);
+                cur = cur.left;
+            }
+            TreeNode peek = stack.peek();
+            if (peek.right != null && last != peek.right) {
+                cur = peek.right;
+            } else {
+                stack.pop();
+                int l = state.getOrDefault(peek.left, COVERED);
+                int r = state.getOrDefault(peek.right, COVERED);
+                if (l == UNCOVERED || r == UNCOVERED) {
+                    cams++;
+                    state.put(peek, HAS_CAMERA);
+                } else if (l == HAS_CAMERA || r == HAS_CAMERA) {
+                    state.put(peek, COVERED);
+                } else {
+                    state.put(peek, UNCOVERED);
+                }
+                last = peek;
+            }
+        }
+        if (state.get(root) == UNCOVERED) cams++;
+        return cams;
+    }
 }
