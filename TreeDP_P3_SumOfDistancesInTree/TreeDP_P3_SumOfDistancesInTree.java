@@ -139,4 +139,17 @@ public class TreeDP_P3_SumOfDistancesInTree {
         }
         return centroids;
     }
+
+    public static void main(String[] args) {
+        TreeDP_P3_SumOfDistancesInTree solver = new TreeDP_P3_SumOfDistancesInTree();
+        int[][] edges = {{0, 1}, {0, 2}, {2, 3}, {2, 4}, {2, 5}};
+        System.out.println("Recursive Re-root: "
+                + Arrays.toString(solver.sumOfDistancesInTree(6, edges)));
+        System.out.println("Iterative Re-root: "
+                + Arrays.toString(solver.sumOfDistancesIterative(6, edges)));
+        System.out.println("BFS Baseline: "
+                + Arrays.toString(solver.sumOfDistancesBFSBaseline(6, edges)));
+        System.out.println("Optimal Centroid Roots: "
+                + solver.findMinDistanceRoots(6, edges));
+    }
 }
