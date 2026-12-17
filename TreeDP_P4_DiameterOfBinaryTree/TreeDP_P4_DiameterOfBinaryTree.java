@@ -33,6 +33,7 @@ public class TreeDP_P4_DiameterOfBinaryTree {
         if (node == null) return 0;
         int lh = height(node.left, maxDiameter);
         int rh = height(node.right, maxDiameter);
+        // Path turning at `node` uses lh left edges plus rh right edges
         maxDiameter[0] = Math.max(maxDiameter[0], lh + rh);
         return 1 + Math.max(lh, rh);
     }
