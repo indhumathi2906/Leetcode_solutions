@@ -88,6 +88,7 @@ public class BitmaskDP_P3_SmallestSufficientTeam {
                 continue;
             }
             for (int j = 0; j < pCount; j++) {
+                // Any candidate whose skills are wholly covered by candidate j can be ignored
                 if (i != j && !dominated[j] && (masks[i] & masks[j]) == masks[i]) {
                     if (masks[i] < masks[j] || i > j) {
                         dominated[i] = true;
