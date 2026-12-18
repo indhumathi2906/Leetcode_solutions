@@ -88,6 +88,7 @@ public class BitmaskDP_P5_MinimumXorSumTwoArrays {
                 int j1 = 0;
                 for (int j = 1; j <= n; j++) {
                     if (!used[j]) {
+                        // Reduced cost maintains dual feasibility while finding an augmenting alternating path
                         int cur = (nums1[i0 - 1] ^ nums2[j - 1]) - u[i0] - v[j];
                         if (cur < minv[j]) {
                             minv[j] = cur;
