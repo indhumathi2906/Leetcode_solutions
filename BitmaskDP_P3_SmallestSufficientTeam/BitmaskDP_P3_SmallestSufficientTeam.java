@@ -68,4 +68,76 @@ public class BitmaskDP_P3_SmallestSufficientTeam {
         }
         return result;
     }
+
+    /**
+     * Approach 2: Top-Down Skill-Mask Memoized Search Picking Rarest Uncovered Skill First.
+     * Prunes dominated candidates whose skill mask is a subset of another person's skills.
+     */
+    public int[] smallestSufficientTeamPrunedDFS(
+            String[] reqSkills, List<List<String>> people) {
+        if (reqSkills == null || reqSkills.length == 0) return new int[0];
+        int s = reqSkills.length;
+        int pCount = people.size();
+        int[] masks = encodePeopleMasks(reqSkills, people);
+
+        boolean[] dominated = new boolean[pCount];
+        for (int i = 0; i < pCount; i++) {
+            if (masks[i] == 0) {
+                dominated[i] = true;
+                continue;
+            }
+            for (int j = 0; j < pCount; j++) {
+                if (i != j && !dominated[j] && (masks[i] & masks[j]) == masks[i]) {
+                    if (masks[i] < masks[j] || i > j) {
+                        dominated[i] = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        long[] bestMask = {~0L};
+        int[] bestSize = {pCount + 1};
+        searchRareSkill(0, (1 << s) - 1, s, masks, dominated, 0L, 0, bestMask, bestSize);
+
+        int[] ans = new int[bestSize[0]];
+        int k = 0;
+        for (int i = 0; i < pCount; i++) {
+            if ((bestMask[0] & (1L << i)) != 0L) ans[k++] = i;
+        }
+        return ans;
+    }
+
+    private void searchRareSkill(
+            int curMask,
+            int fullMask,
+            int numSkills,
+            int[] pMasks,
+            boolean[] dominated,
+            long chosenTeam,
+            int chosenSize,
+            long[] bestMask,
+            int[] bestSize) {
+        if (chosenSize >= bestSize[0]) return;
+        if (curMask == fullMask) {
+            bestSize[0] = chosenSize;
+            bestMask[0] = chosenTeam;
+            return;
+        }
+        int missingSkill = Integer.numberOfTrailingZeros(~curMask & fullMask);
+        for (int p = 0; p < pMasks.length; p++) {
+            if (!dominated[p] && (pMasks[p] & (1 << missingSkill)) != 0) {
+                searchRareSkill(
+                        curMask | pMasks[p],
+                        fullMask,
+                        numSkills,
+                        pMasks,
+                        dominated,
+                        chosenTeam | (1L << p),
+                        chosenSize + 1,
+                        bestMask,
+                        bestSize);
+            }
+        }
+    }
 }
