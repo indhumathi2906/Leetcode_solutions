@@ -115,4 +115,28 @@ public class BitmaskDP_P4_MatchsticksToSquare {
         cache.put(stateKey, false);
         return false;
     }
+
+    /**
+     * Helper: Generalize to regular K-sided polygon partition check (k = 3 triangle, 4 square, ...).
+     */
+    public boolean canFormRegularPolygon(int[] sticks, int k) {
+        if (sticks == null || sticks.length < k || k <= 0) return false;
+        long total = 0;
+        for (int s : sticks) total += s;
+        if (total == 0 || total % k != 0) return false;
+        int side = (int) (total / k);
+        int n = sticks.length;
+        int[] dp = new int[1 << n];
+        Arrays.fill(dp, -1);
+        dp[0] = 0;
+        for (int mask = 0; mask < (1 << n); mask++) {
+            if (dp[mask] == -1) continue;
+            for (int i = 0; i < n; i++) {
+                if ((mask & (1 << i)) == 0 && dp[mask] + sticks[i] <= side) {
+                    dp[mask | (1 << i)] = (dp[mask] + sticks[i]) % side;
+                }
+            }
+        }
+        return dp[(1 << n) - 1] == 0;
+    }
 }
