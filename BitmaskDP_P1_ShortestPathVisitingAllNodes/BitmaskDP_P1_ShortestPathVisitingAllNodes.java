@@ -184,4 +184,16 @@ public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
         Collections.reverse(walk);
         return walk;
     }
+
+    public static void main(String[] args) {
+        BitmaskDP_P1_ShortestPathVisitingAllNodes solver =
+                new BitmaskDP_P1_ShortestPathVisitingAllNodes();
+        int[][] graph1 = {{1, 2, 3}, {0}, {0}, {0}};
+        int[][] graph2 = {{1}, {0, 2, 4}, {1, 3, 4}, {2}, {1, 2}};
+        System.out.println("BFS Star Graph: " + solver.shortestPathLength(graph1));
+        System.out.println("Held-Karp TSP Graph2: " + solver.shortestPathHeldKarp(graph2));
+        System.out.println("State Distance BFS Graph2: "
+                + solver.shortestPathBidirectionalBFS(graph2));
+        System.out.println("Walk Star Graph: " + solver.reconstructShortestWalk(graph1));
+    }
 }
