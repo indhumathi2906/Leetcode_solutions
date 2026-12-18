@@ -22,6 +22,7 @@ public class BitmaskDP_P5_MinimumXorSumTwoArrays {
         dp[0] = 0;
 
         for (int mask = 0; mask < totalMasks - 1; mask++) {
+            // bitCount(mask) automatically equals the next index `i` in nums1 to match
             int i = Integer.bitCount(mask);
             for (int j = 0; j < n; j++) {
                 if ((mask & (1 << j)) == 0) {
