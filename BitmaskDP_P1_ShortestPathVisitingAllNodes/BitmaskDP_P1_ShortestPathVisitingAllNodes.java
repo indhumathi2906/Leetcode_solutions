@@ -37,6 +37,7 @@ public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
                 }
                 for (int v : graph[u]) {
                     int nextMask = mask | (1 << v);
+                    // Return immediately on discovering fullMask without waiting for queue pop
                     if (nextMask == fullMask) {
                         return steps + 1;
                     }
