@@ -291,6 +291,23 @@ A structured collection of 5 classic Tree Dynamic Programming, Re-rooting, and D
 
 ---
 
+## Bitmask DP & State Compression Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Bitmask Dynamic Programming and State-Space BFS problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **BitmaskDP P1** | [847. Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | [`BitmaskDP_P1_ShortestPathVisitingAllNodes/BitmaskDP_P1_ShortestPathVisitingAllNodes.java`](./BitmaskDP_P1_ShortestPathVisitingAllNodes/BitmaskDP_P1_ShortestPathVisitingAllNodes.java) | State BFS, Floyd + Held-Karp TSP, Walk |
+| **BitmaskDP P2** | [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) | [`BitmaskDP_P2_PartitionKEqualSumSubsets/BitmaskDP_P2_PartitionKEqualSumSubsets.java`](./BitmaskDP_P2_PartitionKEqualSumSubsets/BitmaskDP_P2_PartitionKEqualSumSubsets.java) | Residual Bitmask DP, Memo DFS, Buckets |
+| **BitmaskDP P3** | [1125. Smallest Sufficient Team](https://leetcode.com/problems/smallest-sufficient-team/) | [`BitmaskDP_P3_SmallestSufficientTeam/BitmaskDP_P3_SmallestSufficientTeam.java`](./BitmaskDP_P3_SmallestSufficientTeam/BitmaskDP_P3_SmallestSufficientTeam.java) | 64-Bit Team Bitmask DP, Pruned DFS, Greedy |
+| **BitmaskDP P4** | [473. Matchsticks to Square](https://leetcode.com/problems/matchsticks-to-square/) | [`BitmaskDP_P4_MatchsticksToSquare/BitmaskDP_P4_MatchsticksToSquare.java`](./BitmaskDP_P4_MatchsticksToSquare/BitmaskDP_P4_MatchsticksToSquare.java) | Edge-Modulo DP, Symmetry DFS, Memo Cache |
+| **BitmaskDP P5** | [1879. Minimum XOR Sum of Two Arrays](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/) | [`BitmaskDP_P5_MinimumXorSumTwoArrays/BitmaskDP_P5_MinimumXorSumTwoArrays.java`](./BitmaskDP_P5_MinimumXorSumTwoArrays/BitmaskDP_P5_MinimumXorSumTwoArrays.java) | Popcount Bitmask DP, Memo, Hungarian $O(N^3)$ |
+
+- **Combined Master Java File:** [`BitmaskDP_Solutions.java`](./BitmaskDP_Solutions.java)
+- **Full Documentation & Guide:** [`BitmaskDP_Collection.md`](./BitmaskDP_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
