@@ -117,4 +117,39 @@ public class BitmaskDP_P5_MinimumXorSumTwoArrays {
         }
         return -v[0];
     }
+
+    /**
+     * Helper: Reconstruct optimal permutation of nums2 matching nums1 indices.
+     */
+    public int[] optimalPermutation(int[] nums1, int[] nums2) {
+        int n = nums1.length;
+        int totalMasks = 1 << n;
+        int[] dp = new int[totalMasks];
+        int[] choice = new int[totalMasks];
+        Arrays.fill(dp, Integer.MAX_VALUE / 2);
+        dp[0] = 0;
+
+        for (int mask = 0; mask < totalMasks - 1; mask++) {
+            int i = Integer.bitCount(mask);
+            for (int j = 0; j < n; j++) {
+                if ((mask & (1 << j)) == 0) {
+                    int nm = mask | (1 << j);
+                    int cand = dp[mask] + (nums1[i] ^ nums2[j]);
+                    if (cand < dp[nm]) {
+                        dp[nm] = cand;
+                        choice[nm] = j;
+                    }
+                }
+            }
+        }
+
+        int[] permuted = new int[n];
+        int mask = totalMasks - 1;
+        for (int i = n - 1; i >= 0; i--) {
+            int j = choice[mask];
+            permuted[i] = nums2[j];
+            mask ^= (1 << j);
+        }
+        return permuted;
+    }
 }
