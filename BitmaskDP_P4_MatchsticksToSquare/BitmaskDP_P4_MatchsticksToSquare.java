@@ -81,4 +81,38 @@ public class BitmaskDP_P4_MatchsticksToSquare {
         }
         return false;
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Bitmask (Mask + Completed Sides Counter).
+     */
+    public boolean makesquareMemo(int[] matchsticks) {
+        long sum = 0;
+        for (int x : matchsticks) sum += x;
+        if (matchsticks.length < 4 || sum % 4 != 0) return false;
+        int side = (int) (sum / 4);
+
+        Map<Integer, Boolean> failedCache = new HashMap<>();
+        return solveMemo(matchsticks, 0, 0, 0, side, failedCache);
+    }
+
+    private boolean solveMemo(
+            int[] sticks, int mask, int curSideSum, int sidesDone, int side, Map<Integer, Boolean> cache) {
+        if (sidesDone == 3) return true;
+        int stateKey = (mask << 2) | sidesDone;
+        if (cache.containsKey(stateKey)) return false;
+
+        for (int i = 0; i < sticks.length; i++) {
+            if ((mask & (1 << i)) != 0 || curSideSum + sticks[i] > side) continue;
+            int nextSum = curSideSum + sticks[i];
+            boolean ok;
+            if (nextSum == side) {
+                ok = solveMemo(sticks, mask | (1 << i), 0, sidesDone + 1, side, cache);
+            } else {
+                ok = solveMemo(sticks, mask | (1 << i), nextSum, sidesDone, side, cache);
+            }
+            if (ok) return true;
+        }
+        cache.put(stateKey, false);
+        return false;
+    }
 }
