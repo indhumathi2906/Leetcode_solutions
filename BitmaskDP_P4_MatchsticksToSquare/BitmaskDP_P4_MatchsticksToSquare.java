@@ -9,6 +9,15 @@ import java.util.*;
 public class BitmaskDP_P4_MatchsticksToSquare {
 
     public boolean makesquare(int[] matchsticks) {
-        return false;
+        if (matchsticks == null || matchsticks.length < 4) return false;
+        long sum = 0;
+        int maxStick = 0;
+        for (int len : matchsticks) {
+            sum += len;
+            maxStick = Math.max(maxStick, len);
+        }
+        if (sum % 4 != 0) return false;
+        long side = sum / 4;
+        return maxStick <= side;
     }
 }
