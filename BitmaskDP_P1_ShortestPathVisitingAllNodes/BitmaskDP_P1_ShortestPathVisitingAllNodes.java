@@ -10,6 +10,11 @@ import java.util.*;
 public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
 
     public int shortestPathLength(int[][] graph) {
-        return 0;
+        if (graph == null || graph.length <= 1) {
+            return 0;
+        }
+        int n = graph.length;
+        int fullMask = (1 << n) - 1;
+        return fullMask == 0 ? 0 : 0;
     }
 }
