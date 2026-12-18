@@ -104,6 +104,7 @@ public class BitmaskDP_P2_PartitionKEqualSumSubsets {
                 if (backtrackBuckets(nums, idx - 1, buckets, target)) return true;
                 buckets[b] -= val;
             }
+            // Avoid trying identical empty buckets when placing current element failed
             if (buckets[b] == 0) break;
         }
         return false;
