@@ -35,4 +35,30 @@ public class BitmaskDP_P5_MinimumXorSumTwoArrays {
         }
         return dp[totalMasks - 1];
     }
+
+    /**
+     * Approach 2: Top-Down Memoized Bitmask Assignment DP.
+     * Time Complexity: O(N * 2^N), Space Complexity: O(2^N).
+     */
+    public int minimumXORSumMemo(int[] nums1, int[] nums2) {
+        int n = nums1.length;
+        int[] memo = new int[1 << n];
+        Arrays.fill(memo, -1);
+        return solve(0, 0, nums1, nums2, memo);
+    }
+
+    private int solve(int i, int mask, int[] nums1, int[] nums2, int[] memo) {
+        if (i == nums1.length) return 0;
+        if (memo[mask] != -1) return memo[mask];
+
+        int best = Integer.MAX_VALUE;
+        for (int j = 0; j < nums2.length; j++) {
+            if ((mask & (1 << j)) == 0) {
+                int cost = (nums1[i] ^ nums2[j]) + solve(i + 1, mask | (1 << j), nums1, nums2, memo);
+                if (cost < best) best = cost;
+            }
+        }
+        memo[mask] = best;
+        return best;
+    }
 }
