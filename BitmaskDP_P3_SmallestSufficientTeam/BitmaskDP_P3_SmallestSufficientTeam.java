@@ -176,4 +176,22 @@ public class BitmaskDP_P3_SmallestSufficientTeam {
         for (int p : team) covered |= masks[p];
         return covered == (1 << reqSkills.length) - 1;
     }
+
+    public static void main(String[] args) {
+        BitmaskDP_P3_SmallestSufficientTeam solver =
+                new BitmaskDP_P3_SmallestSufficientTeam();
+        String[] skills = {"java", "nodejs", "reactjs"};
+        List<List<String>> people = Arrays.asList(
+            Arrays.asList("java"),
+            Arrays.asList("nodejs"),
+            Arrays.asList("nodejs", "reactjs")
+        );
+        int[] dpTeam = solver.smallestSufficientTeam(skills, people);
+        int[] dfsTeam = solver.smallestSufficientTeamPrunedDFS(skills, people);
+        int[] greedyTeam = solver.greedySetCoverApprox(skills, people);
+        System.out.println("Bitmask DP Team: " + Arrays.toString(dpTeam)
+                + " valid=" + solver.verifiesCoverage(skills, people, dpTeam));
+        System.out.println("Pruned DFS Team: " + Arrays.toString(dfsTeam));
+        System.out.println("Greedy Approx Team: " + Arrays.toString(greedyTeam));
+    }
 }
