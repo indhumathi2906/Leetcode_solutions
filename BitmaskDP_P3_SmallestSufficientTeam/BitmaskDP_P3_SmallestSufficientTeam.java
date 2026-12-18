@@ -166,4 +166,14 @@ public class BitmaskDP_P3_SmallestSufficientTeam {
         }
         return picked.stream().mapToInt(Integer::intValue).toArray();
     }
+
+    /**
+     * Helper: Verify that a chosen index array covers every required skill bit.
+     */
+    public boolean verifiesCoverage(String[] reqSkills, List<List<String>> people, int[] team) {
+        int[] masks = encodePeopleMasks(reqSkills, people);
+        int covered = 0;
+        for (int p : team) covered |= masks[p];
+        return covered == (1 << reqSkills.length) - 1;
+    }
 }
