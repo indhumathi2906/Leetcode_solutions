@@ -97,6 +97,7 @@ public class BitmaskDP_P4_MatchsticksToSquare {
 
     private boolean solveMemo(
             int[] sticks, int mask, int curSideSum, int sidesDone, int side, Map<Integer, Boolean> cache) {
+        // Once 3 sides equal `side`, remaining sticks automatically sum to the 4th side
         if (sidesDone == 3) return true;
         int stateKey = (mask << 2) | sidesDone;
         if (cache.containsKey(stateKey)) return false;
