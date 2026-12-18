@@ -76,4 +76,35 @@ public class BitmaskDP_P2_PartitionKEqualSumSubsets {
         memo[mask] = ok;
         return ok;
     }
+
+    /**
+     * Approach 3: Pruned Descending Backtracking Across K Buckets.
+     * Deduplicates equal-sum empty buckets to cut symmetric branches.
+     */
+    public boolean canPartitionKSubsetsBuckets(int[] nums, int k) {
+        int total = 0;
+        for (int x : nums) total += x;
+        if (total % k != 0) return false;
+        int target = total / k;
+        int[] sorted = nums.clone();
+        Arrays.sort(sorted);
+        if (sorted[sorted.length - 1] > target) return false;
+
+        int[] buckets = new int[k];
+        return backtrackBuckets(sorted, sorted.length - 1, buckets, target);
+    }
+
+    private boolean backtrackBuckets(int[] nums, int idx, int[] buckets, int target) {
+        if (idx < 0) return true;
+        int val = nums[idx];
+        for (int b = 0; b < buckets.length; b++) {
+            if (buckets[b] + val <= target) {
+                buckets[b] += val;
+                if (backtrackBuckets(nums, idx - 1, buckets, target)) return true;
+                buckets[b] -= val;
+            }
+            if (buckets[b] == 0) break;
+        }
+        return false;
+    }
 }
