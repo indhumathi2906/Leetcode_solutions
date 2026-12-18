@@ -107,4 +107,11 @@ public class BitmaskDP_P2_PartitionKEqualSumSubsets {
         }
         return false;
     }
+
+    /**
+     * Helper: Partition into 2 equal-sum subsets (LeetCode 416 specialization).
+     */
+    public boolean canPartitionTwoSubsets(int[] nums) {
+        return canPartitionKSubsets(nums, 2);
+    }
 }
