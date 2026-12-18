@@ -53,6 +53,7 @@ public class BitmaskDP_P3_SmallestSufficientTeam {
                 if (next == cur) continue;
                 if (teamSize[cur] + 1 < teamSize[next]) {
                     teamSize[next] = teamSize[cur] + 1;
+                    // Store chosen person indices as a 64-bit team bitset for O(1) transitions
                     teamDp[next] = teamDp[cur] | (1L << p);
                 }
             }
