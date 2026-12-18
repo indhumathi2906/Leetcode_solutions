@@ -152,4 +152,16 @@ public class BitmaskDP_P5_MinimumXorSumTwoArrays {
         }
         return permuted;
     }
+
+    public static void main(String[] args) {
+        BitmaskDP_P5_MinimumXorSumTwoArrays solver =
+                new BitmaskDP_P5_MinimumXorSumTwoArrays();
+        int[] a = {1, 0, 3};
+        int[] b = {5, 3, 4};
+        System.out.println("Bitmask DP Min XOR Sum: " + solver.minimumXORSum(a, b));
+        System.out.println("Memoized Bitmask Sum: " + solver.minimumXORSumMemo(a, b));
+        System.out.println("Hungarian O(N^3) Sum: " + solver.minimumXORSumHungarian(a, b));
+        System.out.println("Optimal nums2 Permutation: "
+                + Arrays.toString(solver.optimalPermutation(a, b)));
+    }
 }
