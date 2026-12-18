@@ -50,4 +50,49 @@ public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: All-Pairs Shortest Path (Floyd-Warshall) + Held-Karp TSP Bitmask DP.
+     * Precomputes shortest hops dist[u][v] then visits each required node exactly once as a state.
+     */
+    public int shortestPathHeldKarp(int[][] graph) {
+        if (graph == null || graph.length <= 1) return 0;
+        int n = graph.length;
+        final int inf = Integer.MAX_VALUE / 4;
+        int[][] dist = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            Arrays.fill(dist[i], inf);
+            dist[i][i] = 0;
+            for (int j : graph[i]) dist[i][j] = 1;
+        }
+        for (int k = 0; k < n; k++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    dist[i][j] = Math.min(dist[i][j], dist[i][k] + dist[k][j]);
+                }
+            }
+        }
+
+        int totalMasks = 1 << n;
+        int[][] dp = new int[totalMasks][n];
+        for (int[] row : dp) Arrays.fill(row, inf);
+        for (int i = 0; i < n; i++) dp[1 << i][i] = 0;
+
+        for (int mask = 1; mask < totalMasks; mask++) {
+            for (int u = 0; u < n; u++) {
+                if ((mask & (1 << u)) == 0 || dp[mask][u] >= inf) continue;
+                for (int v = 0; v < n; v++) {
+                    if ((mask & (1 << v)) == 0) {
+                        int nextMask = mask | (1 << v);
+                        dp[nextMask][v] = Math.min(dp[nextMask][v], dp[mask][u] + dist[u][v]);
+                    }
+                }
+            }
+        }
+
+        int best = inf;
+        int full = totalMasks - 1;
+        for (int i = 0; i < n; i++) best = Math.min(best, dp[full][i]);
+        return best;
+    }
 }
