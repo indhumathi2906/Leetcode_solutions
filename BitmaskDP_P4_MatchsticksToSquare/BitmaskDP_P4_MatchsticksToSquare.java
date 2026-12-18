@@ -35,6 +35,7 @@ public class BitmaskDP_P4_MatchsticksToSquare {
             for (int i = 0; i < n; i++) {
                 if ((mask & (1 << i)) == 0 && dp[mask] + matchsticks[i] <= side) {
                     int nextMask = mask | (1 << i);
+                    // Modulo `side` resets remainder to 0 right as one full edge completes
                     dp[nextMask] = (dp[mask] + matchsticks[i]) % side;
                 }
             }
