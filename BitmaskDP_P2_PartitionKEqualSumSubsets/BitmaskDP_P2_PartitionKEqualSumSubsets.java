@@ -30,6 +30,7 @@ public class BitmaskDP_P2_PartitionKEqualSumSubsets {
 
         for (int mask = 0; mask < (1 << n); mask++) {
             if (dp[mask] == -1) continue;
+            // dp[mask] % target tracks the partial open subset sum without exceeding target
             int remSpace = target - (dp[mask] % target);
             for (int i = 0; i < n; i++) {
                 if ((mask & (1 << i)) == 0 && nums[i] <= remSpace) {
