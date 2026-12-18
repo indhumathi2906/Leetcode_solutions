@@ -140,4 +140,30 @@ public class BitmaskDP_P3_SmallestSufficientTeam {
             }
         }
     }
+
+    /**
+     * Approach 3: Greedy Set-Cover Approximation Baseline (Useful Upper Bound).
+     */
+    public int[] greedySetCoverApprox(String[] reqSkills, List<List<String>> people) {
+        int full = (1 << reqSkills.length) - 1;
+        int[] masks = encodePeopleMasks(reqSkills, people);
+        int covered = 0;
+        List<Integer> picked = new ArrayList<>();
+
+        while (covered != full) {
+            int bestP = -1;
+            int bestGain = 0;
+            for (int p = 0; p < masks.length; p++) {
+                int gain = Integer.bitCount(masks[p] & ~covered);
+                if (gain > bestGain) {
+                    bestGain = gain;
+                    bestP = p;
+                }
+            }
+            if (bestP == -1) break;
+            covered |= masks[bestP];
+            picked.add(bestP);
+        }
+        return picked.stream().mapToInt(Integer::intValue).toArray();
+    }
 }
