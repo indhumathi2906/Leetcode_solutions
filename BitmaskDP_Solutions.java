@@ -87,4 +87,52 @@ public class BitmaskDP_Solutions {
         }
         return ans;
     }
+
+    // 4. LC 473: Matchsticks to Square
+    public static boolean makesquare(int[] matchsticks) {
+        long sum = 0;
+        for (int x : matchsticks) sum += x;
+        if (matchsticks.length < 4 || sum % 4 != 0) return false;
+        int side = (int) (sum / 4), n = matchsticks.length;
+        int[] dp = new int[1 << n];
+        Arrays.fill(dp, -1);
+        dp[0] = 0;
+        for (int mask = 0; mask < (1 << n); mask++) {
+            if (dp[mask] == -1) continue;
+            for (int i = 0; i < n; i++) {
+                if ((mask & (1 << i)) == 0 && dp[mask] + matchsticks[i] <= side) {
+                    dp[mask | (1 << i)] = (dp[mask] + matchsticks[i]) % side;
+                }
+            }
+        }
+        return dp[(1 << n) - 1] == 0;
+    }
+
+    // 5. LC 1879: Minimum XOR Sum of Two Arrays
+    public static int minimumXORSum(int[] nums1, int[] nums2) {
+        int n = nums1.length, total = 1 << n;
+        int[] dp = new int[total];
+        Arrays.fill(dp, Integer.MAX_VALUE / 2);
+        dp[0] = 0;
+        for (int mask = 0; mask < total - 1; mask++) {
+            int i = Integer.bitCount(mask);
+            for (int j = 0; j < n; j++) {
+                if ((mask & (1 << j)) == 0) {
+                    dp[mask | (1 << j)] = Math.min(
+                            dp[mask | (1 << j)], dp[mask] + (nums1[i] ^ nums2[j]));
+                }
+            }
+        }
+        return dp[total - 1];
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Shortest Path All Nodes: "
+                + shortestPathLength(new int[][]{{1, 2, 3}, {0}, {0}, {0}}));
+        System.out.println("Partition 4 Subsets: "
+                + canPartitionKSubsets(new int[]{4, 3, 2, 3, 5, 2, 1}, 4));
+        System.out.println("Makesquare [1,1,2,2,2]: " + makesquare(new int[]{1, 1, 2, 2, 2}));
+        System.out.println("Min XOR Sum: "
+                + minimumXORSum(new int[]{1, 0, 3}, new int[]{5, 3, 4}));
+    }
 }
