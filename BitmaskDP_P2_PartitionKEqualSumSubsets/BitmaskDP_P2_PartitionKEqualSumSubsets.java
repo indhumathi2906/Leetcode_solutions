@@ -114,4 +114,19 @@ public class BitmaskDP_P2_PartitionKEqualSumSubsets {
     public boolean canPartitionTwoSubsets(int[] nums) {
         return canPartitionKSubsets(nums, 2);
     }
+
+    public static void main(String[] args) {
+        BitmaskDP_P2_PartitionKEqualSumSubsets solver =
+                new BitmaskDP_P2_PartitionKEqualSumSubsets();
+        int[] nums1 = {4, 3, 2, 3, 5, 2, 1};
+        int[] nums2 = {1, 2, 3, 4};
+        System.out.println("Bottom-Up Bitmask DP (k=4): "
+                + solver.canPartitionKSubsets(nums1, 4));
+        System.out.println("Memoized Bitmask DFS (k=4): "
+                + solver.canPartitionKSubsetsMemo(nums1, 4));
+        System.out.println("Pruned Buckets (k=3): "
+                + solver.canPartitionKSubsetsBuckets(nums2, 3));
+        System.out.println("2-Subset Check [1,5,11,5]: "
+                + solver.canPartitionTwoSubsets(new int[]{1, 5, 11, 5}));
+    }
 }
