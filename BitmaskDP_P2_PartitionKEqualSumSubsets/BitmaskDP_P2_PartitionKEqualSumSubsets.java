@@ -39,4 +39,41 @@ public class BitmaskDP_P2_PartitionKEqualSumSubsets {
         }
         return dp[(1 << n) - 1] == total;
     }
+
+    /**
+     * Approach 2: Top-Down Memoized Bitmask DFS (Boolean Cache Over 2^N Masks).
+     * Memoizes failed/valid subset masks directly without symmetry redundancies.
+     */
+    public boolean canPartitionKSubsetsMemo(int[] nums, int k) {
+        int total = 0;
+        for (int x : nums) total += x;
+        if (total % k != 0) return false;
+        int target = total / k;
+
+        int[] sorted = nums.clone();
+        Arrays.sort(sorted);
+        if (sorted[sorted.length - 1] > target) return false;
+
+        Boolean[] memo = new Boolean[1 << sorted.length];
+        return dfsMask(sorted, 0, 0, target, memo);
+    }
+
+    private boolean dfsMask(int[] nums, int mask, int curSum, int target, Boolean[] memo) {
+        int fullMask = (1 << nums.length) - 1;
+        if (mask == fullMask) return true;
+        if (memo[mask] != null) return memo[mask];
+
+        int needed = target - (curSum % target);
+        boolean ok = false;
+        for (int i = nums.length - 1; i >= 0; i--) {
+            if ((mask & (1 << i)) != 0 || nums[i] > needed) continue;
+            if (dfsMask(nums, mask | (1 << i), curSum + nums[i], target, memo)) {
+                ok = true;
+                break;
+            }
+            while (i > 0 && nums[i - 1] == nums[i]) i--;
+        }
+        memo[mask] = ok;
+        return ok;
+    }
 }
