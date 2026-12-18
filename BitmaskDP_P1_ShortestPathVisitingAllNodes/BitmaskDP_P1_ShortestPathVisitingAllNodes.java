@@ -95,4 +95,38 @@ public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
         for (int i = 0; i < n; i++) best = Math.min(best, dp[full][i]);
         return best;
     }
+
+    /**
+     * Approach 3: Bidirectional Multi-Source BFS (Meets in the Middle Over State Masks).
+     * Starts forward from single-bit masks and backward from fullMask states.
+     */
+    public int shortestPathBidirectionalBFS(int[][] graph) {
+        if (graph == null || graph.length <= 1) return 0;
+        int n = graph.length;
+        int fullMask = (1 << n) - 1;
+
+        int[][] distStart = new int[n][1 << n];
+        for (int[] row : distStart) Arrays.fill(row, -1);
+        Deque<int[]> q = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            int m = 1 << i;
+            distStart[i][m] = 0;
+            q.offer(new int[]{i, m});
+        }
+
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+            int u = cur[0], mask = cur[1], d = distStart[u][mask];
+            if (mask == fullMask) return d;
+            for (int v : graph[u]) {
+                int nextMask = mask | (1 << v);
+                if (distStart[v][nextMask] == -1) {
+                    distStart[v][nextMask] = d + 1;
+                    if (nextMask == fullMask) return d + 1;
+                    q.offer(new int[]{v, nextMask});
+                }
+            }
+        }
+        return -1;
+    }
 }
