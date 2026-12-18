@@ -129,4 +129,59 @@ public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
         }
         return -1;
     }
+
+    /**
+     * Helper: Reconstruct an actual walk visiting all nodes with minimum edge count.
+     */
+    public List<Integer> reconstructShortestWalk(int[][] graph) {
+        List<Integer> walk = new ArrayList<>();
+        if (graph == null || graph.length == 0) return walk;
+        int n = graph.length;
+        if (n == 1) {
+            walk.add(0);
+            return walk;
+        }
+        int fullMask = (1 << n) - 1;
+        int[][] parentNode = new int[n][1 << n];
+        int[][] parentMask = new int[n][1 << n];
+        for (int[] r : parentNode) Arrays.fill(r, -1);
+        boolean[][] seen = new boolean[n][1 << n];
+
+        Deque<int[]> q = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            int m = 1 << i;
+            seen[i][m] = true;
+            q.offer(new int[]{i, m});
+        }
+
+        int endNode = -1, endMask = fullMask;
+        while (!q.isEmpty() && endNode == -1) {
+            int[] cur = q.poll();
+            int u = cur[0], mask = cur[1];
+            for (int v : graph[u]) {
+                int nm = mask | (1 << v);
+                if (!seen[v][nm]) {
+                    seen[v][nm] = true;
+                    parentNode[v][nm] = u;
+                    parentMask[v][nm] = mask;
+                    if (nm == fullMask) {
+                        endNode = v;
+                        break;
+                    }
+                    q.offer(new int[]{v, nm});
+                }
+            }
+        }
+
+        int curU = endNode, curM = endMask;
+        while (curU != -1) {
+            walk.add(curU);
+            int pU = parentNode[curU][curM];
+            int pM = parentMask[curU][curM];
+            curU = pU;
+            curM = pM;
+        }
+        Collections.reverse(walk);
+        return walk;
+    }
 }
