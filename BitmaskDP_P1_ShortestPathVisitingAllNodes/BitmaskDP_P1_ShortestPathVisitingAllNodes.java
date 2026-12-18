@@ -81,6 +81,7 @@ public class BitmaskDP_P1_ShortestPathVisitingAllNodes {
 
         for (int mask = 1; mask < totalMasks; mask++) {
             for (int u = 0; u < n; u++) {
+                // Expand only reachable subsets that already include endpoint u
                 if ((mask & (1 << u)) == 0 || dp[mask][u] >= inf) continue;
                 for (int v = 0; v < n; v++) {
                     if ((mask & (1 << v)) == 0) {
