@@ -41,4 +41,44 @@ public class BitmaskDP_P4_MatchsticksToSquare {
         }
         return dp[(1 << n) - 1] == 0;
     }
+
+    /**
+     * Approach 2: Descending-Order Backtracking Over 4 Square Edges.
+     * Places longest sticks first so impossible branches fail immediately.
+     */
+    public boolean makesquareBacktrack(int[] matchsticks) {
+        if (matchsticks == null || matchsticks.length < 4) return false;
+        long sum = 0;
+        for (int x : matchsticks) sum += x;
+        if (sum % 4 != 0) return false;
+        int target = (int) (sum / 4);
+
+        int[] sorted = matchsticks.clone();
+        Arrays.sort(sorted);
+        if (sorted[sorted.length - 1] > target) return false;
+
+        int[] sides = new int[4];
+        return dfsSides(sorted, sorted.length - 1, sides, target);
+    }
+
+    private boolean dfsSides(int[] sticks, int idx, int[] sides, int target) {
+        if (idx < 0) return true;
+        int stick = sticks[idx];
+        for (int s = 0; s < 4; s++) {
+            if (sides[s] + stick <= target) {
+                boolean duplicate = false;
+                for (int prev = 0; prev < s; prev++) {
+                    if (sides[prev] == sides[s]) {
+                        duplicate = true;
+                        break;
+                    }
+                }
+                if (duplicate) continue;
+                sides[s] += stick;
+                if (dfsSides(sticks, idx - 1, sides, target)) return true;
+                sides[s] -= stick;
+            }
+        }
+        return false;
+    }
 }
