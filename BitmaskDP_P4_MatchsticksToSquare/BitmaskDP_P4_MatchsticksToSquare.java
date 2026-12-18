@@ -139,4 +139,15 @@ public class BitmaskDP_P4_MatchsticksToSquare {
         }
         return dp[(1 << n) - 1] == 0;
     }
+
+    public static void main(String[] args) {
+        BitmaskDP_P4_MatchsticksToSquare solver = new BitmaskDP_P4_MatchsticksToSquare();
+        int[] square1 = {1, 1, 2, 2, 2};
+        int[] squareFail = {3, 3, 3, 3, 4};
+        System.out.println("Bitmask DP [1,1,2,2,2]: " + solver.makesquare(square1));
+        System.out.println("Backtrack [3,3,3,3,4]: " + solver.makesquareBacktrack(squareFail));
+        System.out.println("Memoized [1,1,2,2,2]: " + solver.makesquareMemo(square1));
+        System.out.println("Equilateral Triangle [2,2,2,3,3]: "
+                + solver.canFormRegularPolygon(new int[]{2, 2, 2, 3, 3}, 3));
+    }
 }
