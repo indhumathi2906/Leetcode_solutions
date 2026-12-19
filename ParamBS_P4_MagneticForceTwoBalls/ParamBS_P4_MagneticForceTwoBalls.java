@@ -60,6 +60,7 @@ public class ParamBS_P4_MagneticForceTwoBalls {
         int lo = 1;
         int hi = (sorted[sorted.length - 1] - sorted[0]) / (m - 1);
         while (lo < hi) {
+            // Bias midpoint upward (+1) in maximize-feasible binary search to avoid infinite loop
             int mid = lo + (hi - lo + 1) / 2;
             if (canPlaceWithBinaryJump(sorted, m, mid)) {
                 lo = mid;
