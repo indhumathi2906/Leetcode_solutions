@@ -75,4 +75,31 @@ public class ParamBS_P1_SplitArrayLargestSum {
         }
         return dp[k][n];
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Partition DP with Early Break Pruning.
+     */
+    public int splitArrayMemo(int[] nums, int k) {
+        int n = nums.length;
+        int[] prefix = new int[n + 1];
+        for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];
+        Integer[][] memo = new Integer[n + 1][k + 1];
+        return dfs(prefix, 0, k, memo);
+    }
+
+    private int dfs(int[] prefix, int start, int splitsLeft, Integer[][] memo) {
+        int n = prefix.length - 1;
+        if (splitsLeft == 1) return prefix[n] - prefix[start];
+        if (memo[start][splitsLeft] != null) return memo[start][splitsLeft];
+
+        int best = Integer.MAX_VALUE;
+        for (int next = start + 1; next <= n - splitsLeft + 1; next++) {
+            int leftChunk = prefix[next] - prefix[start];
+            if (leftChunk >= best) break;
+            int rightMax = dfs(prefix, next, splitsLeft - 1, memo);
+            best = Math.min(best, Math.max(leftChunk, rightMax));
+        }
+        memo[start][splitsLeft] = best;
+        return best;
+    }
 }
