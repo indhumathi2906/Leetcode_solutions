@@ -105,4 +105,14 @@ public class ParamBS_P5_KthSmallestPairDistance {
         int totalPairs = n * (n - 1) / 2;
         return smallestDistancePair(nums, (totalPairs + 1) / 2);
     }
+
+    public static void main(String[] args) {
+        ParamBS_P5_KthSmallestPairDistance solver = new ParamBS_P5_KthSmallestPairDistance();
+        int[] nums = {1, 6, 1, 9, 4};
+        System.out.println("Two-Pointer BS (k=3): " + solver.smallestDistancePair(nums, 3));
+        System.out.println("BSearch Count (k=3): "
+                + solver.smallestDistancePairWithBSearch(nums, 3));
+        System.out.println("Bucket Count (k=3): " + solver.smallestDistancePairBucket(nums, 3));
+        System.out.println("Median Pair Distance: " + solver.medianPairDistance(nums));
+    }
 }
