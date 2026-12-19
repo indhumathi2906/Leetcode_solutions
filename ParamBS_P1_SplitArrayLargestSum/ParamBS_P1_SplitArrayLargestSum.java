@@ -48,4 +48,31 @@ public class ParamBS_P1_SplitArrayLargestSum {
         }
         return lo;
     }
+
+    /**
+     * Approach 2: Bottom-Up 2D Partition Dynamic Programming.
+     * Useful when array contains negative integers where binary search monotonicity breaks.
+     * Time Complexity: O(K * N^2), Space Complexity: O(K * N).
+     */
+    public int splitArrayDP(int[] nums, int k) {
+        int n = nums.length;
+        int[] prefix = new int[n + 1];
+        for (int i = 0; i < n; i++) {
+            prefix[i + 1] = prefix[i] + nums[i];
+        }
+
+        int[][] dp = new int[k + 1][n + 1];
+        for (int[] row : dp) Arrays.fill(row, Integer.MAX_VALUE);
+        dp[0][0] = 0;
+
+        for (int parts = 1; parts <= k; parts++) {
+            for (int end = parts; end <= n; end++) {
+                for (int split = parts - 1; split < end; split++) {
+                    int worst = Math.max(dp[parts - 1][split], prefix[end] - prefix[split]);
+                    dp[parts][end] = Math.min(dp[parts][end], worst);
+                }
+            }
+        }
+        return dp[k][n];
+    }
 }
