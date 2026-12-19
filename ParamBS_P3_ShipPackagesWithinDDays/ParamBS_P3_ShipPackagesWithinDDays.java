@@ -96,4 +96,25 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
         }
         return pos == n;
     }
+
+    /**
+     * Helper: Build daily shipping schedule lists for the computed optimal capacity.
+     */
+    public List<List<Integer>> buildDailyManifest(int[] weights, int days) {
+        int cap = shipWithinDays(weights, days);
+        List<List<Integer>> manifest = new ArrayList<>();
+        List<Integer> dayLoad = new ArrayList<>();
+        int current = 0;
+        for (int w : weights) {
+            if (current + w > cap) {
+                manifest.add(dayLoad);
+                dayLoad = new ArrayList<>();
+                current = 0;
+            }
+            dayLoad.add(w);
+            current += w;
+        }
+        if (!dayLoad.isEmpty()) manifest.add(dayLoad);
+        return manifest;
+    }
 }
