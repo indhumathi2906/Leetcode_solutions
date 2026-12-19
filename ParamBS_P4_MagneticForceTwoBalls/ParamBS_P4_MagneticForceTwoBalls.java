@@ -84,4 +84,23 @@ public class ParamBS_P4_MagneticForceTwoBalls {
         }
         return true;
     }
+
+    /**
+     * Approach 3: Reconstruct the Chosen Basket Coordinates Achieving Optimal Force.
+     */
+    public int[] selectOptimalBaskets(int[] position, int m) {
+        int[] sorted = position.clone();
+        Arrays.sort(sorted);
+        int optForce = maxDistance(sorted, m);
+
+        int[] chosen = new int[m];
+        chosen[0] = sorted[0];
+        int count = 1;
+        for (int i = 1; i < sorted.length && count < m; i++) {
+            if (sorted[i] - chosen[count - 1] >= optForce) {
+                chosen[count++] = sorted[i];
+            }
+        }
+        return chosen;
+    }
 }
