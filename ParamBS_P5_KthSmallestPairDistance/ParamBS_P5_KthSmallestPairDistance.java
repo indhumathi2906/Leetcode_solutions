@@ -15,6 +15,7 @@ public class ParamBS_P5_KthSmallestPairDistance {
             while (sorted[right] - sorted[left] > maxDist) {
                 left++;
             }
+            // Every index i in [left, right - 1] forms a valid pair (i, right) with distance <= maxDist
             count += right - left;
         }
         return count;
