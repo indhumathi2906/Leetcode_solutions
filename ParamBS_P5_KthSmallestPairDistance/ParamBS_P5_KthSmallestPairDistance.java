@@ -76,4 +76,24 @@ public class ParamBS_P5_KthSmallestPairDistance {
         }
         return count;
     }
+
+    /**
+     * Approach 3: Value-Difference Bucket Counting Baseline for Small Coordinate Ranges.
+     */
+    public int smallestDistancePairBucket(int[] nums, int k) {
+        int maxVal = 0;
+        for (int x : nums) maxVal = Math.max(maxVal, x);
+        int[] bucket = new int[maxVal + 1];
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                bucket[Math.abs(nums[i] - nums[j])]++;
+            }
+        }
+        int rem = k;
+        for (int d = 0; d <= maxVal; d++) {
+            rem -= bucket[d];
+            if (rem <= 0) return d;
+        }
+        return -1;
+    }
 }
