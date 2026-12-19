@@ -96,4 +96,13 @@ public class ParamBS_P5_KthSmallestPairDistance {
         }
         return -1;
     }
+
+    /**
+     * Helper: Return the median pair distance among all N*(N-1)/2 pairs.
+     */
+    public int medianPairDistance(int[] nums) {
+        int n = nums.length;
+        int totalPairs = n * (n - 1) / 2;
+        return smallestDistancePair(nums, (totalPairs + 1) / 2);
+    }
 }
