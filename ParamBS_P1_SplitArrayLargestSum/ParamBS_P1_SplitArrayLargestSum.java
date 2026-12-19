@@ -125,4 +125,13 @@ public class ParamBS_P1_SplitArrayLargestSum {
         if (!current.isEmpty()) groups.add(current);
         return groups;
     }
+
+    public static void main(String[] args) {
+        ParamBS_P1_SplitArrayLargestSum solver = new ParamBS_P1_SplitArrayLargestSum();
+        int[] nums = {7, 2, 5, 10, 8};
+        System.out.println("Binary Search (k=2): " + solver.splitArray(nums, 2));
+        System.out.println("Bottom-Up DP (k=2): " + solver.splitArrayDP(nums, 2));
+        System.out.println("Memoized DP (k=2): " + solver.splitArrayMemo(nums, 2));
+        System.out.println("Optimal Split: " + solver.buildOptimalSplit(nums, 2));
+    }
 }
