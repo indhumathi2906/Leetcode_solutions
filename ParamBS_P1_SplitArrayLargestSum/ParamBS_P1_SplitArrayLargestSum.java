@@ -95,6 +95,7 @@ public class ParamBS_P1_SplitArrayLargestSum {
         int best = Integer.MAX_VALUE;
         for (int next = start + 1; next <= n - splitsLeft + 1; next++) {
             int leftChunk = prefix[next] - prefix[start];
+            // Since values are non-negative, larger `next` only increases leftChunk further
             if (leftChunk >= best) break;
             int rightMax = dfs(prefix, next, splitsLeft - 1, memo);
             best = Math.min(best, Math.max(leftChunk, rightMax));
