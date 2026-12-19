@@ -47,4 +47,41 @@ public class ParamBS_P4_MagneticForceTwoBalls {
         }
         return best;
     }
+
+    /**
+     * Approach 2: Binary-Jump Placement Checker (O(M log N) Feasibility Check).
+     * Faster than O(N) linear scan when N >> M.
+     */
+    public int maxDistanceJumpCheck(int[] position, int m) {
+        int[] sorted = position.clone();
+        Arrays.sort(sorted);
+
+        int lo = 1;
+        int hi = (sorted[sorted.length - 1] - sorted[0]) / (m - 1);
+        while (lo < hi) {
+            int mid = lo + (hi - lo + 1) / 2;
+            if (canPlaceWithBinaryJump(sorted, m, mid)) {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        return lo;
+    }
+
+    private boolean canPlaceWithBinaryJump(int[] pos, int m, int dist) {
+        int idx = 0;
+        for (int ball = 1; ball < m; ball++) {
+            int needed = pos[idx] + dist;
+            int lo = idx + 1, hi = pos.length;
+            while (lo < hi) {
+                int mid = lo + (hi - lo) / 2;
+                if (pos[mid] < needed) lo = mid + 1;
+                else hi = mid;
+            }
+            if (lo >= pos.length) return false;
+            idx = lo;
+        }
+        return true;
+    }
 }
