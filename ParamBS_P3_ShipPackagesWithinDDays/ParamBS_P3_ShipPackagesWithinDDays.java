@@ -117,4 +117,23 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
         if (!dayLoad.isEmpty()) manifest.add(dayLoad);
         return manifest;
     }
+
+    /**
+     * Helper: Return peak ship utilization ratio at minimal feasible capacity.
+     */
+    public double peakLoadUtilization(int[] weights, int days) {
+        int cap = shipWithinDays(weights, days);
+        if (cap == 0) return 0.0;
+        int maxDay = 0, cur = 0;
+        for (int w : weights) {
+            if (cur + w > cap) {
+                maxDay = Math.max(maxDay, cur);
+                cur = w;
+            } else {
+                cur += w;
+            }
+        }
+        maxDay = Math.max(maxDay, cur);
+        return (double) maxDay / cap;
+    }
 }
