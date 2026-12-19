@@ -7,7 +7,16 @@ package ParamBS_P2_KokoEatingBananas;
  */
 public class ParamBS_P2_KokoEatingBananas {
 
+    private long hoursRequired(int[] piles, int speed) {
+        long hours = 0;
+        for (int pile : piles) {
+            hours += (pile + speed - 1L) / speed;
+        }
+        return hours;
+    }
+
     public int minEatingSpeed(int[] piles, int h) {
-        return 0;
+        if (piles == null || piles.length == 0) return 0;
+        return 1;
     }
 }
