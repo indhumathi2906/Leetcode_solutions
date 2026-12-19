@@ -10,6 +10,7 @@ public class ParamBS_P2_KokoEatingBananas {
     private long hoursRequired(int[] piles, int speed) {
         long hours = 0;
         for (int pile : piles) {
+            // Use 64-bit integer ceiling division to avoid overflow and floating-point cost
             hours += (pile + speed - 1L) / speed;
         }
         return hours;
