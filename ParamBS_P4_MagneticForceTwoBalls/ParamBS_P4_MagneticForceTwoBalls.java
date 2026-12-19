@@ -103,4 +103,15 @@ public class ParamBS_P4_MagneticForceTwoBalls {
         }
         return chosen;
     }
+
+    /**
+     * Helper: Compute exact minimum gap across any sorted array of chosen positions.
+     */
+    public int actualMinimumGap(int[] chosenSorted) {
+        int minGap = Integer.MAX_VALUE;
+        for (int i = 1; i < chosenSorted.length; i++) {
+            minGap = Math.min(minGap, chosenSorted[i] - chosenSorted[i - 1]);
+        }
+        return minGap == Integer.MAX_VALUE ? 0 : minGap;
+    }
 }
