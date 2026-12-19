@@ -56,6 +56,7 @@ public class ParamBS_P2_KokoEatingBananas {
         if (h <= n) return maxPile;
 
         int lo = (int) Math.max(1L, (total + h - 1) / h);
+        // Tighten upper bound analytically from spare hours (h - n) across piles
         int hi = (int) Math.min(maxPile, (total - 1) / (h - n + 1) + 1);
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
