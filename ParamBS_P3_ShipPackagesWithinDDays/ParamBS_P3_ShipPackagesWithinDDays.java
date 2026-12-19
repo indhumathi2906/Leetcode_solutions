@@ -49,4 +49,51 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
         }
         return lo;
     }
+
+    /**
+     * Approach 2: Prefix-Sum Binary Jump Simulator (O(D log N) per Candidate Capacity).
+     * Beats linear O(N) simulation when N is large and `days` is very small.
+     */
+    public int shipWithinDaysPrefixJump(int[] weights, int days) {
+        int n = weights.length;
+        int[] prefix = new int[n + 1];
+        int maxW = 0;
+        for (int i = 0; i < n; i++) {
+            prefix[i + 1] = prefix[i] + weights[i];
+            maxW = Math.max(maxW, weights[i]);
+        }
+
+        int lo = Math.max(maxW, (prefix[n] + days - 1) / days);
+        int hi = prefix[n];
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (canShipJumping(prefix, mid, days)) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return lo;
+    }
+
+    private boolean canShipJumping(int[] prefix, int capacity, int maxDays) {
+        int n = prefix.length - 1;
+        int pos = 0;
+        int usedDays = 0;
+        while (pos < n && usedDays < maxDays) {
+            int target = prefix[pos] + capacity;
+            int lo = pos + 1, hi = n;
+            while (lo < hi) {
+                int mid = lo + (hi - lo + 1) / 2;
+                if (prefix[mid] <= target) {
+                    lo = mid;
+                } else {
+                    hi = mid - 1;
+                }
+            }
+            pos = lo;
+            usedDays++;
+        }
+        return pos == n;
+    }
 }
