@@ -33,6 +33,7 @@ public class ParamBS_P4_MagneticForceTwoBalls {
         Arrays.sort(sorted);
 
         int lo = 1;
+        // By pigeonhole principle, m balls across [min, max] cannot exceed span/(m-1) spacing
         int hi = (sorted[sorted.length - 1] - sorted[0]) / (m - 1);
         int best = 1;
 
