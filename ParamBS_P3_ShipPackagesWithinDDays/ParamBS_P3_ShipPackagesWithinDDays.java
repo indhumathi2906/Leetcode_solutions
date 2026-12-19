@@ -136,4 +136,14 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
         maxDay = Math.max(maxDay, cur);
         return (double) maxDay / cap;
     }
+
+    public static void main(String[] args) {
+        ParamBS_P3_ShipPackagesWithinDDays solver = new ParamBS_P3_ShipPackagesWithinDDays();
+        int[] weights = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        System.out.println("Linear Sim Capacity (5 days): " + solver.shipWithinDays(weights, 5));
+        System.out.println("Prefix Jump Capacity (5 days): "
+                + solver.shipWithinDaysPrefixJump(weights, 5));
+        System.out.println("Daily Manifest: " + solver.buildDailyManifest(weights, 5));
+        System.out.printf("Peak Utilization: %.2f%n", solver.peakLoadUtilization(weights, 5));
+    }
 }
