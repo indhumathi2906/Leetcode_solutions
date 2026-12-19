@@ -23,8 +23,30 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
         return dayCount;
     }
 
+    /**
+     * Approach 1: Binary Search on Ship Capacity [max(maxWeight, ceil(sum/days)), totalWeight].
+     * Time Complexity: O(N log(sum)), Space Complexity: O(1).
+     */
     public int shipWithinDays(int[] weights, int days) {
         if (weights == null || weights.length == 0) return 0;
-        return 0;
+        int maxW = 0;
+        int totalW = 0;
+        for (int w : weights) {
+            maxW = Math.max(maxW, w);
+            totalW += w;
+        }
+        if (days == 1) return totalW;
+
+        int lo = Math.max(maxW, (totalW + days - 1) / days);
+        int hi = totalW;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (simulateDays(weights, mid) <= days) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return lo;
     }
 }
