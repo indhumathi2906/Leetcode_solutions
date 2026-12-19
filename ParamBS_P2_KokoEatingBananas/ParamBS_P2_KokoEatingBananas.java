@@ -94,4 +94,13 @@ public class ParamBS_P2_KokoEatingBananas {
         int k = minEatingSpeed(piles, h);
         return h - hoursRequired(piles, k);
     }
+
+    public static void main(String[] args) {
+        ParamBS_P2_KokoEatingBananas solver = new ParamBS_P2_KokoEatingBananas();
+        int[] piles = {30, 11, 23, 4, 20};
+        System.out.println("Standard BS (h=5): " + solver.minEatingSpeed(piles, 5));
+        System.out.println("Tight Bounds (h=6): " + solver.minEatingSpeedTightBounds(piles, 6));
+        System.out.println("Bit-Lift (h=6): " + solver.minEatingSpeedBitLift(piles, 6));
+        System.out.println("Leftover hours (h=6): " + solver.leftoverHours(piles, 6));
+    }
 }
