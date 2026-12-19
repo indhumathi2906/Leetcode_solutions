@@ -66,4 +66,24 @@ public class ParamBS_P2_KokoEatingBananas {
         }
         return lo;
     }
+
+    /**
+     * Approach 3: Bit-by-Bit Highest-Bit Binary Lifting on Answer Speed.
+     * Probes powers of two descending from 2^30 without division midpoint rounding.
+     */
+    public int minEatingSpeedBitLift(int[] piles, int h) {
+        int maxPile = 1;
+        for (int p : piles) maxPile = Math.max(maxPile, p);
+
+        int invalidSpeed = 0;
+        int bit = Integer.highestOneBit(maxPile);
+        while (bit > 0) {
+            int cand = invalidSpeed | bit;
+            if (cand < maxPile && hoursRequired(piles, cand) > h) {
+                invalidSpeed = cand;
+            }
+            bit >>= 1;
+        }
+        return invalidSpeed + 1;
+    }
 }
