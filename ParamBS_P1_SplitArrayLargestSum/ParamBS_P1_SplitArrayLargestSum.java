@@ -9,7 +9,22 @@ import java.util.*;
  */
 public class ParamBS_P1_SplitArrayLargestSum {
 
+    private int subarraysNeeded(int[] nums, int maxLimit) {
+        int count = 1;
+        int currentSum = 0;
+        for (int num : nums) {
+            if (currentSum + num > maxLimit) {
+                count++;
+                currentSum = num;
+            } else {
+                currentSum += num;
+            }
+        }
+        return count;
+    }
+
     public int splitArray(int[] nums, int k) {
+        if (nums == null || nums.length == 0) return 0;
         return 0;
     }
 }
