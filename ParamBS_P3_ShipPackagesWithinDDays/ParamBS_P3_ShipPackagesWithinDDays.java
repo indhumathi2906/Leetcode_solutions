@@ -37,6 +37,7 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
         }
         if (days == 1) return totalW;
 
+        // Capacity must carry heaviest single item AND average total weight / days
         int lo = Math.max(maxW, (totalW + days - 1) / days);
         int hi = totalW;
         while (lo < hi) {
