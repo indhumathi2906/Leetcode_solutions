@@ -86,6 +86,7 @@ public class ParamBS_P3_ShipPackagesWithinDDays {
             int lo = pos + 1, hi = n;
             while (lo < hi) {
                 int mid = lo + (hi - lo + 1) / 2;
+                // Find furthest prefix position reachable on the current day within `capacity`
                 if (prefix[mid] <= target) {
                     lo = mid;
                 } else {
