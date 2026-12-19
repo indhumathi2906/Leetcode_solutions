@@ -114,4 +114,16 @@ public class ParamBS_P4_MagneticForceTwoBalls {
         }
         return minGap == Integer.MAX_VALUE ? 0 : minGap;
     }
+
+    public static void main(String[] args) {
+        ParamBS_P4_MagneticForceTwoBalls solver = new ParamBS_P4_MagneticForceTwoBalls();
+        int[] pos1 = {1, 2, 3, 4, 7};
+        int[] pos2 = {5, 4, 3, 2, 1, 1000000000};
+        int[] chosen = solver.selectOptimalBaskets(pos1, 3);
+        System.out.println("Max Min Force (pos1, m=3): " + solver.maxDistance(pos1, 3));
+        System.out.println("Jump Check Force (pos2, m=2): "
+                + solver.maxDistanceJumpCheck(pos2, 2));
+        System.out.println("Chosen Baskets: " + Arrays.toString(chosen)
+                + ", Verified Gap: " + solver.actualMinimumGap(chosen));
+    }
 }
