@@ -20,8 +20,25 @@ public class ParamBS_P5_KthSmallestPairDistance {
         return count;
     }
 
+    /**
+     * Approach 1: Sort + Binary Search on Distance + Two-Pointer Sliding Window Count.
+     * Time Complexity: O(N log N + N log(Max - Min)), Space Complexity: O(1) auxiliary.
+     */
     public int smallestDistancePair(int[] nums, int k) {
         if (nums == null || nums.length < 2) return 0;
-        return 0;
+        int[] sorted = nums.clone();
+        Arrays.sort(sorted);
+
+        int lo = 0;
+        int hi = sorted[sorted.length - 1] - sorted[0];
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (countPairsWithin(sorted, mid) >= k) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return lo;
     }
 }
