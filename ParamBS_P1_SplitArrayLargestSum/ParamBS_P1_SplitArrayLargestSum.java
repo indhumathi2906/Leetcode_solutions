@@ -102,4 +102,27 @@ public class ParamBS_P1_SplitArrayLargestSum {
         memo[start][splitsLeft] = best;
         return best;
     }
+
+    /**
+     * Helper: Reconstruct actual contiguous subarrays achieving the optimal max sum.
+     */
+    public List<List<Integer>> buildOptimalSplit(int[] nums, int k) {
+        int limit = splitArray(nums, k);
+        List<List<Integer>> groups = new ArrayList<>();
+        List<Integer> current = new ArrayList<>();
+        int sum = 0;
+        for (int i = 0; i < nums.length; i++) {
+            int remainingItems = nums.length - i;
+            int remainingGroups = k - groups.size() - 1;
+            if (!current.isEmpty() && (sum + nums[i] > limit || remainingItems == remainingGroups)) {
+                groups.add(current);
+                current = new ArrayList<>();
+                sum = 0;
+            }
+            current.add(nums[i]);
+            sum += nums[i];
+        }
+        if (!current.isEmpty()) groups.add(current);
+        return groups;
+    }
 }
