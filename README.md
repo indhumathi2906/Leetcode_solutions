@@ -308,6 +308,23 @@ A structured collection of 5 classic Bitmask Dynamic Programming and State-Space
 
 ---
 
+## Binary Search on Answer & Parametric Optimization Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Binary Search on Answer, Min-Max/Max-Min Feasibility, and Order-Statistic Counting problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **ParamBS P1** | [410. Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/) | [`ParamBS_P1_SplitArrayLargestSum/ParamBS_P1_SplitArrayLargestSum.java`](./ParamBS_P1_SplitArrayLargestSum/ParamBS_P1_SplitArrayLargestSum.java) | Binary Search, 2D DP, Memoized DP |
+| **ParamBS P2** | [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) | [`ParamBS_P2_KokoEatingBananas/ParamBS_P2_KokoEatingBananas.java`](./ParamBS_P2_KokoEatingBananas/ParamBS_P2_KokoEatingBananas.java) | Binary Search, Tight Bounds, Bit-Lift |
+| **ParamBS P3** | [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) | [`ParamBS_P3_ShipPackagesWithinDDays/ParamBS_P3_ShipPackagesWithinDDays.java`](./ParamBS_P3_ShipPackagesWithinDDays/ParamBS_P3_ShipPackagesWithinDDays.java) | Linear Sim, Prefix Jump, Daily Manifest |
+| **ParamBS P4** | [1552. Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/) | [`ParamBS_P4_MagneticForceTwoBalls/ParamBS_P4_MagneticForceTwoBalls.java`](./ParamBS_P4_MagneticForceTwoBalls/ParamBS_P4_MagneticForceTwoBalls.java) | Upper-Bias BS, Binary Jump, Selection |
+| **ParamBS P5** | [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) | [`ParamBS_P5_KthSmallestPairDistance/ParamBS_P5_KthSmallestPairDistance.java`](./ParamBS_P5_KthSmallestPairDistance/ParamBS_P5_KthSmallestPairDistance.java) | Window Count BS, BSearch Count, Buckets |
+
+- **Combined Master Java File:** [`ParamBS_Solutions.java`](./ParamBS_Solutions.java)
+- **Full Documentation & Guide:** [`ParamBS_Collection.md`](./ParamBS_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
