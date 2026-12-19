@@ -9,7 +9,21 @@ import java.util.*;
  */
 public class ParamBS_P4_MagneticForceTwoBalls {
 
+    private boolean canPlace(int[] pos, int m, int minForce) {
+        int placed = 1;
+        int lastPos = pos[0];
+        for (int i = 1; i < pos.length; i++) {
+            if (pos[i] - lastPos >= minForce) {
+                placed++;
+                lastPos = pos[i];
+                if (placed == m) return true;
+            }
+        }
+        return false;
+    }
+
     public int maxDistance(int[] position, int m) {
+        if (position == null || position.length < m || m < 2) return 0;
         return 0;
     }
 }
