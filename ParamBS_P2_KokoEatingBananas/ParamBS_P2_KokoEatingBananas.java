@@ -86,4 +86,12 @@ public class ParamBS_P2_KokoEatingBananas {
         }
         return invalidSpeed + 1;
     }
+
+    /**
+     * Helper: Compute slack hours left over when eating at optimal minimum speed.
+     */
+    public long leftoverHours(int[] piles, int h) {
+        int k = minEatingSpeed(piles, h);
+        return h - hoursRequired(piles, k);
+    }
 }
