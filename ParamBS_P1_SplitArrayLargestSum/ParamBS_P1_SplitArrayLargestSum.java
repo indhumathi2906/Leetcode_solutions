@@ -40,6 +40,7 @@ public class ParamBS_P1_SplitArrayLargestSum {
 
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
+            // Fewer or equal subarrays means `mid` is feasible; shrink upper bound toward minimum
             if (subarraysNeeded(nums, mid) <= k) {
                 hi = mid;
             } else {
