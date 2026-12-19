@@ -34,6 +34,7 @@ public class ParamBS_P5_KthSmallestPairDistance {
         int hi = sorted[sorted.length - 1] - sorted[0];
         while (lo < hi) {
             int mid = lo + (hi - lo) / 2;
+            // Find smallest distance threshold whose cumulative pair count reaches at least k
             if (countPairsWithin(sorted, mid) >= k) {
                 hi = mid;
             } else {
