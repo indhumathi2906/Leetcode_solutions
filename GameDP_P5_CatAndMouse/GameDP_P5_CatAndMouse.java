@@ -155,4 +155,18 @@ public class GameDP_P5_CatAndMouse {
         int[][][] states = solveAllGameStates(graph);
         return states[mousePos][catPos][MOUSE_TURN];
     }
+
+    public static void main(String[] args) {
+        GameDP_P5_CatAndMouse solver = new GameDP_P5_CatAndMouse();
+        int[][] drawGraph = {
+            {2, 5}, {3}, {0, 4, 5}, {1, 4, 5}, {2, 3}, {0, 2, 3}
+        };
+        int[][] catWinGraph = {
+            {1, 3}, {0}, {3}, {0, 2}
+        };
+        System.out.println("Draw Graph Outcome: " + solver.catMouseGame(drawGraph));
+        System.out.println("Cat Win Graph Outcome: " + solver.catMouseGame(catWinGraph));
+        System.out.println("Mouse-Turn Draw States: " + solver.countMouseTurnDraws(drawGraph));
+        System.out.println("Outcome from (3, 2): " + solver.outcomeFromPositions(drawGraph, 3, 2));
+    }
 }
