@@ -325,6 +325,23 @@ A structured collection of 5 classic Binary Search on Answer, Min-Max/Max-Min Fe
 
 ---
 
+## Game Theory, Minimax & Retrograde BFS Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Game Theory, Minimax DP, Bitmask Negamax, and Cyclic Retrograde BFS problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **GameDP P1** | [486. Predict the Winner](https://leetcode.com/problems/predict-the-winner/) | [`GameDP_P1_PredictTheWinner/GameDP_P1_PredictTheWinner.java`](./GameDP_P1_PredictTheWinner/GameDP_P1_PredictTheWinner.java) | 1D Rolling Margin DP, 2D DP, Memo |
+| **GameDP P2** | [1140. Stone Game II](https://leetcode.com/problems/stone-game-ii/) | [`GameDP_P2_StoneGameII/GameDP_P2_StoneGameII.java`](./GameDP_P2_StoneGameII/GameDP_P2_StoneGameII.java) | Suffix Minimax DP, Sparse Memo, 1st Move |
+| **GameDP P3** | [1510. Stone Game IV](https://leetcode.com/problems/stone-game-iv/) | [`GameDP_P3_StoneGameIV/GameDP_P3_StoneGameIV.java`](./GameDP_P3_StoneGameIV/GameDP_P3_StoneGameIV.java) | Pull DP, P-State Push, Largest-Square Memo |
+| **GameDP P4** | [464. Can I Win](https://leetcode.com/problems/can-i-win/) | [`GameDP_P4_CanIWin/GameDP_P4_CanIWin.java`](./GameDP_P4_CanIWin/GameDP_P4_CanIWin.java) | Byte Bitmask Negamax, Sparse Map, Move Pick |
+| **GameDP P5** | [913. Cat and Mouse](https://leetcode.com/problems/cat-and-mouse/) | [`GameDP_P5_CatAndMouse/GameDP_P5_CatAndMouse.java`](./GameDP_P5_CatAndMouse/GameDP_P5_CatAndMouse.java) | Retrograde State BFS, Draw Counter |
+
+- **Combined Master Java File:** [`GameDP_Solutions.java`](./GameDP_Solutions.java)
+- **Full Documentation & Guide:** [`GameDP_Collection.md`](./GameDP_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
