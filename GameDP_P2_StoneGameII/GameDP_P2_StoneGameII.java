@@ -7,7 +7,17 @@ package GameDP_P2_StoneGameII;
  */
 public class GameDP_P2_StoneGameII {
 
+    private int[] buildSuffixSums(int[] piles) {
+        int n = piles.length;
+        int[] suffix = new int[n + 1];
+        for (int i = n - 1; i >= 0; i--) {
+            suffix[i] = suffix[i + 1] + piles[i];
+        }
+        return suffix;
+    }
+
     public int stoneGameII(int[] piles) {
+        if (piles == null || piles.length == 0) return 0;
         return 0;
     }
 }
