@@ -147,4 +147,12 @@ public class GameDP_P5_CatAndMouse {
         }
         return draws;
     }
+
+    /**
+     * Helper: Query exact outcome for any custom starting (mousePos, catPos) pair.
+     */
+    public int outcomeFromPositions(int[][] graph, int mousePos, int catPos) {
+        int[][][] states = solveAllGameStates(graph);
+        return states[mousePos][catPos][MOUSE_TURN];
+    }
 }
