@@ -46,4 +46,23 @@ public class GameDP_P1_PredictTheWinner {
         }
         return dp[0][n - 1] >= 0;
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Score-Margin Search.
+     */
+    public boolean predictTheWinnerMemo(int[] nums) {
+        int n = nums.length;
+        Integer[][] memo = new Integer[n][n];
+        return bestMargin(nums, 0, n - 1, memo) >= 0;
+    }
+
+    private int bestMargin(int[] nums, int l, int r, Integer[][] memo) {
+        if (l == r) return nums[l];
+        if (memo[l][r] != null) return memo[l][r];
+        int margin = Math.max(
+                nums[l] - bestMargin(nums, l + 1, r, memo),
+                nums[r] - bestMargin(nums, l, r - 1, memo));
+        memo[l][r] = margin;
+        return margin;
+    }
 }
