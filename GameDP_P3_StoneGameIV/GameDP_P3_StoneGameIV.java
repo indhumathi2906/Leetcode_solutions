@@ -83,4 +83,15 @@ public class GameDP_P3_StoneGameIV {
         }
         return -1;
     }
+
+    public static void main(String[] args) {
+        GameDP_P3_StoneGameIV solver = new GameDP_P3_StoneGameIV();
+        int[] cases = {1, 2, 4, 7, 17};
+        for (int n : cases) {
+            System.out.println("n=" + n + " -> Pull: " + solver.winnerSquareGame(n)
+                    + ", Push: " + solver.winnerSquareGameForwardPush(n)
+                    + ", Memo: " + solver.winnerSquareGameMemo(n)
+                    + ", FirstMove: " + solver.firstWinningSquareMove(n));
+        }
+    }
 }
