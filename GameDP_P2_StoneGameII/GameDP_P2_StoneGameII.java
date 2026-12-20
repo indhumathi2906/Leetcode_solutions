@@ -16,8 +16,31 @@ public class GameDP_P2_StoneGameII {
         return suffix;
     }
 
+    /**
+     * Approach 1: Bottom-Up Suffix-Sum Minimax DP.
+     * dp[i][m] = maximum stones current player can collect starting at index i with parameter m.
+     * Time Complexity: O(N^3), Space Complexity: O(N^2).
+     */
     public int stoneGameII(int[] piles) {
         if (piles == null || piles.length == 0) return 0;
-        return 0;
+        int n = piles.length;
+        int[] suffix = buildSuffixSums(piles);
+        int[][] dp = new int[n + 1][n + 1];
+
+        for (int i = n - 1; i >= 0; i--) {
+            for (int m = 1; m <= n; m++) {
+                if (i + 2 * m >= n) {
+                    dp[i][m] = suffix[i];
+                } else {
+                    int minOpponent = Integer.MAX_VALUE;
+                    for (int x = 1; x <= 2 * m; x++) {
+                        int nextM = Math.min(n, Math.max(m, x));
+                        minOpponent = Math.min(minOpponent, dp[i + x][nextM]);
+                    }
+                    dp[i][m] = suffix[i] - minOpponent;
+                }
+            }
+        }
+        return dp[0][1];
     }
 }
