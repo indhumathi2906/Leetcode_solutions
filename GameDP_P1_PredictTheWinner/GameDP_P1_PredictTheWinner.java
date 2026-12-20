@@ -65,4 +65,18 @@ public class GameDP_P1_PredictTheWinner {
         memo[l][r] = margin;
         return margin;
     }
+
+    /**
+     * Helper: Compute Player 1's exact optimal score margin (P1 - P2).
+     */
+    public int optimalScoreDifference(int[] nums) {
+        int n = nums.length;
+        int[] dp = nums.clone();
+        for (int i = n - 2; i >= 0; i--) {
+            for (int j = i + 1; j < n; j++) {
+                dp[j] = Math.max(nums[i] - dp[j], nums[j] - dp[j - 1]);
+            }
+        }
+        return dp[n - 1];
+    }
 }
