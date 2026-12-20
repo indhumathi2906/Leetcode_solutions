@@ -18,6 +18,7 @@ public class GameDP_P4_CanIWin {
         if (desiredTotal <= 0) return true;
         int maxSum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;
         if (maxSum < desiredTotal) return false;
+        // When exact sum of all choices equals target, whoever picks last (odd count -> P1) wins
         if (maxSum == desiredTotal) return (maxChoosableInteger & 1) == 1;
 
         byte[] memo = new byte[1 << maxChoosableInteger];
