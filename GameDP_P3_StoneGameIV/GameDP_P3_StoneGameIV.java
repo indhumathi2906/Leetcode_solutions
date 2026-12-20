@@ -35,6 +35,7 @@ public class GameDP_P3_StoneGameIV {
         if (n <= 0) return false;
         boolean[] win = new boolean[n + 1];
         for (int i = 0; i < n; i++) {
+            // Only P-positions (win[i] == false) mark reachable future states as N-positions
             if (win[i]) continue;
             for (int k = 1; i + k * k <= n; k++) {
                 win[i + k * k] = true;
