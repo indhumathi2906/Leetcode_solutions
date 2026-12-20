@@ -43,4 +43,30 @@ public class GameDP_P2_StoneGameII {
         }
         return dp[0][1];
     }
+
+    /**
+     * Approach 2: Top-Down Memoized Minimax Search.
+     * Evaluates only reachable (i, m) states rather than filling the full N x N grid.
+     */
+    public int stoneGameIIMemo(int[] piles) {
+        if (piles == null || piles.length == 0) return 0;
+        int n = piles.length;
+        int[] suffix = buildSuffixSums(piles);
+        int[][] memo = new int[n][n + 1];
+        return solve(0, 1, n, suffix, memo);
+    }
+
+    private int solve(int i, int m, int n, int[] suffix, int[][] memo) {
+        if (i >= n) return 0;
+        if (i + 2 * m >= n) return suffix[i];
+        int cappedM = Math.min(m, n);
+        if (memo[i][cappedM] != 0) return memo[i][cappedM];
+
+        int minOpponent = Integer.MAX_VALUE;
+        for (int x = 1; x <= 2 * m; x++) {
+            minOpponent = Math.min(minOpponent, solve(i + x, Math.max(m, x), n, suffix, memo));
+        }
+        memo[i][cappedM] = suffix[i] - minOpponent;
+        return memo[i][cappedM];
+    }
 }
