@@ -79,4 +79,14 @@ public class GameDP_P1_PredictTheWinner {
         }
         return dp[n - 1];
     }
+
+    public static void main(String[] args) {
+        GameDP_P1_PredictTheWinner solver = new GameDP_P1_PredictTheWinner();
+        int[] a = {1, 5, 2};
+        int[] b = {1, 5, 233, 7};
+        System.out.println("1D DP [1,5,2]: " + solver.predictTheWinner(a));
+        System.out.println("2D DP [1,5,233,7]: " + solver.predictTheWinner2D(b));
+        System.out.println("Memo [1,5,2]: " + solver.predictTheWinnerMemo(a));
+        System.out.println("Score Margin [1,5,2]: " + solver.optimalScoreDifference(a));
+    }
 }
