@@ -132,4 +132,19 @@ public class GameDP_P5_CatAndMouse {
         }
         return color;
     }
+
+    /**
+     * Helper: Count how many non-terminal (m, c) states at Mouse's turn result in a Draw.
+     */
+    public int countMouseTurnDraws(int[][] graph) {
+        int[][][] states = solveAllGameStates(graph);
+        int n = graph.length;
+        int draws = 0;
+        for (int m = 1; m < n; m++) {
+            for (int c = 1; c < n; c++) {
+                if (states[m][c][MOUSE_TURN] == DRAW) draws++;
+            }
+        }
+        return draws;
+    }
 }
