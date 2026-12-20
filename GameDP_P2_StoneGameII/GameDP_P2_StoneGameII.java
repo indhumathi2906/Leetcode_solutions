@@ -90,4 +90,12 @@ public class GameDP_P2_StoneGameII {
         }
         return bestX;
     }
+
+    /**
+     * Helper: Compute Bob's guaranteed maximum score when Alice plays optimally.
+     */
+    public int bobOptimalScore(int[] piles) {
+        int[] suffix = buildSuffixSums(piles);
+        return suffix[0] - stoneGameII(piles);
+    }
 }
