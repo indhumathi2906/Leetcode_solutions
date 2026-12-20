@@ -42,4 +42,26 @@ public class GameDP_P3_StoneGameIV {
         }
         return win[n];
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Search (Trying Largest Square Jumps First).
+     */
+    public boolean winnerSquareGameMemo(int n) {
+        Boolean[] memo = new Boolean[n + 1];
+        memo[0] = false;
+        return dfsWin(n, memo);
+    }
+
+    private boolean dfsWin(int rem, Boolean[] memo) {
+        if (memo[rem] != null) return memo[rem];
+        int maxRoot = (int) Math.sqrt(rem);
+        for (int k = maxRoot; k >= 1; k--) {
+            if (!dfsWin(rem - k * k, memo)) {
+                memo[rem] = true;
+                return true;
+            }
+        }
+        memo[rem] = false;
+        return false;
+    }
 }
