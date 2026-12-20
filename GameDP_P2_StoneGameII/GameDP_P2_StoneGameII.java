@@ -38,6 +38,7 @@ public class GameDP_P2_StoneGameII {
                         int nextM = Math.min(n, Math.max(m, x));
                         minOpponent = Math.min(minOpponent, dp[i + x][nextM]);
                     }
+                    // Zero-sum game: maximizing own stones equals minimizing opponent's remainder
                     dp[i][m] = suffix[i] - minOpponent;
                 }
             }
