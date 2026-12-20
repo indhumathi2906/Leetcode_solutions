@@ -62,6 +62,7 @@ public class GameDP_P5_CatAndMouse {
             if (prevTurn == MOUSE_TURN) {
                 for (int prevM : graph[m]) {
                     if (result[prevM][c][MOUSE_TURN] != DRAW) continue;
+                    // Mouse immediately adopts any winning child; otherwise loses once all options lose
                     if (winner == MOUSE_WIN || --degree[prevM][c][MOUSE_TURN] == 0) {
                         result[prevM][c][MOUSE_TURN] = winner;
                         queue.offer(new int[]{prevM, c, MOUSE_TURN, winner});
