@@ -29,6 +29,7 @@ public class GameDP_P2_StoneGameII {
 
         for (int i = n - 1; i >= 0; i--) {
             for (int m = 1; m <= n; m++) {
+                // If current player can claim all remaining piles at once, optimal score is suffix[i]
                 if (i + 2 * m >= n) {
                     dp[i][m] = suffix[i];
                 } else {
