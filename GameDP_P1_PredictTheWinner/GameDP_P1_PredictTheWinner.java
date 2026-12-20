@@ -24,6 +24,7 @@ public class GameDP_P1_PredictTheWinner {
             for (int j = i + 1; j < n; j++) {
                 int takeLeft = nums[i] - dp[j];
                 int takeRight = nums[j] - dp[j - 1];
+                // dp[j] before overwrite equals dp[i+1][j]; dp[j-1] already reflects row i
                 dp[j] = Math.max(takeLeft, takeRight);
             }
         }
