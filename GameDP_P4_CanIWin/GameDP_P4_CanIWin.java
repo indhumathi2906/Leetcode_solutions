@@ -28,6 +28,7 @@ public class GameDP_P4_CanIWin {
         if (memo[usedMask] != 0) {
             return memo[usedMask] == 1;
         }
+        // Trying larger numbers first triggers immediate >= remTotal wins or shorter subtrees
         for (int num = maxNum; num >= 1; num--) {
             int bit = 1 << (num - 1);
             if ((usedMask & bit) != 0) continue;
