@@ -56,6 +56,7 @@ public class GameDP_P3_StoneGameIV {
     private boolean dfsWin(int rem, Boolean[] memo) {
         if (memo[rem] != null) return memo[rem];
         int maxRoot = (int) Math.sqrt(rem);
+        // Trying larger square steps first accelerates finding a losing child in sparse recursion
         for (int k = maxRoot; k >= 1; k--) {
             if (!dfsWin(rem - k * k, memo)) {
                 memo[rem] = true;
