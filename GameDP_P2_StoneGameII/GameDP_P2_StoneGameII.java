@@ -98,4 +98,13 @@ public class GameDP_P2_StoneGameII {
         int[] suffix = buildSuffixSums(piles);
         return suffix[0] - stoneGameII(piles);
     }
+
+    public static void main(String[] args) {
+        GameDP_P2_StoneGameII solver = new GameDP_P2_StoneGameII();
+        int[] piles = {2, 7, 9, 4, 4};
+        System.out.println("Bottom-Up Alice Max: " + solver.stoneGameII(piles));
+        System.out.println("Memo Alice Max: " + solver.stoneGameIIMemo(piles));
+        System.out.println("Alice Optimal 1st Pick X: " + solver.optimalFirstMoveCount(piles));
+        System.out.println("Bob Score Under Optimal Play: " + solver.bobOptimalScore(piles));
+    }
 }
