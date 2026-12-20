@@ -10,6 +10,10 @@ import java.util.*;
 public class GameDP_P4_CanIWin {
 
     public boolean canIWin(int maxChoosableInteger, int desiredTotal) {
+        if (desiredTotal <= 0) return true;
+        int maxSum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;
+        if (maxSum < desiredTotal) return false;
+        if (maxSum == desiredTotal) return (maxChoosableInteger & 1) == 1;
         return false;
     }
 }
