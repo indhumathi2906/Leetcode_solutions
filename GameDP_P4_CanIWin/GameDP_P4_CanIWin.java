@@ -85,4 +85,20 @@ public class GameDP_P4_CanIWin {
         }
         return -1;
     }
+
+    /**
+     * Helper: Count how many bitmask game states were explored during full game solve.
+     */
+    public int countExploredStates(int maxChoosableInteger, int desiredTotal) {
+        if (desiredTotal <= 0) return 0;
+        int maxSum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;
+        if (maxSum < desiredTotal) return 0;
+        byte[] memo = new byte[1 << maxChoosableInteger];
+        canForceWin(0, desiredTotal, maxChoosableInteger, memo);
+        int explored = 0;
+        for (byte b : memo) {
+            if (b != 0) explored++;
+        }
+        return explored;
+    }
 }
