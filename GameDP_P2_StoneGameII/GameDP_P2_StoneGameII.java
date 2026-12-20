@@ -69,4 +69,25 @@ public class GameDP_P2_StoneGameII {
         memo[i][cappedM] = suffix[i] - minOpponent;
         return memo[i][cappedM];
     }
+
+    /**
+     * Helper: Return optimal opening move X (between 1 and 2) maximizing Alice's stones.
+     */
+    public int optimalFirstMoveCount(int[] piles) {
+        int n = piles.length;
+        if (n <= 2) return n;
+        int[] suffix = buildSuffixSums(piles);
+        int[][] memo = new int[n][n + 1];
+        int bestX = 1;
+        int bestAlice = -1;
+        for (int x = 1; x <= Math.min(2, n); x++) {
+            int bobBest = solve(x, Math.max(1, x), n, suffix, memo);
+            int aliceTotal = suffix[0] - bobBest;
+            if (aliceTotal > bestAlice) {
+                bestAlice = aliceTotal;
+                bestX = x;
+            }
+        }
+        return bestX;
+    }
 }
