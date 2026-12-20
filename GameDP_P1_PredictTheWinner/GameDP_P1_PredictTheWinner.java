@@ -13,6 +13,7 @@ public class GameDP_P1_PredictTheWinner {
      * Time Complexity: O(N^2), Space Complexity: O(N).
      */
     public boolean predictTheWinner(int[] nums) {
+        // Even-length arrays let Player 1 force control of either all even or all odd indices
         if (nums == null || nums.length <= 2 || (nums.length & 1) == 0) {
             return true;
         }
