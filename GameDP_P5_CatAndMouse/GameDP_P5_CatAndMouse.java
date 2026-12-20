@@ -69,6 +69,7 @@ public class GameDP_P5_CatAndMouse {
                 }
             } else {
                 for (int prevC : graph[c]) {
+                    // Cat can never legally occupy hole node 0, so ignore parent states with prevC == 0
                     if (prevC == 0 || result[m][prevC][CAT_TURN] != DRAW) continue;
                     if (winner == CAT_WIN || --degree[m][prevC][CAT_TURN] == 0) {
                         result[m][prevC][CAT_TURN] = winner;
