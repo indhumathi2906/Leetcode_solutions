@@ -25,4 +25,21 @@ public class GameDP_P3_StoneGameIV {
         }
         return win[n];
     }
+
+    /**
+     * Approach 2: Forward-Push Losing-State Propagation.
+     * Avoids scanning squares from winning states; pushes only from P-positions (win[i] == false).
+     * Time Complexity: O(N * sqrt(N)) worst case, much faster in practice since most states win.
+     */
+    public boolean winnerSquareGameForwardPush(int n) {
+        if (n <= 0) return false;
+        boolean[] win = new boolean[n + 1];
+        for (int i = 0; i < n; i++) {
+            if (win[i]) continue;
+            for (int k = 1; i + k * k <= n; k++) {
+                win[i + k * k] = true;
+            }
+        }
+        return win[n];
+    }
 }
