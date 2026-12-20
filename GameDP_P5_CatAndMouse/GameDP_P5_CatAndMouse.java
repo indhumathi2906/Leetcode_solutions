@@ -79,4 +79,57 @@ public class GameDP_P5_CatAndMouse {
         }
         return result[1][2][MOUSE_TURN];
     }
+
+    /**
+     * Approach 2: Explicit Predecessor Helper Refactor for Modular Readability.
+     */
+    private List<int[]> getParents(int[][] graph, int m, int c, int turn) {
+        List<int[]> parents = new ArrayList<>();
+        if (turn == CAT_TURN) {
+            for (int pm : graph[m]) parents.add(new int[]{pm, c, MOUSE_TURN});
+        } else {
+            for (int pc : graph[c]) {
+                if (pc != 0) parents.add(new int[]{m, pc, CAT_TURN});
+            }
+        }
+        return parents;
+    }
+
+    public int[][][] solveAllGameStates(int[][] graph) {
+        int n = graph.length;
+        int[][][] color = new int[n][n][2];
+        int[][][] out = new int[n][n][2];
+        for (int m = 0; m < n; m++) {
+            for (int c = 1; c < n; c++) {
+                out[m][c][MOUSE_TURN] = graph[m].length;
+                out[m][c][CAT_TURN] = graph[c].length;
+                for (int nei : graph[c]) if (nei == 0) out[m][c][CAT_TURN]--;
+            }
+        }
+
+        Deque<int[]> q = new ArrayDeque<>();
+        for (int i = 1; i < n; i++) {
+            for (int t = 0; t < 2; t++) {
+                color[0][i][t] = MOUSE_WIN;
+                q.offer(new int[]{0, i, t, MOUSE_WIN});
+                color[i][i][t] = CAT_WIN;
+                q.offer(new int[]{i, i, t, CAT_WIN});
+            }
+        }
+
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+            int m = cur[0], c = cur[1], turn = cur[2], w = cur[3];
+            for (int[] par : getParents(graph, m, c, turn)) {
+                int pm = par[0], pc = par[1], pt = par[2];
+                if (color[pm][pc][pt] != DRAW) continue;
+                int expectedWinner = (pt == MOUSE_TURN) ? MOUSE_WIN : CAT_WIN;
+                if (w == expectedWinner || --out[pm][pc][pt] == 0) {
+                    color[pm][pc][pt] = w;
+                    q.offer(new int[]{pm, pc, pt, w});
+                }
+            }
+        }
+        return color;
+    }
 }
