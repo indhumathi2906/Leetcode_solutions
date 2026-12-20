@@ -66,4 +66,23 @@ public class GameDP_P4_CanIWin {
         memo.put(mask, false);
         return false;
     }
+
+    /**
+     * Helper: Find the smallest winning opening move in [1..maxNum], or -1 if impossible.
+     */
+    public int smallestWinningOpeningMove(int maxChoosableInteger, int desiredTotal) {
+        if (desiredTotal <= 0) return 1;
+        int maxSum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;
+        if (maxSum < desiredTotal) return -1;
+
+        byte[] memo = new byte[1 << maxChoosableInteger];
+        for (int pick = 1; pick <= maxChoosableInteger; pick++) {
+            int bit = 1 << (pick - 1);
+            if (pick >= desiredTotal
+                    || !canForceWin(bit, desiredTotal - pick, maxChoosableInteger, memo)) {
+                return pick;
+            }
+        }
+        return -1;
+    }
 }
