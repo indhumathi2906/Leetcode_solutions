@@ -39,4 +39,31 @@ public class GameDP_P4_CanIWin {
         memo[usedMask] = -1;
         return false;
     }
+
+    /**
+     * Approach 2: Explicit HashMap Memoization Variant (Sparse Cache for Small Trees).
+     */
+    public boolean canIWinSparseMap(int maxChoosableInteger, int desiredTotal) {
+        if (desiredTotal <= 0) return true;
+        int totalSum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;
+        if (totalSum < desiredTotal) return false;
+        return dfsMap(0, desiredTotal, maxChoosableInteger, new HashMap<>());
+    }
+
+    private boolean dfsMap(
+            int mask, int rem, int maxNum, Map<Integer, Boolean> memo) {
+        Boolean cached = memo.get(mask);
+        if (cached != null) return cached;
+
+        for (int pick = 1; pick <= maxNum; pick++) {
+            int bit = 1 << (pick - 1);
+            if ((mask & bit) != 0) continue;
+            if (pick >= rem || !dfsMap(mask | bit, rem - pick, maxNum, memo)) {
+                memo.put(mask, true);
+                return true;
+            }
+        }
+        memo.put(mask, false);
+        return false;
+    }
 }
