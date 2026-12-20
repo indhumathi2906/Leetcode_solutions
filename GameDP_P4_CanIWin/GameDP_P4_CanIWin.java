@@ -101,4 +101,14 @@ public class GameDP_P4_CanIWin {
         }
         return explored;
     }
+
+    public static void main(String[] args) {
+        GameDP_P4_CanIWin solver = new GameDP_P4_CanIWin();
+        System.out.println("canIWin(10, 11) [Bitmask]: " + solver.canIWin(10, 11));
+        System.out.println("canIWin(10, 1) [SparseMap]: " + solver.canIWinSparseMap(10, 1));
+        System.out.println("canIWin(10, 40) [Bitmask]: " + solver.canIWin(10, 40));
+        System.out.println("Smallest opening move (4, 6): "
+                + solver.smallestWinningOpeningMove(4, 6));
+        System.out.println("Explored states (10, 11): " + solver.countExploredStates(10, 11));
+    }
 }
