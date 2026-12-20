@@ -8,6 +8,8 @@ package GameDP_P3_StoneGameIV;
 public class GameDP_P3_StoneGameIV {
 
     public boolean winnerSquareGame(int n) {
-        return false;
+        if (n <= 0) return false;
+        boolean[] canWin = new boolean[n + 1];
+        return canWin[n];
     }
 }
