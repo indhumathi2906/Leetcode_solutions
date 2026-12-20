@@ -8,6 +8,9 @@ package GameDP_P1_PredictTheWinner;
 public class GameDP_P1_PredictTheWinner {
 
     public boolean predictTheWinner(int[] nums) {
-        return true;
+        if (nums == null || nums.length <= 2 || (nums.length & 1) == 0) {
+            return true;
+        }
+        return false;
     }
 }
