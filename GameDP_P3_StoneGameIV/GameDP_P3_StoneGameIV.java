@@ -64,4 +64,23 @@ public class GameDP_P3_StoneGameIV {
         memo[rem] = false;
         return false;
     }
+
+    /**
+     * Helper: Find an optimal winning square move for `n`, or -1 if `n` is a losing P-position.
+     */
+    public int firstWinningSquareMove(int n) {
+        boolean[] win = new boolean[n + 1];
+        for (int i = 0; i < n; i++) {
+            if (!win[i]) {
+                for (int k = 1; i + k * k <= n; k++) {
+                    win[i + k * k] = true;
+                }
+            }
+        }
+        if (!win[n]) return -1;
+        for (int k = 1; k * k <= n; k++) {
+            if (!win[n - k * k]) return k * k;
+        }
+        return -1;
+    }
 }
