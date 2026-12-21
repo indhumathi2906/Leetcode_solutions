@@ -106,4 +106,49 @@ public class SystemDesign_P1_LFUCache {
         minFreq = 1;
         freqBuckets.computeIfAbsent(1, k -> new DoublyLinkedBucket()).addFirst(created);
     }
+
+    /**
+     * Approach 2: LinkedHashSet Bucket LFU Cache Implementation (Concise JDK Variant).
+     */
+    public static class LinkedSetLFUCache {
+        private final int cap;
+        private int minFreq;
+        private final Map<Integer, Integer> vals = new HashMap<>();
+        private final Map<Integer, Integer> freqs = new HashMap<>();
+        private final Map<Integer, LinkedHashSet<Integer>> buckets = new HashMap<>();
+
+        public LinkedSetLFUCache(int capacity) {
+            this.cap = capacity;
+        }
+
+        public int get(int key) {
+            Integer val = vals.get(key);
+            if (val == null) return -1;
+            int f = freqs.get(key);
+            buckets.get(f).remove(key);
+            if (f == minFreq && buckets.get(f).isEmpty()) minFreq++;
+            freqs.put(key, f + 1);
+            buckets.computeIfAbsent(f + 1, k -> new LinkedHashSet<>()).add(key);
+            return val;
+        }
+
+        public void put(int key, int value) {
+            if (cap <= 0) return;
+            if (vals.containsKey(key)) {
+                vals.put(key, value);
+                get(key);
+                return;
+            }
+            if (vals.size() == cap) {
+                int evictKey = buckets.get(minFreq).iterator().next();
+                buckets.get(minFreq).remove(evictKey);
+                vals.remove(evictKey);
+                freqs.remove(evictKey);
+            }
+            vals.put(key, value);
+            freqs.put(key, 1);
+            minFreq = 1;
+            buckets.computeIfAbsent(1, k -> new LinkedHashSet<>()).add(key);
+        }
+    }
 }
