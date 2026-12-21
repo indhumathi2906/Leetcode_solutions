@@ -22,6 +22,7 @@ public class SystemDesign_P4_SnapshotArray {
         this.history = new List[length];
         for (int i = 0; i < length; i++) {
             history[i] = new ArrayList<>();
+            // Seed snap 0 with default value 0 so binary search always has a valid floor
             history[i].add(new int[]{0, 0});
         }
     }
