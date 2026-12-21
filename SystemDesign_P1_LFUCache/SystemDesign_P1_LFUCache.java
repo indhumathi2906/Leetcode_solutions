@@ -56,15 +56,54 @@ public class SystemDesign_P1_LFUCache {
     }
 
     private final int capacity;
+    private int minFreq;
+    private final Map<Integer, Node> keyToNode = new HashMap<>();
+    private final Map<Integer, DoublyLinkedBucket> freqBuckets = new HashMap<>();
 
+    /**
+     * Approach 1: O(1) Dual HashMap + Doubly-Linked Frequency Buckets.
+     */
     public SystemDesign_P1_LFUCache(int capacity) {
         this.capacity = capacity;
+        this.minFreq = 0;
+    }
+
+    private void touch(Node node) {
+        int oldFreq = node.freq;
+        DoublyLinkedBucket oldBucket = freqBuckets.get(oldFreq);
+        oldBucket.remove(node);
+        if (oldFreq == minFreq && oldBucket.size == 0) {
+            minFreq++;
+        }
+        node.freq = oldFreq + 1;
+        freqBuckets.computeIfAbsent(node.freq, k -> new DoublyLinkedBucket()).addFirst(node);
     }
 
     public int get(int key) {
-        return -1;
+        Node node = keyToNode.get(key);
+        if (node == null) return -1;
+        touch(node);
+        return node.val;
     }
 
     public void put(int key, int value) {
+        if (capacity <= 0) return;
+        Node existing = keyToNode.get(key);
+        if (existing != null) {
+            existing.val = value;
+            touch(existing);
+            return;
+        }
+        if (keyToNode.size() == capacity) {
+            DoublyLinkedBucket minBucket = freqBuckets.get(minFreq);
+            Node evicted = minBucket.removeLast();
+            if (evicted != null) {
+                keyToNode.remove(evicted.key);
+            }
+        }
+        Node created = new Node(key, value);
+        keyToNode.put(key, created);
+        minFreq = 1;
+        freqBuckets.computeIfAbsent(1, k -> new DoublyLinkedBucket()).addFirst(created);
     }
 }
