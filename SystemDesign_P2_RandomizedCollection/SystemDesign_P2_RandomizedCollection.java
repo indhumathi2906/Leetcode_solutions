@@ -50,4 +50,35 @@ public class SystemDesign_P2_RandomizedCollection {
     public int getRandom() {
         return values.get(random.nextInt(values.size()));
     }
+
+    /**
+     * Approach 2: Unique-Only RandomizedSet (LeetCode 380 Specialization in O(1)).
+     */
+    public static class UniqueRandomizedSet {
+        private final List<Integer> list = new ArrayList<>();
+        private final Map<Integer, Integer> pos = new HashMap<>();
+        private final Random rand = new Random();
+
+        public boolean insert(int val) {
+            if (pos.containsKey(val)) return false;
+            pos.put(val, list.size());
+            list.add(val);
+            return true;
+        }
+
+        public boolean remove(int val) {
+            Integer idx = pos.remove(val);
+            if (idx == null) return false;
+            int last = list.remove(list.size() - 1);
+            if (idx < list.size()) {
+                list.set(idx, last);
+                pos.put(last, idx);
+            }
+            return true;
+        }
+
+        public int getRandom() {
+            return list.get(rand.nextInt(list.size()));
+        }
+    }
 }
