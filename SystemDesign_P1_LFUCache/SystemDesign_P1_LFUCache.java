@@ -72,6 +72,7 @@ public class SystemDesign_P1_LFUCache {
         int oldFreq = node.freq;
         DoublyLinkedBucket oldBucket = freqBuckets.get(oldFreq);
         oldBucket.remove(node);
+        // Only advance minFreq when the last entry at the current minimum frequency moves up
         if (oldFreq == minFreq && oldBucket.size == 0) {
             minFreq++;
         }
