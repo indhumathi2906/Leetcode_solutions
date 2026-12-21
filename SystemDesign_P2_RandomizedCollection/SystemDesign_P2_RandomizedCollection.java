@@ -40,6 +40,7 @@ public class SystemDesign_P2_RandomizedCollection {
         values.set(removeIdx, lastVal);
 
         Set<Integer> lastIndices = indexMap.get(lastVal);
+        // Add removeIdx before removing lastIdx so removing an item already at lastIdx stays valid
         lastIndices.add(removeIdx);
         lastIndices.remove(lastIdx);
 
