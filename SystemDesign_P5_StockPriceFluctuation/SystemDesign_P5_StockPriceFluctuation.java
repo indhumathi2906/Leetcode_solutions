@@ -8,14 +8,19 @@ import java.util.*;
  */
 public class SystemDesign_P5_StockPriceFluctuation {
 
+    private int latestTimestamp = 0;
+    private final Map<Integer, Integer> timestampToPrice = new HashMap<>();
+
     public SystemDesign_P5_StockPriceFluctuation() {
     }
 
     public void update(int timestamp, int price) {
+        latestTimestamp = Math.max(latestTimestamp, timestamp);
+        timestampToPrice.put(timestamp, price);
     }
 
     public int current() {
-        return 0;
+        return timestampToPrice.getOrDefault(latestTimestamp, 0);
     }
 
     public int maximum() {
