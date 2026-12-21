@@ -56,4 +56,37 @@ public class SystemDesign_P5_StockPriceFluctuation {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: HashMap + Ordered Frequency TreeMap Variant (Eager O(log N) Delete).
+     * Prevents unbounded stale entries from accumulating under heavy update workloads.
+     */
+    public static class TreeMapStockTracker {
+        private int latestTime = 0;
+        private final Map<Integer, Integer> timePrice = new HashMap<>();
+        private final TreeMap<Integer, Integer> priceFreq = new TreeMap<>();
+
+        public void update(int timestamp, int price) {
+            latestTime = Math.max(latestTime, timestamp);
+            Integer oldPrice = timePrice.put(timestamp, price);
+            if (oldPrice != null) {
+                int cnt = priceFreq.get(oldPrice);
+                if (cnt == 1) priceFreq.remove(oldPrice);
+                else priceFreq.put(oldPrice, cnt - 1);
+            }
+            priceFreq.merge(price, 1, Integer::sum);
+        }
+
+        public int current() {
+            return timePrice.get(latestTime);
+        }
+
+        public int maximum() {
+            return priceFreq.lastKey();
+        }
+
+        public int minimum() {
+            return priceFreq.firstKey();
+        }
+    }
 }
