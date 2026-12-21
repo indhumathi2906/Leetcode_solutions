@@ -21,6 +21,7 @@ public class SystemDesign_P2_RandomizedCollection {
      */
     public boolean insert(int val) {
         Set<Integer> indices = indexMap.computeIfAbsent(val, k -> new LinkedHashSet<>());
+        // Return true strictly on the first occurrence of val in the multiset
         boolean notPresent = indices.isEmpty();
         indices.add(values.size());
         values.add(val);
