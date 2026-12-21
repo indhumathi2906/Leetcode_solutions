@@ -29,6 +29,7 @@ public class SystemDesign_P4_SnapshotArray {
     public void set(int index, int val) {
         List<int[]> versions = history[index];
         int[] latest = versions.get(versions.size() - 1);
+        // Coalesce multiple updates within the same active snapshot epoch in O(1)
         if (latest[0] == currentSnapId) {
             latest[1] = val;
         } else {
