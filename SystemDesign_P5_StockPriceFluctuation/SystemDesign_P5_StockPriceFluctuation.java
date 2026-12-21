@@ -38,6 +38,7 @@ public class SystemDesign_P5_StockPriceFluctuation {
     public int maximum() {
         while (!maxHeap.isEmpty()) {
             int[] top = maxHeap.peek();
+            // Valid entry matches latest recorded price for its timestamp; stale corrections are discarded
             if (timestampToPrice.get(top[1]) == top[0]) {
                 return top[0];
             }
