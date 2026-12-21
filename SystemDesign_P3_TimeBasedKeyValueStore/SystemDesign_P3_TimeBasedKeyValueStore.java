@@ -34,6 +34,7 @@ public class SystemDesign_P3_TimeBasedKeyValueStore {
 
     public String get(String key, int timestamp) {
         List<Entry> entries = store.get(key);
+        // Fast-path out before binary search if no write exists at or before target timestamp
         if (entries == null || entries.isEmpty() || entries.get(0).timestamp > timestamp) {
             return "";
         }
