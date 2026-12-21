@@ -87,4 +87,13 @@ public class SystemDesign_P3_TimeBasedKeyValueStore {
         }
         return out;
     }
+
+    /**
+     * Helper: Return total recorded version entries across all keys.
+     */
+    public int totalVersions() {
+        int sum = 0;
+        for (List<Entry> list : store.values()) sum += list.size();
+        return sum;
+    }
 }
