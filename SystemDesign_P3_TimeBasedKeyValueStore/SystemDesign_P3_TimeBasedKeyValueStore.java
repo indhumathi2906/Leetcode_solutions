@@ -68,4 +68,23 @@ public class SystemDesign_P3_TimeBasedKeyValueStore {
             return entry == null ? "" : entry.getValue();
         }
     }
+
+    /**
+     * Helper: Return all values recorded for `key` within inclusive timestamp window [t1, t2].
+     */
+    public List<String> getRange(String key, int t1, int t2) {
+        List<String> out = new ArrayList<>();
+        List<Entry> entries = store.get(key);
+        if (entries == null || t1 > t2) return out;
+        int lo = 0, hi = entries.size();
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (entries.get(mid).timestamp < t1) lo = mid + 1;
+            else hi = mid;
+        }
+        for (int i = lo; i < entries.size() && entries.get(i).timestamp <= t2; i++) {
+            out.add(entries.get(i).value);
+        }
+        return out;
+    }
 }
