@@ -84,4 +84,15 @@ public class SystemDesign_P4_SnapshotArray {
             return snapshots[index].floorEntry(snapId).getValue();
         }
     }
+
+    /**
+     * Helper: Materialize a full integer array view at a given snapshot ID.
+     */
+    public int[] materializeSnapshot(int snapId) {
+        int[] view = new int[history.length];
+        for (int i = 0; i < history.length; i++) {
+            view[i] = get(i, snapId);
+        }
+        return view;
+    }
 }
