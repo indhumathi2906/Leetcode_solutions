@@ -100,4 +100,17 @@ public class SystemDesign_P2_RandomizedCollection {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        SystemDesign_P2_RandomizedCollection col = new SystemDesign_P2_RandomizedCollection();
+        System.out.println("insert(1): " + col.insert(1));
+        System.out.println("insert(1): " + col.insert(1));
+        System.out.println("insert(2): " + col.insert(2));
+        System.out.println("countOf(1): " + col.countOf(1)
+                + ", random=" + col.getRandom());
+        System.out.println("remove(1): " + col.remove(1)
+                + ", valid=" + col.verifyIndexIntegrity());
+        System.out.println("remove(2): " + col.remove(2)
+                + ", valid=" + col.verifyIndexIntegrity());
+    }
 }
