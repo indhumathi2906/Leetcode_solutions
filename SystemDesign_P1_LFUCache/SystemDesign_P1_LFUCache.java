@@ -158,4 +158,11 @@ public class SystemDesign_P1_LFUCache {
     public int currentMinFrequency() {
         return keyToNode.isEmpty() ? 0 : minFreq;
     }
+
+    /**
+     * Helper: Return current number of cached entries.
+     */
+    public int size() {
+        return keyToNode.size();
+    }
 }
