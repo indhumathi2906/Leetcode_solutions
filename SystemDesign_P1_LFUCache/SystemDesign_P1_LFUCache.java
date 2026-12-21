@@ -104,6 +104,7 @@ public class SystemDesign_P1_LFUCache {
         }
         Node created = new Node(key, value);
         keyToNode.put(key, created);
+        // Newly inserted keys always reset global minimum frequency back to 1
         minFreq = 1;
         freqBuckets.computeIfAbsent(1, k -> new DoublyLinkedBucket()).addFirst(created);
     }
