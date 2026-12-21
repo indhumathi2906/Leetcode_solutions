@@ -72,6 +72,7 @@ public class SystemDesign_P5_StockPriceFluctuation {
             Integer oldPrice = timePrice.put(timestamp, price);
             if (oldPrice != null) {
                 int cnt = priceFreq.get(oldPrice);
+                // Eagerly prune zero-frequency prices so firstKey()/lastKey() stay O(log N) tight
                 if (cnt == 1) priceFreq.remove(oldPrice);
                 else priceFreq.put(oldPrice, cnt - 1);
             }
