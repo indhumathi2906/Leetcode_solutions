@@ -95,4 +95,13 @@ public class SystemDesign_P4_SnapshotArray {
         }
         return view;
     }
+
+    /**
+     * Helper: Count total distinct recorded version nodes across all indices.
+     */
+    public int totalVersionNodes() {
+        int count = 0;
+        for (List<int[]> list : history) count += list.size();
+        return count;
+    }
 }
