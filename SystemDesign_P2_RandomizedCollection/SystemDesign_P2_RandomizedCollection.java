@@ -15,12 +15,36 @@ public class SystemDesign_P2_RandomizedCollection {
     public SystemDesign_P2_RandomizedCollection() {
     }
 
+    /**
+     * Approach 1: ArrayList Swap-with-Last + HashMap<Value, LinkedHashSet<Indices>>.
+     * Average Time: O(1) for insert, remove, and getRandom.
+     */
     public boolean insert(int val) {
-        return false;
+        Set<Integer> indices = indexMap.computeIfAbsent(val, k -> new LinkedHashSet<>());
+        boolean notPresent = indices.isEmpty();
+        indices.add(values.size());
+        values.add(val);
+        return notPresent;
     }
 
     public boolean remove(int val) {
-        return false;
+        Set<Integer> indices = indexMap.get(val);
+        if (indices == null || indices.isEmpty()) {
+            return false;
+        }
+        int removeIdx = indices.iterator().next();
+        indices.remove(removeIdx);
+
+        int lastIdx = values.size() - 1;
+        int lastVal = values.get(lastIdx);
+        values.set(removeIdx, lastVal);
+
+        Set<Integer> lastIndices = indexMap.get(lastVal);
+        lastIndices.add(removeIdx);
+        lastIndices.remove(lastIdx);
+
+        values.remove(lastIdx);
+        return true;
     }
 
     public int getRandom() {
