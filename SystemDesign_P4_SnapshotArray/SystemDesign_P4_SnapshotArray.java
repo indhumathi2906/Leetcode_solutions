@@ -54,4 +54,34 @@ public class SystemDesign_P4_SnapshotArray {
         }
         return versions.get(lo)[1];
     }
+
+    /**
+     * Approach 2: TreeMap Version History Implementation.
+     * Concise floorEntry lookup with balanced tree storage per modified index.
+     */
+    public static class TreeMapSnapshotArray {
+        private final TreeMap<Integer, Integer>[] snapshots;
+        private int snapId = 0;
+
+        @SuppressWarnings("unchecked")
+        public TreeMapSnapshotArray(int length) {
+            this.snapshots = new TreeMap[length];
+            for (int i = 0; i < length; i++) {
+                snapshots[i] = new TreeMap<>();
+                snapshots[i].put(0, 0);
+            }
+        }
+
+        public void set(int index, int val) {
+            snapshots[index].put(snapId, val);
+        }
+
+        public int snap() {
+            return snapId++;
+        }
+
+        public int get(int index, int snapId) {
+            return snapshots[index].floorEntry(snapId).getValue();
+        }
+    }
 }
