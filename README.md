@@ -342,6 +342,23 @@ A structured collection of 5 classic Game Theory, Minimax DP, Bitmask Negamax, a
 
 ---
 
+## Data Structure Design & Versioning Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Object-Oriented Data Structure Design, `O(1)` Caching, and Time-Versioned Storage problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **SystemDesign P1** | [460. LFU Cache](https://leetcode.com/problems/lfu-cache/) | [`SystemDesign_P1_LFUCache/SystemDesign_P1_LFUCache.java`](./SystemDesign_P1_LFUCache/SystemDesign_P1_LFUCache.java) | Doubly-Linked Buckets, `LinkedHashSet` |
+| **SystemDesign P2** | [381. RandomizedCollection](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) | [`SystemDesign_P2_RandomizedCollection/SystemDesign_P2_RandomizedCollection.java`](./SystemDesign_P2_RandomizedCollection/SystemDesign_P2_RandomizedCollection.java) | Swap-Last + Index Set, Unique Set |
+| **SystemDesign P3** | [981. Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | [`SystemDesign_P3_TimeBasedKeyValueStore/SystemDesign_P3_TimeBasedKeyValueStore.java`](./SystemDesign_P3_TimeBasedKeyValueStore/SystemDesign_P3_TimeBasedKeyValueStore.java) | Append List + Binary Search, `TreeMap` |
+| **SystemDesign P4** | [1146. Snapshot Array](https://leetcode.com/problems/snapshot-array/) | [`SystemDesign_P4_SnapshotArray/SystemDesign_P4_SnapshotArray.java`](./SystemDesign_P4_SnapshotArray/SystemDesign_P4_SnapshotArray.java) | Coalesced Version List, `TreeMap` History |
+| **SystemDesign P5** | [2034. Stock Price Fluctuation](https://leetcode.com/problems/stock-price-fluctuation/) | [`SystemDesign_P5_StockPriceFluctuation/SystemDesign_P5_StockPriceFluctuation.java`](./SystemDesign_P5_StockPriceFluctuation/SystemDesign_P5_StockPriceFluctuation.java) | Lazy Dual Heaps, Eager `TreeMap` |
+
+- **Combined Master Java File:** [`SystemDesign_Solutions.java`](./SystemDesign_Solutions.java)
+- **Full Documentation & Guide:** [`SystemDesign_Collection.md`](./SystemDesign_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
