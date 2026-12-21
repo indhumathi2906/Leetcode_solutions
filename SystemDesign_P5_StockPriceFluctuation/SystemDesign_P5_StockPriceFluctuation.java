@@ -104,4 +104,20 @@ public class SystemDesign_P5_StockPriceFluctuation {
     public int activeTimestampsCount() {
         return timestampToPrice.size();
     }
+
+    public static void main(String[] args) {
+        SystemDesign_P5_StockPriceFluctuation stock = new SystemDesign_P5_StockPriceFluctuation();
+        TreeMapStockTracker treeStock = new TreeMapStockTracker();
+        stock.update(1, 10);
+        stock.update(2, 5);
+        treeStock.update(1, 10);
+        treeStock.update(2, 5);
+        System.out.println("current=" + stock.current() + ", max=" + stock.maximum());
+        stock.update(1, 3);
+        treeStock.update(1, 3);
+        System.out.println("Corrected max (Heap/TreeMap): "
+                + stock.maximum() + " / " + treeStock.maximum());
+        System.out.println("min=" + stock.minimum() + ", spread=" + stock.priceSpread()
+                + ", timestamps=" + stock.activeTimestampsCount());
+    }
 }
