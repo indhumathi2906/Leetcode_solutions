@@ -81,4 +81,12 @@ public class SystemDesign_P2_RandomizedCollection {
             return list.get(rand.nextInt(list.size()));
         }
     }
+
+    /**
+     * Helper: Return multiplicity count of `val` currently stored in the collection.
+     */
+    public int countOf(int val) {
+        Set<Integer> indices = indexMap.get(val);
+        return indices == null ? 0 : indices.size();
+    }
 }
