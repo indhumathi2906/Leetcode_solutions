@@ -89,4 +89,15 @@ public class SystemDesign_P2_RandomizedCollection {
         Set<Integer> indices = indexMap.get(val);
         return indices == null ? 0 : indices.size();
     }
+
+    /**
+     * Helper: Verify invariant consistency between `values` list and `indexMap`.
+     */
+    public boolean verifyIndexIntegrity() {
+        for (int i = 0; i < values.size(); i++) {
+            Set<Integer> idxs = indexMap.get(values.get(i));
+            if (idxs == null || !idxs.contains(i)) return false;
+        }
+        return true;
+    }
 }
