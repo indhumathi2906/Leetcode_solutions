@@ -10,24 +10,50 @@ public class SystemDesign_P5_StockPriceFluctuation {
 
     private int latestTimestamp = 0;
     private final Map<Integer, Integer> timestampToPrice = new HashMap<>();
+    private final PriorityQueue<int[]> maxHeap =
+            new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));
+    private final PriorityQueue<int[]> minHeap =
+            new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
 
     public SystemDesign_P5_StockPriceFluctuation() {
     }
 
+    /**
+     * Approach 1: HashMap + Dual Lazy-Deletion Heaps.
+     * Evicts stale {price, timestamp} heap entries lazily upon maximum()/minimum() queries.
+     * Time: update O(log N), current O(1), max/min amortized O(log N).
+     */
     public void update(int timestamp, int price) {
         latestTimestamp = Math.max(latestTimestamp, timestamp);
         timestampToPrice.put(timestamp, price);
+        int[] record = new int[]{price, timestamp};
+        maxHeap.offer(record);
+        minHeap.offer(record);
     }
 
     public int current() {
-        return timestampToPrice.getOrDefault(latestTimestamp, 0);
+        return timestampToPrice.get(latestTimestamp);
     }
 
     public int maximum() {
-        return 0;
+        while (!maxHeap.isEmpty()) {
+            int[] top = maxHeap.peek();
+            if (timestampToPrice.get(top[1]) == top[0]) {
+                return top[0];
+            }
+            maxHeap.poll();
+        }
+        return -1;
     }
 
     public int minimum() {
-        return 0;
+        while (!minHeap.isEmpty()) {
+            int[] top = minHeap.peek();
+            if (timestampToPrice.get(top[1]) == top[0]) {
+                return top[0];
+            }
+            minHeap.poll();
+        }
+        return -1;
     }
 }
