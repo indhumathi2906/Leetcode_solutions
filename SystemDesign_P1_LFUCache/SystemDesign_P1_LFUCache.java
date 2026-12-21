@@ -165,4 +165,19 @@ public class SystemDesign_P1_LFUCache {
     public int size() {
         return keyToNode.size();
     }
+
+    public static void main(String[] args) {
+        SystemDesign_P1_LFUCache lfu = new SystemDesign_P1_LFUCache(2);
+        LinkedSetLFUCache setLfu = new LinkedSetLFUCache(2);
+        lfu.put(1, 1);
+        lfu.put(2, 2);
+        setLfu.put(1, 1);
+        setLfu.put(2, 2);
+        System.out.println("get(1): " + lfu.get(1) + " / " + setLfu.get(1));
+        lfu.put(3, 3);
+        setLfu.put(3, 3);
+        System.out.println("get(2) evicted: " + lfu.get(2) + " / " + setLfu.get(2));
+        System.out.println("get(3): " + lfu.get(3) + " | minFreq=" + lfu.currentMinFrequency()
+                + ", size=" + lfu.size());
+    }
 }
