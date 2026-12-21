@@ -96,4 +96,19 @@ public class SystemDesign_P3_TimeBasedKeyValueStore {
         for (List<Entry> list : store.values()) sum += list.size();
         return sum;
     }
+
+    public static void main(String[] args) {
+        SystemDesign_P3_TimeBasedKeyValueStore timeMap =
+                new SystemDesign_P3_TimeBasedKeyValueStore();
+        OutOfOrderTimeMap treeTimeMap = new OutOfOrderTimeMap();
+        timeMap.set("foo", "bar", 1);
+        treeTimeMap.set("foo", "bar", 1);
+        System.out.println("get(foo, 1): " + timeMap.get("foo", 1));
+        System.out.println("get(foo, 3): " + timeMap.get("foo", 3)
+                + " / " + treeTimeMap.get("foo", 3));
+        timeMap.set("foo", "bar2", 4);
+        System.out.println("get(foo, 4): " + timeMap.get("foo", 4));
+        System.out.println("Range [1, 4]: " + timeMap.getRange("foo", 1, 4)
+                + ", versions=" + timeMap.totalVersions());
+    }
 }
