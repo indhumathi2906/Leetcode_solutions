@@ -151,4 +151,11 @@ public class SystemDesign_P1_LFUCache {
             buckets.computeIfAbsent(1, k -> new LinkedHashSet<>()).add(key);
         }
     }
+
+    /**
+     * Helper: Return current minimum frequency present in the cache.
+     */
+    public int currentMinFrequency() {
+        return keyToNode.isEmpty() ? 0 : minFreq;
+    }
 }
