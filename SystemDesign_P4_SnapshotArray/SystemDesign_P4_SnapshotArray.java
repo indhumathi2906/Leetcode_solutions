@@ -104,4 +104,21 @@ public class SystemDesign_P4_SnapshotArray {
         for (List<int[]> list : history) count += list.size();
         return count;
     }
+
+    public static void main(String[] args) {
+        SystemDesign_P4_SnapshotArray snapArr = new SystemDesign_P4_SnapshotArray(3);
+        TreeMapSnapshotArray treeSnap = new TreeMapSnapshotArray(3);
+        snapArr.set(0, 5);
+        treeSnap.set(0, 5);
+        int s0 = snapArr.snap();
+        treeSnap.snap();
+        snapArr.set(0, 6);
+        snapArr.set(2, 9);
+        System.out.println("get(0, snap 0): " + snapArr.get(0, s0)
+                + " / " + treeSnap.get(0, s0));
+        int s1 = snapArr.snap();
+        System.out.println("Snap 1 Full View: "
+                + Arrays.toString(snapArr.materializeSnapshot(s1))
+                + ", Nodes=" + snapArr.totalVersionNodes());
+    }
 }
