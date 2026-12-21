@@ -8,9 +8,15 @@ import java.util.*;
  */
 public class SystemDesign_P4_SnapshotArray {
 
+    // Each element stores monotonic {snapId, value} mutation pairs
     private final List<int[]>[] history;
     private int currentSnapId = 0;
 
+    /**
+     * Approach 1: Per-Index Append-Only Version History + Binary Search.
+     * In-place overwrites repeated sets within the same snap epoch.
+     * Time: set O(1), snap O(1), get O(log S). Space: O(length + sets).
+     */
     @SuppressWarnings("unchecked")
     public SystemDesign_P4_SnapshotArray(int length) {
         this.history = new List[length];
@@ -21,6 +27,13 @@ public class SystemDesign_P4_SnapshotArray {
     }
 
     public void set(int index, int val) {
+        List<int[]> versions = history[index];
+        int[] latest = versions.get(versions.size() - 1);
+        if (latest[0] == currentSnapId) {
+            latest[1] = val;
+        } else {
+            versions.add(new int[]{currentSnapId, val});
+        }
     }
 
     public int snap() {
@@ -28,6 +41,17 @@ public class SystemDesign_P4_SnapshotArray {
     }
 
     public int get(int index, int snapId) {
-        return 0;
+        List<int[]> versions = history[index];
+        int lo = 0;
+        int hi = versions.size() - 1;
+        while (lo < hi) {
+            int mid = lo + (hi - lo + 1) / 2;
+            if (versions.get(mid)[0] <= snapId) {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        return versions.get(lo)[1];
     }
 }
