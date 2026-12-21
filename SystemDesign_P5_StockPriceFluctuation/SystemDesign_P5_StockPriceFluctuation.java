@@ -89,4 +89,12 @@ public class SystemDesign_P5_StockPriceFluctuation {
             return priceFreq.firstKey();
         }
     }
+
+    /**
+     * Helper: Compute current max - min price volatility spread.
+     */
+    public int priceSpread() {
+        if (timestampToPrice.isEmpty()) return 0;
+        return maximum() - minimum();
+    }
 }
