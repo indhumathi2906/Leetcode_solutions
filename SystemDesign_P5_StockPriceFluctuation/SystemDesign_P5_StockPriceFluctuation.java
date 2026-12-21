@@ -97,4 +97,11 @@ public class SystemDesign_P5_StockPriceFluctuation {
         if (timestampToPrice.isEmpty()) return 0;
         return maximum() - minimum();
     }
+
+    /**
+     * Helper: Count total active unique timestamps tracked in the feed.
+     */
+    public int activeTimestampsCount() {
+        return timestampToPrice.size();
+    }
 }
