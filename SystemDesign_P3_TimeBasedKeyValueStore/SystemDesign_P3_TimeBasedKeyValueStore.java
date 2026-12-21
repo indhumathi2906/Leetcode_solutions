@@ -41,6 +41,7 @@ public class SystemDesign_P3_TimeBasedKeyValueStore {
         int lo = 0;
         int hi = entries.size() - 1;
         while (lo < hi) {
+            // Upper-bias midpoint converges to rightmost entry <= timestamp
             int mid = lo + (hi - lo + 1) / 2;
             if (entries.get(mid).timestamp <= timestamp) {
                 lo = mid;
