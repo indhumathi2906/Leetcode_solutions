@@ -49,4 +49,23 @@ public class SystemDesign_P3_TimeBasedKeyValueStore {
         }
         return entries.get(lo).value;
     }
+
+    /**
+     * Approach 2: TreeMap Version Store Supporting Out-of-Order Timestamp Writes.
+     * O(log N) set and O(log N) floorEntry lookup.
+     */
+    public static class OutOfOrderTimeMap {
+        private final Map<String, TreeMap<Integer, String>> map = new HashMap<>();
+
+        public void set(String key, String value, int timestamp) {
+            map.computeIfAbsent(key, k -> new TreeMap<>()).put(timestamp, value);
+        }
+
+        public String get(String key, int timestamp) {
+            TreeMap<Integer, String> timeline = map.get(key);
+            if (timeline == null) return "";
+            Map.Entry<Integer, String> entry = timeline.floorEntry(timestamp);
+            return entry == null ? "" : entry.getValue();
+        }
+    }
 }
