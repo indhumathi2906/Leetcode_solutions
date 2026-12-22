@@ -96,4 +96,17 @@ public class AdvGraph_P2_ReconstructItinerary {
                 && "JFK".equals(route.get(0))
                 && "JFK".equals(route.get(route.size() - 1));
     }
+
+    public static void main(String[] args) {
+        AdvGraph_P2_ReconstructItinerary solver = new AdvGraph_P2_ReconstructItinerary();
+        List<List<String>> tickets = Arrays.asList(
+            Arrays.asList("JFK", "SFO"), Arrays.asList("JFK", "ATL"),
+            Arrays.asList("SFO", "ATL"), Arrays.asList("ATL", "JFK"),
+            Arrays.asList("ATL", "SFO")
+        );
+        System.out.println("Recursive Hierholzer: " + solver.findItinerary(tickets));
+        System.out.println("Iterative Hierholzer: " + solver.findItineraryIterative(tickets));
+        System.out.println("Fast Reverse-Sort: " + solver.findItineraryFastSort(tickets));
+        System.out.println("Closes Eulerian Circuit: " + solver.isEulerianCircuit(tickets));
+    }
 }
