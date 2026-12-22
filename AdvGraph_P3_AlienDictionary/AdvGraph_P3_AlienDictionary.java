@@ -38,6 +38,7 @@ public class AdvGraph_P3_AlienDictionary {
                 char c1 = w1.charAt(j);
                 char c2 = w2.charAt(j);
                 if (c1 != c2) {
+                    // Guard with Set.add so duplicate constraints between pairs do not inflate inDegree
                     if (adj.get(c1).add(c2)) {
                         inDegree.put(c2, inDegree.get(c2) + 1);
                     }
