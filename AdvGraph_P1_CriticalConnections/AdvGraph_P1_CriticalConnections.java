@@ -63,4 +63,54 @@ public class AdvGraph_P1_CriticalConnections {
             }
         }
     }
+
+    /**
+     * Approach 2: Cycle-Edge Elimination DFS Variant.
+     * Tracks DFS tree depth rank[u]; any edge closed in a cycle is discarded, leaving bridges.
+     */
+    public List<List<Integer>> criticalConnectionsRank(
+            int n, List<List<Integer>> connections) {
+        List<List<Integer>> adj = buildGraph(n, connections);
+        Set<Long> activeEdges = new HashSet<>();
+        for (List<Integer> e : connections) {
+            int u = Math.min(e.get(0), e.get(1));
+            int v = Math.max(e.get(0), e.get(1));
+            activeEdges.add((((long) u) << 32) | (v & 0xffffffffL));
+        }
+
+        int[] rank = new int[n];
+        Arrays.fill(rank, -2);
+        dfsRank(0, 0, adj, rank, activeEdges, n);
+
+        List<List<Integer>> res = new ArrayList<>();
+        for (long key : activeEdges) {
+            res.add(Arrays.asList((int) (key >> 32), (int) key));
+        }
+        return res;
+    }
+
+    private int dfsRank(
+            int node,
+            int depth,
+            List<List<Integer>> adj,
+            int[] rank,
+            Set<Long> activeEdges,
+            int n) {
+        if (rank[node] >= 0) return rank[node];
+        rank[node] = depth;
+        int minBackDepth = n;
+
+        for (int nei : adj.get(node)) {
+            if (rank[nei] == depth - 1) continue;
+            int minFound = dfsRank(nei, depth + 1, adj, rank, activeEdges, n);
+            if (minFound <= depth) {
+                int u = Math.min(node, nei);
+                int v = Math.max(node, nei);
+                activeEdges.remove((((long) u) << 32) | (v & 0xffffffffL));
+            }
+            minBackDepth = Math.min(minBackDepth, minFound);
+        }
+        rank[node] = n;
+        return minBackDepth;
+    }
 }
