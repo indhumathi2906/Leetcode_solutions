@@ -148,4 +148,15 @@ public class AdvGraph_P4_WordLadder {
         }
         return ladder;
     }
+
+    /**
+     * Helper: Count single-character differences between two equal-length words.
+     */
+    public int hammingDistance(String a, String b) {
+        int diff = 0;
+        for (int i = 0; i < a.length(); i++) {
+            if (a.charAt(i) != b.charAt(i)) diff++;
+        }
+        return diff;
+    }
 }
