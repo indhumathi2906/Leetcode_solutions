@@ -29,6 +29,7 @@ public class AdvGraph_P3_AlienDictionary {
         for (int i = 0; i < words.length - 1; i++) {
             String w1 = words[i];
             String w2 = words[i + 1];
+            // Shorter prefix must always precede longer word in lexicographical dictionaries
             if (w1.length() > w2.length() && w1.startsWith(w2)) {
                 return "";
             }
