@@ -103,4 +103,49 @@ public class AdvGraph_P4_WordLadder {
         }
         return 0;
     }
+
+    /**
+     * Approach 3: Shortest Transformation Path Reconstruction via BFS Parent Map.
+     */
+    public List<String> findOneShortestLadder(
+            String beginWord, String endWord, List<String> wordList) {
+        Set<String> dict = new HashSet<>(wordList);
+        if (!dict.contains(endWord)) return Collections.emptyList();
+
+        Map<String, String> parent = new HashMap<>();
+        Deque<String> q = new ArrayDeque<>();
+        q.offer(beginWord);
+        dict.remove(beginWord);
+
+        boolean found = false;
+        while (!q.isEmpty() && !found) {
+            String cur = q.poll();
+            char[] arr = cur.toCharArray();
+            for (int i = 0; i < arr.length; i++) {
+                char orig = arr[i];
+                for (char c = 'a'; c <= 'z'; c++) {
+                    if (c == orig) continue;
+                    arr[i] = c;
+                    String nxt = new String(arr);
+                    if (dict.remove(nxt)) {
+                        parent.put(nxt, cur);
+                        if (nxt.equals(endWord)) {
+                            found = true;
+                            break;
+                        }
+                        q.offer(nxt);
+                    }
+                }
+                arr[i] = orig;
+                if (found) break;
+            }
+        }
+        if (!found) return Collections.emptyList();
+
+        LinkedList<String> ladder = new LinkedList<>();
+        for (String cur = endWord; cur != null; cur = parent.get(cur)) {
+            ladder.addFirst(cur);
+        }
+        return ladder;
+    }
 }
