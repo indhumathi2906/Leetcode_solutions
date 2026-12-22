@@ -72,6 +72,7 @@ public class AdvGraph_P2_ReconstructItinerary {
             adj.computeIfAbsent(t.get(0), k -> new ArrayList<>()).add(t.get(1));
         }
         for (List<String> dests : adj.values()) {
+            // Reverse sorting lets O(1) tail removal pop the lexicographically smallest destination
             dests.sort(Comparator.reverseOrder());
         }
         LinkedList<String> route = new LinkedList<>();
