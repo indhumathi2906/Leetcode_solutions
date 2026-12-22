@@ -91,4 +91,77 @@ public class AdvGraph_Solutions {
         }
         return sb.length() == inDeg.size() ? sb.toString() : "";
     }
+
+    // 4. LC 127: Word Ladder (Bidirectional BFS)
+    public static int ladderLength(String beginWord, String endWord, List<String> wordList) {
+        Set<String> dict = new HashSet<>(wordList);
+        if (!dict.contains(endWord)) return 0;
+        Set<String> a = new HashSet<>(Collections.singletonList(beginWord));
+        Set<String> b = new HashSet<>(Collections.singletonList(endWord));
+        dict.remove(beginWord);
+        dict.remove(endWord);
+        int len = 2;
+        while (!a.isEmpty() && !b.isEmpty()) {
+            if (a.size() > b.size()) {
+                Set<String> tmp = a;
+                a = b;
+                b = tmp;
+            }
+            Set<String> nxtSet = new HashSet<>();
+            for (String w : a) {
+                char[] arr = w.toCharArray();
+                for (int i = 0; i < arr.length; i++) {
+                    char orig = arr[i];
+                    for (char c = 'a'; c <= 'z'; c++) {
+                        arr[i] = c;
+                        String cand = new String(arr);
+                        if (b.contains(cand)) return len;
+                        if (dict.remove(cand)) nxtSet.add(cand);
+                    }
+                    arr[i] = orig;
+                }
+            }
+            a = nxtSet;
+            len++;
+        }
+        return 0;
+    }
+
+    // 5. LC 1293: Shortest Path in a Grid with Obstacles Elimination
+    public static int shortestPath(int[][] grid, int k) {
+        int m = grid.length, n = grid[0].length;
+        if (m == 1 && n == 1) return 0;
+        if (k >= m + n - 3) return m + n - 2;
+        int[][] maxRem = new int[m][n];
+        for (int[] row : maxRem) Arrays.fill(row, -1);
+        maxRem[0][0] = k - grid[0][0];
+        Deque<int[]> q = new ArrayDeque<>();
+        q.offer(new int[]{0, 0, maxRem[0][0]});
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int steps = 1; !q.isEmpty(); steps++) {
+            for (int sz = q.size(); sz > 0; sz--) {
+                int[] cur = q.poll();
+                for (int[] d : dirs) {
+                    int nr = cur[0] + d[0], nc = cur[1] + d[1];
+                    if (nr < 0 || nr >= m || nc < 0 || nc >= n) continue;
+                    int nk = cur[2] - grid[nr][nc];
+                    if (nk <= maxRem[nr][nc]) continue;
+                    if (nr == m - 1 && nc == n - 1) return steps;
+                    maxRem[nr][nc] = nk;
+                    q.offer(new int[]{nr, nc, nk});
+                }
+            }
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Bridges: " + criticalConnections(4, Arrays.asList(
+                Arrays.asList(0, 1), Arrays.asList(1, 2), Arrays.asList(2, 0), Arrays.asList(1, 3))));
+        System.out.println("Alien Dict: " + alienOrder(new String[]{"wrt", "wrf", "er", "ett", "rftt"}));
+        System.out.println("Word Ladder: " + ladderLength("hit", "cog",
+                Arrays.asList("hot", "dot", "dog", "lot", "log", "cog")));
+        System.out.println("Obstacle Grid Path: " + shortestPath(
+                new int[][]{{0, 0, 0}, {1, 1, 0}, {0, 0, 0}}, 1));
+    }
 }
