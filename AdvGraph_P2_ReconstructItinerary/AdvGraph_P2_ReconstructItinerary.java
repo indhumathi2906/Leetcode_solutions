@@ -61,4 +61,29 @@ public class AdvGraph_P2_ReconstructItinerary {
         }
         return route;
     }
+
+    /**
+     * Approach 3: Sorted-List + Reverse-Order Pop (O(1) Tail Removal Without Heap Overhead).
+     */
+    public List<String> findItineraryFastSort(List<List<String>> tickets) {
+        Map<String, List<String>> adj = new HashMap<>();
+        for (List<String> t : tickets) {
+            adj.computeIfAbsent(t.get(0), k -> new ArrayList<>()).add(t.get(1));
+        }
+        for (List<String> dests : adj.values()) {
+            dests.sort(Comparator.reverseOrder());
+        }
+        LinkedList<String> route = new LinkedList<>();
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push("JFK");
+        while (!stack.isEmpty()) {
+            List<String> list = adj.get(stack.peek());
+            if (list != null && !list.isEmpty()) {
+                stack.push(list.remove(list.size() - 1));
+            } else {
+                route.addFirst(stack.pop());
+            }
+        }
+        return route;
+    }
 }
