@@ -112,4 +112,49 @@ public class AdvGraph_P3_AlienDictionary {
         }
         return sb.length() == uniqueCount ? sb.toString() : "";
     }
+
+    /**
+     * Approach 3: 3-Color DFS Topological Post-Order Cycle Detection (0=unvisited, 1=visiting, 2=done).
+     */
+    public String alienOrderDFS(String[] words) {
+        Map<Character, List<Character>> adj = new HashMap<>();
+        for (String w : words) {
+            for (char c : w.toCharArray()) adj.putIfAbsent(c, new ArrayList<>());
+        }
+        for (int i = 0; i < words.length - 1; i++) {
+            String a = words[i], b = words[i + 1];
+            if (a.length() > b.length() && a.startsWith(b)) return "";
+            for (int j = 0; j < Math.min(a.length(), b.length()); j++) {
+                if (a.charAt(j) != b.charAt(j)) {
+                    adj.get(a.charAt(j)).add(b.charAt(j));
+                    break;
+                }
+            }
+        }
+
+        Map<Character, Integer> state = new HashMap<>();
+        StringBuilder revOrder = new StringBuilder();
+        for (char c : adj.keySet()) {
+            if (state.getOrDefault(c, 0) == 0 && !dfsTopo(c, adj, state, revOrder)) {
+                return "";
+            }
+        }
+        return revOrder.reverse().toString();
+    }
+
+    private boolean dfsTopo(
+            char u,
+            Map<Character, List<Character>> adj,
+            Map<Character, Integer> state,
+            StringBuilder revOrder) {
+        state.put(u, 1);
+        for (char v : adj.get(u)) {
+            int st = state.getOrDefault(v, 0);
+            if (st == 1) return false;
+            if (st == 0 && !dfsTopo(v, adj, state, revOrder)) return false;
+        }
+        state.put(u, 2);
+        revOrder.append(u);
+        return true;
+    }
 }
