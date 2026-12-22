@@ -17,8 +17,26 @@ public class AdvGraph_P2_ReconstructItinerary {
         return adj;
     }
 
+    /**
+     * Approach 1: Recursive Hierholzer's Algorithm (Post-Order Reverse Construction).
+     * Consumes smallest outgoing flights greedily and prepends dead-end nodes in post-order.
+     * Time Complexity: O(E log E), Space Complexity: O(E).
+     */
     public List<String> findItinerary(List<List<String>> tickets) {
         if (tickets == null || tickets.isEmpty()) return Collections.singletonList("JFK");
-        return new ArrayList<>();
+        Map<String, PriorityQueue<String>> adj = buildSortedGraph(tickets);
+        LinkedList<String> route = new LinkedList<>();
+        dfsHierholzer("JFK", adj, route);
+        return route;
+    }
+
+    private void dfsHierholzer(
+            String airport, Map<String, PriorityQueue<String>> adj, LinkedList<String> route) {
+        PriorityQueue<String> dests = adj.get(airport);
+        while (dests != null && !dests.isEmpty()) {
+            String next = dests.poll();
+            dfsHierholzer(next, adj, route);
+        }
+        route.addFirst(airport);
     }
 }
