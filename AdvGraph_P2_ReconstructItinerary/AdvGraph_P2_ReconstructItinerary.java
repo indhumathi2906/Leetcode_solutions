@@ -37,6 +37,7 @@ public class AdvGraph_P2_ReconstructItinerary {
             String next = dests.poll();
             dfsHierholzer(next, adj, route);
         }
+        // Dead-end node has exhausted all outgoing tickets, so it belongs at the tail of the Eulerian path
         route.addFirst(airport);
     }
 
