@@ -55,6 +55,7 @@ public class AdvGraph_P1_CriticalConnections {
             if (disc[v] == -1) {
                 dfsTarjan(v, u, adj, disc, low, timer, bridges);
                 low[u] = Math.min(low[u], low[v]);
+                // Strict inequality (low[v] > disc[u]) means subtree at v has no back-edge reaching u or above
                 if (low[v] > disc[u]) {
                     bridges.add(Arrays.asList(u, v));
                 }
