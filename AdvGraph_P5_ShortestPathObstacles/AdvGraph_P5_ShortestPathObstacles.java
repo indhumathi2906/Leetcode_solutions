@@ -44,6 +44,7 @@ public class AdvGraph_P5_ShortestPathObstacles {
                     int nr = r + d[0], nc = c + d[1];
                     if (nr < 0 || nr >= m || nc < 0 || nc >= n) continue;
                     int nextK = remK - grid[nr][nc];
+                    // Revisit a cell only if arriving with strictly more remaining eliminations than prior visits
                     if (nextK < 0 || nextK <= maxRemK[nr][nc]) continue;
                     if (nr == m - 1 && nc == n - 1) return steps;
                     maxRemK[nr][nc] = nextK;
