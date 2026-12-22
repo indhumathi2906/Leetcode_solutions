@@ -21,6 +21,7 @@ public class AdvGraph_P5_ShortestPathObstacles {
         if (grid == null || grid.length == 0 || grid[0].length == 0) return -1;
         int m = grid.length, n = grid[0].length;
         if (m == 1 && n == 1) return 0;
+        // Straight Manhattan border path has m + n - 3 interior cells; clearing all achieves optimal steps
         if (k >= m + n - 3) return m + n - 2;
 
         int[][] maxRemK = new int[m][n];
