@@ -122,4 +122,11 @@ public class AdvGraph_P5_ShortestPathObstacles {
         }
         return -1;
     }
+
+    /**
+     * Helper: Determine if target is reachable with zero obstacle removals.
+     */
+    public boolean canReachWithoutEliminations(int[][] grid) {
+        return shortestPath(grid, 0) != -1;
+    }
 }
