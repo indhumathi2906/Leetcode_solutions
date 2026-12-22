@@ -52,4 +52,43 @@ public class AdvGraph_P5_ShortestPathObstacles {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: A* Heuristic Search Ordered by (steps + Manhattan Distance to Goal).
+     * Often reaches the bottom-right corner far faster than level-order BFS on large open grids.
+     */
+    public int shortestPathAStar(int[][] grid, int k) {
+        int m = grid.length, n = grid[0].length;
+        if (m == 1 && n == 1) return 0;
+        if (k >= m + n - 3) return m + n - 2;
+
+        int[][] bestRemK = new int[m][n];
+        for (int[] row : bestRemK) Arrays.fill(row, -1);
+
+        // {fScore, steps, r, c, remK}
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        int initK = k - grid[0][0];
+        if (initK < 0) return -1;
+        bestRemK[0][0] = initK;
+        pq.offer(new int[]{m + n - 2, 0, 0, 0, initK});
+
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            int steps = cur[1], r = cur[2], c = cur[3], remK = cur[4];
+            if (r == m - 1 && c == n - 1) return steps;
+            if (remK < bestRemK[r][c]) continue;
+
+            for (int[] d : DIRS) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr < 0 || nr >= m || nc < 0 || nc >= n) continue;
+                int nextK = remK - grid[nr][nc];
+                if (nextK >= 0 && nextK > bestRemK[nr][nc]) {
+                    bestRemK[nr][nc] = nextK;
+                    int heuristic = (m - 1 - nr) + (n - 1 - nc);
+                    pq.offer(new int[]{steps + 1 + heuristic, steps + 1, nr, nc, nextK});
+                }
+            }
+        }
+        return -1;
+    }
 }
