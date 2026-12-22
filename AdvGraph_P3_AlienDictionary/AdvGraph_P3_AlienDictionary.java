@@ -62,4 +62,54 @@ public class AdvGraph_P3_AlienDictionary {
         }
         return order.length() == inDegree.size() ? order.toString() : "";
     }
+
+    /**
+     * Approach 2: Lexicographically Smallest Topological Order Using a Min-Heap.
+     */
+    public String alienOrderLexicographical(String[] words) {
+        if (words == null || words.length == 0) return "";
+        Map<Character, List<Character>> adj = new HashMap<>();
+        int[] inDeg = new int[26];
+        boolean[] present = new boolean[26];
+        int uniqueCount = 0;
+
+        for (String w : words) {
+            for (int i = 0; i < w.length(); i++) {
+                int idx = w.charAt(i) - 'a';
+                if (!present[idx]) {
+                    present[idx] = true;
+                    uniqueCount++;
+                    adj.put(w.charAt(i), new ArrayList<>());
+                }
+            }
+        }
+
+        for (int i = 0; i < words.length - 1; i++) {
+            String a = words[i], b = words[i + 1];
+            if (a.length() > b.length() && a.startsWith(b)) return "";
+            int len = Math.min(a.length(), b.length());
+            for (int j = 0; j < len; j++) {
+                if (a.charAt(j) != b.charAt(j)) {
+                    adj.get(a.charAt(j)).add(b.charAt(j));
+                    inDeg[b.charAt(j) - 'a']++;
+                    break;
+                }
+            }
+        }
+
+        PriorityQueue<Character> pq = new PriorityQueue<>();
+        for (int i = 0; i < 26; i++) {
+            if (present[i] && inDeg[i] == 0) pq.offer((char) ('a' + i));
+        }
+
+        StringBuilder sb = new StringBuilder();
+        while (!pq.isEmpty()) {
+            char cur = pq.poll();
+            sb.append(cur);
+            for (char nxt : adj.get(cur)) {
+                if (--inDeg[nxt - 'a'] == 0) pq.offer(nxt);
+            }
+        }
+        return sb.length() == uniqueCount ? sb.toString() : "";
+    }
 }
