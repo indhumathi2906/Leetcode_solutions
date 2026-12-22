@@ -157,4 +157,28 @@ public class AdvGraph_P3_AlienDictionary {
         revOrder.append(u);
         return true;
     }
+
+    /**
+     * Helper: Verify whether a candidate alphabet string strictly orders all adjacent word pairs.
+     */
+    public boolean verifiesWordOrder(String[] words, String alphabet) {
+        if (alphabet.isEmpty()) return false;
+        int[] rank = new int[26];
+        Arrays.fill(rank, -1);
+        for (int i = 0; i < alphabet.length(); i++) rank[alphabet.charAt(i) - 'a'] = i;
+
+        for (int i = 0; i < words.length - 1; i++) {
+            String a = words[i], b = words[i + 1];
+            boolean diffFound = false;
+            for (int j = 0; j < Math.min(a.length(), b.length()); j++) {
+                if (a.charAt(j) != b.charAt(j)) {
+                    if (rank[a.charAt(j) - 'a'] > rank[b.charAt(j) - 'a']) return false;
+                    diffFound = true;
+                    break;
+                }
+            }
+            if (!diffFound && a.length() > b.length()) return false;
+        }
+        return true;
+    }
 }
