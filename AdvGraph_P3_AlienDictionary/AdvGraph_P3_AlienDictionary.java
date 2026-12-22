@@ -181,4 +181,17 @@ public class AdvGraph_P3_AlienDictionary {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        AdvGraph_P3_AlienDictionary solver = new AdvGraph_P3_AlienDictionary();
+        String[] words = {"wrt", "wrf", "er", "ett", "rftt"};
+        String[] invalid = {"abc", "ab"};
+        String kahn = solver.alienOrder(words);
+        System.out.println("Kahn BFS Order: " + kahn + ", valid="
+                + solver.verifiesWordOrder(words, kahn));
+        System.out.println("Lexicographical PQ Order: "
+                + solver.alienOrderLexicographical(words));
+        System.out.println("3-Color DFS Order: " + solver.alienOrderDFS(words));
+        System.out.println("Prefix Contradiction ['abc','ab']: '" + solver.alienOrder(invalid) + "'");
+    }
 }
