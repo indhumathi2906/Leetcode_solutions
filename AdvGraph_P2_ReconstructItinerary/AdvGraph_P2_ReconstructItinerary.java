@@ -39,4 +39,26 @@ public class AdvGraph_P2_ReconstructItinerary {
         }
         route.addFirst(airport);
     }
+
+    /**
+     * Approach 2: Iterative Explicit Stack Hierholzer Algorithm (Zero Recursion Risk).
+     * Time Complexity: O(E log E), Space Complexity: O(E).
+     */
+    public List<String> findItineraryIterative(List<List<String>> tickets) {
+        if (tickets == null || tickets.isEmpty()) return Collections.singletonList("JFK");
+        Map<String, PriorityQueue<String>> adj = buildSortedGraph(tickets);
+        LinkedList<String> route = new LinkedList<>();
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push("JFK");
+
+        while (!stack.isEmpty()) {
+            PriorityQueue<String> nexts = adj.get(stack.peek());
+            if (nexts != null && !nexts.isEmpty()) {
+                stack.push(nexts.poll());
+            } else {
+                route.addFirst(stack.pop());
+            }
+        }
+        return route;
+    }
 }
