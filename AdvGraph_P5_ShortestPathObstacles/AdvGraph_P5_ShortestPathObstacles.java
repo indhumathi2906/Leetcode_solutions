@@ -91,4 +91,35 @@ public class AdvGraph_P5_ShortestPathObstacles {
         }
         return -1;
     }
+
+    /**
+     * Approach 3: 0-1 Dijkstra Computing Minimum Obstacle Eliminations When Step Limit Unused.
+     * Useful baseline: returns minimum obstacles that MUST be cleared on ANY valid path.
+     */
+    public int minimumObstaclesToClear(int[][] grid) {
+        int m = grid.length, n = grid[0].length;
+        int[][] minObs = new int[m][n];
+        for (int[] row : minObs) Arrays.fill(row, Integer.MAX_VALUE);
+        minObs[0][0] = grid[0][0];
+
+        Deque<int[]> dq = new ArrayDeque<>();
+        dq.offerFirst(new int[]{0, 0});
+        while (!dq.isEmpty()) {
+            int[] cur = dq.pollFirst();
+            int r = cur[0], c = cur[1];
+            if (r == m - 1 && c == n - 1) return minObs[r][c];
+            for (int[] d : DIRS) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < m && nc >= 0 && nc < n) {
+                    int cost = minObs[r][c] + grid[nr][nc];
+                    if (cost < minObs[nr][nc]) {
+                        minObs[nr][nc] = cost;
+                        if (grid[nr][nc] == 0) dq.offerFirst(new int[]{nr, nc});
+                        else dq.offerLast(new int[]{nr, nc});
+                    }
+                }
+            }
+        }
+        return -1;
+    }
 }
