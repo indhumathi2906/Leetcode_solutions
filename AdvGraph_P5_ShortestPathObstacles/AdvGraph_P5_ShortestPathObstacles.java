@@ -129,4 +129,19 @@ public class AdvGraph_P5_ShortestPathObstacles {
     public boolean canReachWithoutEliminations(int[][] grid) {
         return shortestPath(grid, 0) != -1;
     }
+
+    public static void main(String[] args) {
+        AdvGraph_P5_ShortestPathObstacles solver = new AdvGraph_P5_ShortestPathObstacles();
+        int[][] grid = {
+            {0, 0, 0},
+            {1, 1, 0},
+            {0, 0, 0},
+            {0, 1, 1},
+            {0, 0, 0}
+        };
+        System.out.println("State BFS (k=1): " + solver.shortestPath(grid, 1));
+        System.out.println("A* Heuristic (k=1): " + solver.shortestPathAStar(grid, 1));
+        System.out.println("Min Obstacles (0-1 BFS): " + solver.minimumObstaclesToClear(grid));
+        System.out.println("Reachable with k=0: " + solver.canReachWithoutEliminations(grid));
+    }
 }
