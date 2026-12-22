@@ -10,6 +10,10 @@ import java.util.*;
 public class AdvGraph_P4_WordLadder {
 
     public int ladderLength(String beginWord, String endWord, List<String> wordList) {
+        if (beginWord == null || endWord == null || wordList == null) return 0;
+        Set<String> dict = new HashSet<>(wordList);
+        if (!dict.contains(endWord)) return 0;
+        if (beginWord.equals(endWord)) return 1;
         return 0;
     }
 }
