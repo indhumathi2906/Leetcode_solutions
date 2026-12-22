@@ -29,6 +29,7 @@ public class AdvGraph_P4_WordLadder {
 
         int length = 2;
         while (!beginSet.isEmpty() && !endSet.isEmpty()) {
+            // Expanding the smaller frontier balances search branching from both ends
             if (beginSet.size() > endSet.size()) {
                 Set<String> swap = beginSet;
                 beginSet = endSet;
