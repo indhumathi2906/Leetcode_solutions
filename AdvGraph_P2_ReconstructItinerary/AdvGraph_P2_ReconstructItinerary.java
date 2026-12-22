@@ -86,4 +86,14 @@ public class AdvGraph_P2_ReconstructItinerary {
         }
         return route;
     }
+
+    /**
+     * Helper: Verify whether the Eulerian path closes back into an Eulerian circuit ending at JFK.
+     */
+    public boolean isEulerianCircuit(List<List<String>> tickets) {
+        List<String> route = findItineraryIterative(tickets);
+        return route.size() == tickets.size() + 1
+                && "JFK".equals(route.get(0))
+                && "JFK".equals(route.get(route.size() - 1));
+    }
 }
