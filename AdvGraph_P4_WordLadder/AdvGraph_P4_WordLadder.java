@@ -48,6 +48,7 @@ public class AdvGraph_P4_WordLadder {
                         if (endSet.contains(cand)) {
                             return length;
                         }
+                        // Removing unvisited candidates directly from `dict` acts as an O(1) visited check
                         if (dict.remove(cand)) {
                             nextFrontier.add(cand);
                         }
