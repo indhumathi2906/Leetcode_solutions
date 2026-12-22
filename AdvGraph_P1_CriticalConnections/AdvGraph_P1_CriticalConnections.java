@@ -113,4 +113,47 @@ public class AdvGraph_P1_CriticalConnections {
         rank[node] = n;
         return minBackDepth;
     }
+
+    /**
+     * Approach 3: Find Articulation Points (Cut Vertices) Using Same Tarjan State.
+     */
+    public List<Integer> findArticulationPoints(int n, List<List<Integer>> connections) {
+        List<List<Integer>> adj = buildGraph(n, connections);
+        int[] disc = new int[n];
+        int[] low = new int[n];
+        Arrays.fill(disc, -1);
+        boolean[] isCut = new boolean[n];
+        int[] timer = {0};
+
+        for (int i = 0; i < n; i++) {
+            if (disc[i] == -1) dfsArticulation(i, -1, adj, disc, low, timer, isCut);
+        }
+        List<Integer> cuts = new ArrayList<>();
+        for (int i = 0; i < n; i++) if (isCut[i]) cuts.add(i);
+        return cuts;
+    }
+
+    private void dfsArticulation(
+            int u,
+            int parent,
+            List<List<Integer>> adj,
+            int[] disc,
+            int[] low,
+            int[] timer,
+            boolean[] isCut) {
+        disc[u] = low[u] = timer[0]++;
+        int children = 0;
+        for (int v : adj.get(u)) {
+            if (v == parent) continue;
+            if (disc[v] == -1) {
+                children++;
+                dfsArticulation(v, u, adj, disc, low, timer, isCut);
+                low[u] = Math.min(low[u], low[v]);
+                if (parent != -1 && low[v] >= disc[u]) isCut[u] = true;
+            } else {
+                low[u] = Math.min(low[u], disc[v]);
+            }
+        }
+        if (parent == -1 && children > 1) isCut[u] = true;
+    }
 }
