@@ -59,4 +59,48 @@ public class AdvGraph_P4_WordLadder {
         }
         return 0;
     }
+
+    /**
+     * Approach 2: Standard Single-Source BFS with Wildcard Pattern Buckets ("h*t").
+     * Avoids 26-letter alphabet loop when dictionary is dense and word lengths are small.
+     */
+    public int ladderLengthPatternBuckets(
+            String beginWord, String endWord, List<String> wordList) {
+        Set<String> dict = new HashSet<>(wordList);
+        if (!dict.contains(endWord)) return 0;
+        if (beginWord.equals(endWord)) return 1;
+
+        Map<String, List<String>> buckets = new HashMap<>();
+        int len = beginWord.length();
+        for (String w : wordList) {
+            for (int i = 0; i < len; i++) {
+                String pattern = w.substring(0, i) + "*" + w.substring(i + 1);
+                buckets.computeIfAbsent(pattern, k -> new ArrayList<>()).add(w);
+            }
+        }
+
+        Set<String> visited = new HashSet<>();
+        visited.add(beginWord);
+        Deque<String> queue = new ArrayDeque<>();
+        queue.offer(beginWord);
+
+        int steps = 1;
+        while (!queue.isEmpty()) {
+            int sz = queue.size();
+            for (int k = 0; k < sz; k++) {
+                String cur = queue.poll();
+                if (cur.equals(endWord)) return steps;
+                for (int i = 0; i < len; i++) {
+                    String pattern = cur.substring(0, i) + "*" + cur.substring(i + 1);
+                    for (String nei : buckets.getOrDefault(pattern, Collections.emptyList())) {
+                        if (visited.add(nei)) {
+                            queue.offer(nei);
+                        }
+                    }
+                }
+            }
+            steps++;
+        }
+        return 0;
+    }
 }
