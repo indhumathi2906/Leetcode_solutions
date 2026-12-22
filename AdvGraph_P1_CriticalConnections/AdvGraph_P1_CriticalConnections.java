@@ -60,6 +60,7 @@ public class AdvGraph_P1_CriticalConnections {
                     bridges.add(Arrays.asList(u, v));
                 }
             } else {
+                // Update low-link via ancestor discovery time, never low[v], on back-edges
                 low[u] = Math.min(low[u], disc[v]);
             }
         }
