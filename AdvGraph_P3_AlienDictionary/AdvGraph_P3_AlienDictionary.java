@@ -10,6 +10,7 @@ import java.util.*;
 public class AdvGraph_P3_AlienDictionary {
 
     public String alienOrder(String[] words) {
+        if (words == null || words.length == 0) return "";
         return "";
     }
 }
