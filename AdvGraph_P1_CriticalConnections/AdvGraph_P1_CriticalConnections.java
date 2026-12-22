@@ -163,4 +163,16 @@ public class AdvGraph_P1_CriticalConnections {
     public boolean isBiconnectedEdges(int n, List<List<Integer>> connections) {
         return criticalConnections(n, connections).isEmpty();
     }
+
+    public static void main(String[] args) {
+        AdvGraph_P1_CriticalConnections solver = new AdvGraph_P1_CriticalConnections();
+        List<List<Integer>> edges = Arrays.asList(
+            Arrays.asList(0, 1), Arrays.asList(1, 2),
+            Arrays.asList(2, 0), Arrays.asList(1, 3)
+        );
+        System.out.println("Tarjan Bridges: " + solver.criticalConnections(4, edges));
+        System.out.println("Rank Cycle-Drop Bridges: " + solver.criticalConnectionsRank(4, edges));
+        System.out.println("Articulation Points: " + solver.findArticulationPoints(4, edges));
+        System.out.println("Is 2-Edge-Connected: " + solver.isBiconnectedEdges(4, edges));
+    }
 }
