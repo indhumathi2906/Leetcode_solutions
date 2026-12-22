@@ -159,4 +159,15 @@ public class AdvGraph_P4_WordLadder {
         }
         return diff;
     }
+
+    public static void main(String[] args) {
+        AdvGraph_P4_WordLadder solver = new AdvGraph_P4_WordLadder();
+        List<String> dict = Arrays.asList("hot", "dot", "dog", "lot", "log", "cog");
+        System.out.println("Bidirectional BFS: " + solver.ladderLength("hit", "cog", dict));
+        System.out.println("Wildcard Buckets BFS: "
+                + solver.ladderLengthPatternBuckets("hit", "cog", dict));
+        System.out.println("One Shortest Path: "
+                + solver.findOneShortestLadder("hit", "cog", dict));
+        System.out.println("Hamming('hit','hot'): " + solver.hammingDistance("hit", "hot"));
+    }
 }
