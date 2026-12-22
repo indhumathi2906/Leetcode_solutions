@@ -359,6 +359,23 @@ A structured collection of 5 classic Object-Oriented Data Structure Design, `O(1
 
 ---
 
+## Advanced Graphs, Bridges & Eulerian Paths Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Advanced Graph problems covering Tarjan Bridges, Hierholzer Eulerian Paths, Topological Ordering, Bidirectional BFS, and State-Space Grid Search in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **AdvGraph P1** | [1192. Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/) | [`AdvGraph_P1_CriticalConnections/AdvGraph_P1_CriticalConnections.java`](./AdvGraph_P1_CriticalConnections/AdvGraph_P1_CriticalConnections.java) | Tarjan `low[]`, Rank Drop, Cut Vertices |
+| **AdvGraph P2** | [332. Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) | [`AdvGraph_P2_ReconstructItinerary/AdvGraph_P2_ReconstructItinerary.java`](./AdvGraph_P2_ReconstructItinerary/AdvGraph_P2_ReconstructItinerary.java) | Hierholzer DFS, Iterative Stack, Reverse Sort |
+| **AdvGraph P3** | [269. Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) | [`AdvGraph_P3_AlienDictionary/AdvGraph_P3_AlienDictionary.java`](./AdvGraph_P3_AlienDictionary/AdvGraph_P3_AlienDictionary.java) | Kahn's BFS, Lex Min-Heap, 3-Color DFS |
+| **AdvGraph P4** | [127. Word Ladder](https://leetcode.com/problems/word-ladder/) | [`AdvGraph_P4_WordLadder/AdvGraph_P4_WordLadder.java`](./AdvGraph_P4_WordLadder/AdvGraph_P4_WordLadder.java) | Bidirectional BFS, Pattern Buckets, Path |
+| **AdvGraph P5** | [1293. Shortest Path with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | [`AdvGraph_P5_ShortestPathObstacles/AdvGraph_P5_ShortestPathObstacles.java`](./AdvGraph_P5_ShortestPathObstacles/AdvGraph_P5_ShortestPathObstacles.java) | Budget-Pruned BFS, A* Search, 0-1 BFS |
+
+- **Combined Master Java File:** [`AdvGraph_Solutions.java`](./AdvGraph_Solutions.java)
+- **Full Documentation & Guide:** [`AdvGraph_Collection.md`](./AdvGraph_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
