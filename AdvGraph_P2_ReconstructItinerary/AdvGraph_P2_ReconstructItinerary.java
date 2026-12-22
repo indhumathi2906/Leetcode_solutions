@@ -9,7 +9,16 @@ import java.util.*;
  */
 public class AdvGraph_P2_ReconstructItinerary {
 
+    private Map<String, PriorityQueue<String>> buildSortedGraph(List<List<String>> tickets) {
+        Map<String, PriorityQueue<String>> adj = new HashMap<>();
+        for (List<String> t : tickets) {
+            adj.computeIfAbsent(t.get(0), k -> new PriorityQueue<>()).offer(t.get(1));
+        }
+        return adj;
+    }
+
     public List<String> findItinerary(List<List<String>> tickets) {
+        if (tickets == null || tickets.isEmpty()) return Collections.singletonList("JFK");
         return new ArrayList<>();
     }
 }
