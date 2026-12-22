@@ -156,4 +156,11 @@ public class AdvGraph_P1_CriticalConnections {
         }
         if (parent == -1 && children > 1) isCut[u] = true;
     }
+
+    /**
+     * Helper: Determine if the network is completely 2-edge-connected (zero bridges).
+     */
+    public boolean isBiconnectedEdges(int n, List<List<Integer>> connections) {
+        return criticalConnections(n, connections).isEmpty();
+    }
 }
