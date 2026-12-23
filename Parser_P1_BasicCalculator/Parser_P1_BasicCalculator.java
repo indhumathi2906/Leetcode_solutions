@@ -102,6 +102,7 @@ public class Parser_P1_BasicCalculator {
                 localSign = signStack.peek();
                 i++;
             } else if (c == '-') {
+                // Effective sign flips relative to enclosing parenthesis sign on the stack top
                 localSign = -signStack.peek();
                 i++;
             } else if (c == '(') {
