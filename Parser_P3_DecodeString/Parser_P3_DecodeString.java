@@ -9,6 +9,9 @@ import java.util.*;
 public class Parser_P3_DecodeString {
 
     public String decodeString(String s) {
-        return "";
+        if (s == null || s.isEmpty()) return "";
+        Deque<Integer> countStack = new ArrayDeque<>();
+        Deque<StringBuilder> strStack = new ArrayDeque<>();
+        return countStack.isEmpty() && strStack.isEmpty() ? s : "";
     }
 }
