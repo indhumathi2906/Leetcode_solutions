@@ -62,4 +62,46 @@ public class Parser_P4_NumberOfAtoms {
         }
         return formatSortedAtoms(stack.pop());
     }
+
+    /**
+     * Approach 2: Right-to-Left Running Multiplier Stack Scan (Strictly O(N + A log A)).
+     * Multiplies counts in a single pass without repeatedly copying maps across nested parens.
+     */
+    public String countOfAtomsBackwardScan(String formula) {
+        if (formula == null || formula.isEmpty()) return "";
+        int n = formula.length();
+        Map<String, Integer> totals = new HashMap<>();
+        Deque<Integer> multipliers = new ArrayDeque<>();
+        int runningMult = 1;
+        int curCount = 0;
+        int tenPow = 1;
+        StringBuilder atomRev = new StringBuilder();
+
+        for (int i = n - 1; i >= 0; i--) {
+            char c = formula.charAt(i);
+            if (Character.isDigit(c)) {
+                curCount += (c - '0') * tenPow;
+                tenPow *= 10;
+            } else if (c == ')') {
+                int factor = curCount == 0 ? 1 : curCount;
+                multipliers.push(factor);
+                runningMult *= factor;
+                curCount = 0;
+                tenPow = 1;
+            } else if (c == '(') {
+                runningMult /= multipliers.pop();
+            } else if (Character.isLowerCase(c)) {
+                atomRev.append(c);
+            } else {
+                atomRev.append(c);
+                String atom = atomRev.reverse().toString();
+                atomRev.setLength(0);
+                int qty = (curCount == 0 ? 1 : curCount) * runningMult;
+                totals.merge(atom, qty, Integer::sum);
+                curCount = 0;
+                tenPow = 1;
+            }
+        }
+        return formatSortedAtoms(totals);
+    }
 }
