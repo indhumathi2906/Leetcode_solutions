@@ -102,4 +102,14 @@ public class Parser_P3_DecodeString {
         }
         return curLen;
     }
+
+    /**
+     * Helper: Find the K-th (0-indexed) character in the decoded output in O(N) scan.
+     */
+    public String findDecodedAtIndex(String s, int targetIdx) {
+        String full = decodeString(s);
+        return targetIdx >= 0 && targetIdx < full.length()
+                ? String.valueOf(full.charAt(targetIdx))
+                : "";
+    }
 }
