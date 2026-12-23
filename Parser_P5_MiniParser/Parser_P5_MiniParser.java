@@ -134,4 +134,14 @@ public class Parser_P5_MiniParser {
         }
         return sum;
     }
+
+    public static void main(String[] args) {
+        Parser_P5_MiniParser solver = new Parser_P5_MiniParser();
+        String input = "[123,[456,[789,-12]]]";
+        NestedInteger stackTree = solver.deserialize(input);
+        NestedInteger recTree = solver.deserializeRecursive(input);
+        System.out.println("Stack Roundtrip: " + solver.serialize(stackTree));
+        System.out.println("Recursive Roundtrip: " + solver.serialize(recTree));
+        System.out.println("Depth-Weighted Sum: " + solver.depthSum(stackTree));
+    }
 }
