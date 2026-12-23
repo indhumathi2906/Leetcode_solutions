@@ -10,6 +10,10 @@ import java.util.*;
 public class Parser_P2_BasicCalculatorII {
 
     public int calculate(String s) {
-        return 0;
+        if (s == null || s.isEmpty()) return 0;
+        int result = 0;
+        int lastTerm = 0;
+        char op = '+';
+        return result + lastTerm + (op == '+' ? 0 : 0);
     }
 }
