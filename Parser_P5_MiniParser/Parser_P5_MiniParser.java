@@ -38,11 +38,39 @@ public class Parser_P5_MiniParser {
         }
     }
 
+    /**
+     * Approach 1: Iterative Bracket-Stack Deserializer.
+     * Time Complexity: O(N), Space Complexity: O(NestingDepth).
+     */
     public NestedInteger deserialize(String s) {
         if (s == null || s.isEmpty()) return new NestedInteger();
         if (s.charAt(0) != '[') {
             return new NestedInteger(Integer.parseInt(s));
         }
-        return new NestedInteger();
+
+        Deque<NestedInteger> stack = new ArrayDeque<>();
+        NestedInteger current = null;
+        int numStart = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '[') {
+                if (current != null) stack.push(current);
+                current = new NestedInteger();
+                numStart = i + 1;
+            } else if (c == ']' || c == ',') {
+                if (i > numStart) {
+                    int val = Integer.parseInt(s.substring(numStart, i));
+                    current.add(new NestedInteger(val));
+                }
+                numStart = i + 1;
+                if (c == ']' && !stack.isEmpty()) {
+                    NestedInteger parent = stack.pop();
+                    parent.add(current);
+                    current = parent;
+                }
+            }
+        }
+        return current;
     }
 }
