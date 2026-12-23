@@ -104,4 +104,44 @@ public class Parser_P4_NumberOfAtoms {
         }
         return formatSortedAtoms(totals);
     }
+
+    /**
+     * Approach 3: Recursive Descent Scope Parser.
+     */
+    public String countOfAtomsRecursive(String formula) {
+        int[] idx = {0};
+        return formatSortedAtoms(parseScope(formula, idx));
+    }
+
+    private Map<String, Integer> parseScope(String s, int[] idx) {
+        Map<String, Integer> map = new HashMap<>();
+        int n = s.length();
+        while (idx[0] < n) {
+            char c = s.charAt(idx[0]);
+            if (c == '(') {
+                idx[0]++;
+                Map<String, Integer> inner = parseScope(s, idx);
+                int mult = readInt(s, idx);
+                for (Map.Entry<String, Integer> e : inner.entrySet()) {
+                    map.merge(e.getKey(), e.getValue() * mult, Integer::sum);
+                }
+            } else if (c == ')') {
+                idx[0]++;
+                break;
+            } else {
+                int start = idx[0]++;
+                while (idx[0] < n && Character.isLowerCase(s.charAt(idx[0]))) idx[0]++;
+                String atom = s.substring(start, idx[0]);
+                int qty = readInt(s, idx);
+                map.merge(atom, qty, Integer::sum);
+            }
+        }
+        return map;
+    }
+
+    private int readInt(String s, int[] idx) {
+        int start = idx[0];
+        while (idx[0] < s.length() && Character.isDigit(s.charAt(idx[0]))) idx[0]++;
+        return start < idx[0] ? Integer.parseInt(s.substring(start, idx[0])) : 1;
+    }
 }
