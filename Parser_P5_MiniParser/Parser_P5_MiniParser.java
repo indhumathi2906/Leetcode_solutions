@@ -65,6 +65,7 @@ public class Parser_P5_MiniParser {
                     current.add(new NestedInteger(val));
                 }
                 numStart = i + 1;
+                // On closing bracket, attach finished nested list to its enclosing parent scope
                 if (c == ']' && !stack.isEmpty()) {
                     NestedInteger parent = stack.pop();
                     parent.add(current);
