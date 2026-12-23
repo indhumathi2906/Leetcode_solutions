@@ -112,4 +112,16 @@ public class Parser_P2_BasicCalculatorII {
         }
         return total + lastTerm;
     }
+
+    /**
+     * Helper: Count total binary arithmetic operators present in expression string.
+     */
+    public int countOperators(String s) {
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '+' || c == '-' || c == '*' || c == '/') count++;
+        }
+        return count;
+    }
 }
