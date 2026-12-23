@@ -118,4 +118,20 @@ public class Parser_P5_MiniParser {
         sb.append(']');
         return sb.toString();
     }
+
+    /**
+     * Helper: Compute depth-weighted integer sum across nested layers (LC 339 style).
+     */
+    public int depthSum(NestedInteger ni) {
+        return depthSumDfs(ni, ni.isInteger() ? 1 : 0);
+    }
+
+    private int depthSumDfs(NestedInteger ni, int depth) {
+        if (ni.isInteger()) return ni.getInteger() * depth;
+        int sum = 0;
+        for (NestedInteger child : ni.getList()) {
+            sum += depthSumDfs(child, depth + 1);
+        }
+        return sum;
+    }
 }
