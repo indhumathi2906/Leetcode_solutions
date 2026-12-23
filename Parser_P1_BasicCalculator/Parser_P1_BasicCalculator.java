@@ -82,4 +82,42 @@ public class Parser_P1_BasicCalculator {
         }
         return sum + sign * num;
     }
+
+    /**
+     * Approach 3: Flattened Sign-Propagation Stack (Distributes Outer '-' Across Inner Signs).
+     */
+    public int calculateSignFlipStack(String s) {
+        Deque<Integer> signStack = new ArrayDeque<>();
+        signStack.push(1);
+        int localSign = 1;
+        int total = 0;
+        int i = 0;
+
+        while (i < s.length()) {
+            char c = s.charAt(i);
+            if (c == ' ') {
+                i++;
+            } else if (c == '+') {
+                localSign = signStack.peek();
+                i++;
+            } else if (c == '-') {
+                localSign = -signStack.peek();
+                i++;
+            } else if (c == '(') {
+                signStack.push(localSign);
+                i++;
+            } else if (c == ')') {
+                signStack.pop();
+                i++;
+            } else {
+                long num = 0;
+                while (i < s.length() && Character.isDigit(s.charAt(i))) {
+                    num = num * 10 + (s.charAt(i) - '0');
+                    i++;
+                }
+                total += (int) (localSign * num);
+            }
+        }
+        return total;
+    }
 }
