@@ -96,6 +96,7 @@ public class Parser_P3_DecodeString {
             } else if (c == ']') {
                 int repeat = countStack.pop();
                 long prevLen = lenStack.pop();
+                // Expanded length multiplies without allocating intermediate character buffers
                 curLen = prevLen + (long) repeat * curLen;
             } else {
                 curLen++;
