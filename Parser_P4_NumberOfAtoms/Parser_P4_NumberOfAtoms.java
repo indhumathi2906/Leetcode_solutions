@@ -83,6 +83,7 @@ public class Parser_P4_NumberOfAtoms {
                 curCount += (c - '0') * tenPow;
                 tenPow *= 10;
             } else if (c == ')') {
+                // Missing explicit count after ')' or atom defaults implicitly to factor 1
                 int factor = curCount == 0 ? 1 : curCount;
                 multipliers.push(factor);
                 runningMult *= factor;
