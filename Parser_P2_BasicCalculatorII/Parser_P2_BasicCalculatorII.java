@@ -36,6 +36,7 @@ public class Parser_P2_BasicCalculatorII {
                     result += lastTerm;
                     lastTerm = -currentNum;
                 } else if (prevOp == '*') {
+                    // Higher precedence '*' binds directly to `lastTerm` without flushing to `result`
                     lastTerm *= currentNum;
                 } else if (prevOp == '/') {
                     lastTerm /= currentNum;
