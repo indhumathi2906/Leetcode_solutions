@@ -144,4 +144,14 @@ public class Parser_P4_NumberOfAtoms {
         while (idx[0] < s.length() && Character.isDigit(s.charAt(idx[0]))) idx[0]++;
         return start < idx[0] ? Integer.parseInt(s.substring(start, idx[0])) : 1;
     }
+
+    /**
+     * Helper: Compute total molecular atom count across all elements in formula.
+     */
+    public int totalAtomCount(String formula) {
+        int[] idx = {0};
+        int sum = 0;
+        for (int c : parseScope(formula, idx).values()) sum += c;
+        return sum;
+    }
 }
