@@ -73,4 +73,33 @@ public class Parser_P5_MiniParser {
         }
         return current;
     }
+
+    /**
+     * Approach 2: Recursive Descent Parser With Shared Index Cursor.
+     * Handles arbitrary signed integers and empty nested lists "[[],[]]".
+     */
+    public NestedInteger deserializeRecursive(String s) {
+        if (s == null || s.isEmpty()) return new NestedInteger();
+        return parseNode(s, new int[]{0});
+    }
+
+    private NestedInteger parseNode(String s, int[] idx) {
+        if (s.charAt(idx[0]) != '[') {
+            int start = idx[0];
+            if (s.charAt(idx[0]) == '-') idx[0]++;
+            while (idx[0] < s.length() && Character.isDigit(s.charAt(idx[0]))) idx[0]++;
+            return new NestedInteger(Integer.parseInt(s.substring(start, idx[0])));
+        }
+        idx[0]++; // consume '['
+        NestedInteger node = new NestedInteger();
+        while (idx[0] < s.length() && s.charAt(idx[0]) != ']') {
+            if (s.charAt(idx[0]) == ',') {
+                idx[0]++;
+            } else {
+                node.add(parseNode(s, idx));
+            }
+        }
+        idx[0]++; // consume ']'
+        return node;
+    }
 }
