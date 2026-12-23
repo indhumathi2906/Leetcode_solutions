@@ -154,4 +154,13 @@ public class Parser_P4_NumberOfAtoms {
         for (int c : parseScope(formula, idx).values()) sum += c;
         return sum;
     }
+
+    public static void main(String[] args) {
+        Parser_P4_NumberOfAtoms solver = new Parser_P4_NumberOfAtoms();
+        String f = "K4(ON(SO3)2)2";
+        System.out.println("Scope Stack: " + solver.countOfAtoms(f));
+        System.out.println("Backward Scan O(N): " + solver.countOfAtomsBackwardScan(f));
+        System.out.println("Recursive Descent: " + solver.countOfAtomsRecursive(f));
+        System.out.println("Total Atoms in K4(ON(SO3)2)2: " + solver.totalAtomCount(f));
+    }
 }
