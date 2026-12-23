@@ -21,8 +21,45 @@ public class Parser_P4_NumberOfAtoms {
         return sb.toString();
     }
 
+    /**
+     * Approach 1: Nested Scope Map Stack.
+     * Pushes a fresh scope map on '(' and scales popped entries into parent map on ')'.
+     * Time Complexity: O(N^2) worst case (or O(N log A + D * A)), Space Complexity: O(N).
+     */
     public String countOfAtoms(String formula) {
         if (formula == null || formula.isEmpty()) return "";
-        return formatSortedAtoms(Collections.emptyMap());
+        Deque<Map<String, Integer>> stack = new ArrayDeque<>();
+        stack.push(new HashMap<>());
+
+        int n = formula.length();
+        int i = 0;
+        while (i < n) {
+            char c = formula.charAt(i);
+            if (c == '(') {
+                stack.push(new HashMap<>());
+                i++;
+            } else if (c == ')') {
+                Map<String, Integer> group = stack.pop();
+                i++;
+                int start = i;
+                while (i < n && Character.isDigit(formula.charAt(i))) i++;
+                int mult = start < i ? Integer.parseInt(formula.substring(start, i)) : 1;
+
+                Map<String, Integer> parent = stack.peek();
+                for (Map.Entry<String, Integer> e : group.entrySet()) {
+                    parent.merge(e.getKey(), e.getValue() * mult, Integer::sum);
+                }
+            } else {
+                int nameStart = i++;
+                while (i < n && Character.isLowerCase(formula.charAt(i))) i++;
+                String atom = formula.substring(nameStart, i);
+
+                int numStart = i;
+                while (i < n && Character.isDigit(formula.charAt(i))) i++;
+                int count = numStart < i ? Integer.parseInt(formula.substring(numStart, i)) : 1;
+                stack.peek().merge(atom, count, Integer::sum);
+            }
+        }
+        return formatSortedAtoms(stack.pop());
     }
 }
