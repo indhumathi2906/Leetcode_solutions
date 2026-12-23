@@ -10,6 +10,10 @@ import java.util.*;
 public class Parser_P1_BasicCalculator {
 
     public int calculate(String s) {
-        return 0;
+        if (s == null || s.isEmpty()) return 0;
+        Deque<Integer> stack = new ArrayDeque<>();
+        int result = 0;
+        int sign = 1;
+        return result * sign + (stack.isEmpty() ? 0 : stack.pop());
     }
 }
