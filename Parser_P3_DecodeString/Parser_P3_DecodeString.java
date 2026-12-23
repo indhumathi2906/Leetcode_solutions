@@ -112,4 +112,16 @@ public class Parser_P3_DecodeString {
                 ? String.valueOf(full.charAt(targetIdx))
                 : "";
     }
+
+    public static void main(String[] args) {
+        Parser_P3_DecodeString solver = new Parser_P3_DecodeString();
+        String nested = "3[a2[c]]";
+        String multi = "2[abc]3[cd]ef";
+        System.out.println("Stack ('3[a2[c]]'): " + solver.decodeString(nested));
+        System.out.println("Recursive ('2[abc]3[cd]ef'): "
+                + solver.decodeStringRecursive(multi));
+        System.out.println("Predicted Length ('3[a2[c]]'): "
+                + solver.computeDecodedLength(nested));
+        System.out.println("Char at index 4: " + solver.findDecodedAtIndex(nested, 4));
+    }
 }
