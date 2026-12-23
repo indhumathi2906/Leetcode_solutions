@@ -75,4 +75,41 @@ public class Parser_P2_BasicCalculatorII {
         while (!stack.isEmpty()) total += stack.pop();
         return total;
     }
+
+    /**
+     * Approach 3: General Unified Basic Calculator III Supporting '+', '-', '*', '/', and '()'.
+     */
+    public int calculateWithParentheses(String s) {
+        return evalExpr(s, new int[]{0});
+    }
+
+    private int evalExpr(String s, int[] idx) {
+        int total = 0, lastTerm = 0, num = 0;
+        char prevOp = '+';
+        while (idx[0] < s.length()) {
+            char c = s.charAt(idx[0]++);
+            if (Character.isDigit(c)) {
+                num = num * 10 + (c - '0');
+            } else if (c == '(') {
+                num = evalExpr(s, idx);
+            }
+            if ((!Character.isDigit(c) && c != ' ' && c != '(') || idx[0] == s.length()) {
+                if (prevOp == '+') {
+                    total += lastTerm;
+                    lastTerm = num;
+                } else if (prevOp == '-') {
+                    total += lastTerm;
+                    lastTerm = -num;
+                } else if (prevOp == '*') {
+                    lastTerm *= num;
+                } else if (prevOp == '/') {
+                    lastTerm /= num;
+                }
+                if (c == ')') break;
+                prevOp = c;
+                num = 0;
+            }
+        }
+        return total + lastTerm;
+    }
 }
