@@ -124,4 +124,13 @@ public class Parser_P2_BasicCalculatorII {
         }
         return count;
     }
+
+    public static void main(String[] args) {
+        Parser_P2_BasicCalculatorII solver = new Parser_P2_BasicCalculatorII();
+        System.out.println("O(1) Space ('3+2*2'): " + solver.calculate("3+2*2"));
+        System.out.println("Stack (' 3+5 / 2 '): " + solver.calculateStack(" 3+5 / 2 "));
+        System.out.println("Unified Calc III ('2*(5+5*2)/3+(6/2+8)'): "
+                + solver.calculateWithParentheses("2*(5+5*2)/3+(6/2+8)"));
+        System.out.println("Operators count ('3+2*2'): " + solver.countOperators("3+2*2"));
+    }
 }
