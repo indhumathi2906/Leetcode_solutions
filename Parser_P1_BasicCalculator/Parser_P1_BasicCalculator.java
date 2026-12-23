@@ -41,6 +41,7 @@ public class Parser_P1_BasicCalculator {
             } else if (c == ')') {
                 result += sign * num;
                 num = 0;
+                // Pop order reverses push order: multiply inner value by saved outer sign, then add outer sum
                 result *= stack.pop();
                 result += stack.pop();
             }
