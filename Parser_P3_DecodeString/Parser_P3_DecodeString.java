@@ -41,4 +41,35 @@ public class Parser_P3_DecodeString {
         }
         return current.toString();
     }
+
+    /**
+     * Approach 2: Recursive Descent Bracket Decoder Using Shared Cursor.
+     * Time Complexity: O(OutputLength), Space Complexity: O(NestingDepth + OutputLength).
+     */
+    public String decodeStringRecursive(String s) {
+        return decodeHelper(s, new int[]{0}).toString();
+    }
+
+    private StringBuilder decodeHelper(String s, int[] idx) {
+        StringBuilder sb = new StringBuilder();
+        int count = 0;
+
+        while (idx[0] < s.length()) {
+            char c = s.charAt(idx[0]++);
+            if (Character.isDigit(c)) {
+                count = count * 10 + (c - '0');
+            } else if (c == '[') {
+                StringBuilder inner = decodeHelper(s, idx);
+                while (count > 0) {
+                    sb.append(inner);
+                    count--;
+                }
+            } else if (c == ']') {
+                break;
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb;
+    }
 }
