@@ -120,4 +120,21 @@ public class Parser_P1_BasicCalculator {
         }
         return total;
     }
+
+    /**
+     * Helper: Measure maximum parenthesis nesting depth of the expression.
+     */
+    public int maxParenthesisDepth(String s) {
+        int depth = 0, maxDepth = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '(') {
+                depth++;
+                maxDepth = Math.max(maxDepth, depth);
+            } else if (c == ')') {
+                depth--;
+            }
+        }
+        return maxDepth;
+    }
 }
