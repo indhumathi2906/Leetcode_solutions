@@ -102,4 +102,20 @@ public class Parser_P5_MiniParser {
         idx[0]++; // consume ']'
         return node;
     }
+
+    /**
+     * Helper: Serialize a NestedInteger hierarchy back into canonical JSON-like bracket text.
+     */
+    public String serialize(NestedInteger ni) {
+        if (ni == null) return "";
+        if (ni.isInteger()) return String.valueOf(ni.getInteger());
+        StringBuilder sb = new StringBuilder("[");
+        List<NestedInteger> items = ni.getList();
+        for (int i = 0; i < items.size(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(serialize(items.get(i)));
+        }
+        sb.append(']');
+        return sb.toString();
+    }
 }
