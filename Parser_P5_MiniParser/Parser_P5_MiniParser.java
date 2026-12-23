@@ -39,6 +39,10 @@ public class Parser_P5_MiniParser {
     }
 
     public NestedInteger deserialize(String s) {
+        if (s == null || s.isEmpty()) return new NestedInteger();
+        if (s.charAt(0) != '[') {
+            return new NestedInteger(Integer.parseInt(s));
+        }
         return new NestedInteger();
     }
 }
