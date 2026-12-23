@@ -95,6 +95,7 @@ public class Parser_P4_NumberOfAtoms {
                 atomRev.append(c);
             } else {
                 atomRev.append(c);
+                // Uppercase letter completes the reversed multi-letter chemical symbol (e.g. 'gM' -> 'Mg')
                 String atom = atomRev.reverse().toString();
                 atomRev.setLength(0);
                 int qty = (curCount == 0 ? 1 : curCount) * runningMult;
