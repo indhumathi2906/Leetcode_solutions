@@ -24,6 +24,7 @@ public class Parser_P3_DecodeString {
             if (Character.isDigit(c)) {
                 k = k * 10 + (c - '0');
             } else if (c == '[') {
+                // Save outer prefix and multiplier before clearing workspace for nested '[...]'
                 countStack.push(k);
                 strStack.push(current);
                 current = new StringBuilder();
