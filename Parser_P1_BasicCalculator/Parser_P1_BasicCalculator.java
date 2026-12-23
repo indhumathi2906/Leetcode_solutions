@@ -137,4 +137,14 @@ public class Parser_P1_BasicCalculator {
         }
         return maxDepth;
     }
+
+    public static void main(String[] args) {
+        Parser_P1_BasicCalculator solver = new Parser_P1_BasicCalculator();
+        String expr = "(1+(4+5+2)-3)+(6+8)";
+        String unary = "-(3 + (4 - 5))";
+        System.out.println("Stack Eval: " + solver.calculate(expr));
+        System.out.println("Recursive Descent: " + solver.calculateRecursive(expr));
+        System.out.println("Sign-Flip Unary: " + solver.calculateSignFlipStack(unary));
+        System.out.println("Max Depth: " + solver.maxParenthesisDepth(expr));
+    }
 }
