@@ -72,4 +72,34 @@ public class Parser_P3_DecodeString {
         }
         return sb;
     }
+
+    /**
+     * Approach 3: O(N)-Time Decoded Length Estimator Without String Allocation (LC 880 Style).
+     * Computes exact final expanded character length prior to decoding.
+     */
+    public long computeDecodedLength(String s) {
+        Deque<Integer> countStack = new ArrayDeque<>();
+        Deque<Long> lenStack = new ArrayDeque<>();
+        long curLen = 0;
+        int k = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (Character.isDigit(c)) {
+                k = k * 10 + (c - '0');
+            } else if (c == '[') {
+                countStack.push(k);
+                lenStack.push(curLen);
+                curLen = 0;
+                k = 0;
+            } else if (c == ']') {
+                int repeat = countStack.pop();
+                long prevLen = lenStack.pop();
+                curLen = prevLen + (long) repeat * curLen;
+            } else {
+                curLen++;
+            }
+        }
+        return curLen;
+    }
 }
