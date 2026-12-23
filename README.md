@@ -376,6 +376,23 @@ A structured collection of 5 classic Advanced Graph problems covering Tarjan Bri
 
 ---
 
+## Expression Parsing & Calculators Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Expression Evaluation, Recursive Descent Parsing, and Nested Scope Stack problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **Parser P1** | [224. Basic Calculator](https://leetcode.com/problems/basic-calculator/) | [`Parser_P1_BasicCalculator/Parser_P1_BasicCalculator.java`](./Parser_P1_BasicCalculator/Parser_P1_BasicCalculator.java) | Sign Stack, Recursive Descent, Sign-Flip |
+| **Parser P2** | [227. Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/) | [`Parser_P2_BasicCalculatorII/Parser_P2_BasicCalculatorII.java`](./Parser_P2_BasicCalculatorII/Parser_P2_BasicCalculatorII.java) | $O(1)$ `lastTerm`, Stack, Unified Calc III |
+| **Parser P3** | [394. Decode String](https://leetcode.com/problems/decode-string/) | [`Parser_P3_DecodeString/Parser_P3_DecodeString.java`](./Parser_P3_DecodeString/Parser_P3_DecodeString.java) | Dual Stacks, Recursive Cursor, Length Calc |
+| **Parser P4** | [726. Number of Atoms](https://leetcode.com/problems/number-of-atoms/) | [`Parser_P4_NumberOfAtoms/Parser_P4_NumberOfAtoms.java`](./Parser_P4_NumberOfAtoms/Parser_P4_NumberOfAtoms.java) | Map Stack, Backward $O(N)$ Scan, Recursive |
+| **Parser P5** | [385. Mini Parser](https://leetcode.com/problems/mini-parser/) | [`Parser_P5_MiniParser/Parser_P5_MiniParser.java`](./Parser_P5_MiniParser/Parser_P5_MiniParser.java) | Bracket Stack, Cursor DFS, Serializer |
+
+- **Combined Master Java File:** [`Parser_Solutions.java`](./Parser_Solutions.java)
+- **Full Documentation & Guide:** [`Parser_Collection.md`](./Parser_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
