@@ -47,4 +47,39 @@ public class Parser_P1_BasicCalculator {
         }
         return result + sign * num;
     }
+
+    /**
+     * Approach 2: Recursive Descent Cursor Parser.
+     * Naturally tracks nested parentheses via JVM call stack without explicit stack pushes.
+     */
+    public int calculateRecursive(String s) {
+        int[] index = {0};
+        return evalScope(s, index);
+    }
+
+    private int evalScope(String s, int[] idx) {
+        int sum = 0;
+        int num = 0;
+        int sign = 1;
+
+        while (idx[0] < s.length()) {
+            char c = s.charAt(idx[0]++);
+            if (Character.isDigit(c)) {
+                num = num * 10 + (c - '0');
+            } else if (c == '+') {
+                sum += sign * num;
+                num = 0;
+                sign = 1;
+            } else if (c == '-') {
+                sum += sign * num;
+                num = 0;
+                sign = -1;
+            } else if (c == '(') {
+                num = evalScope(s, idx);
+            } else if (c == ')') {
+                break;
+            }
+        }
+        return sum + sign * num;
+    }
 }
