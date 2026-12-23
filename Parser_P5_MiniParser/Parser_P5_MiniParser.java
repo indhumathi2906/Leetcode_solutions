@@ -59,6 +59,7 @@ public class Parser_P5_MiniParser {
                 current = new NestedInteger();
                 numStart = i + 1;
             } else if (c == ']' || c == ',') {
+                // Guard i > numStart ignores empty slots after ']' or consecutive brackets '[]'
                 if (i > numStart) {
                     int val = Integer.parseInt(s.substring(numStart, i));
                     current.add(new NestedInteger(val));
