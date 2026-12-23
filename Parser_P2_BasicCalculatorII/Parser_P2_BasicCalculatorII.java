@@ -27,6 +27,7 @@ public class Parser_P2_BasicCalculatorII {
             if (Character.isDigit(c)) {
                 currentNum = currentNum * 10 + (c - '0');
             }
+            // Flush trailing number at i == n - 1 even when the expression ends with whitespace
             if ((!Character.isDigit(c) && c != ' ') || i == n - 1) {
                 if (prevOp == '+') {
                     result += lastTerm;
