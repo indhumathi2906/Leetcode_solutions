@@ -74,4 +74,48 @@ public class Parser_Solutions {
         }
         return cur.toString();
     }
+
+    // 4. LC 726: Number of Atoms (Scope Stack)
+    public static String countOfAtoms(String formula) {
+        Deque<Map<String, Integer>> st = new ArrayDeque<>();
+        st.push(new HashMap<>());
+        int i = 0, n = formula.length();
+        while (i < n) {
+            char c = formula.charAt(i);
+            if (c == '(') {
+                st.push(new HashMap<>());
+                i++;
+            } else if (c == ')') {
+                Map<String, Integer> grp = st.pop();
+                int start = ++i;
+                while (i < n && Character.isDigit(formula.charAt(i))) i++;
+                int mult = start < i ? Integer.parseInt(formula.substring(start, i)) : 1;
+                for (Map.Entry<String, Integer> e : grp.entrySet()) {
+                    st.peek().merge(e.getKey(), e.getValue() * mult, Integer::sum);
+                }
+            } else {
+                int nameStart = i++;
+                while (i < n && Character.isLowerCase(formula.charAt(i))) i++;
+                String atom = formula.substring(nameStart, i);
+                int numStart = i;
+                while (i < n && Character.isDigit(formula.charAt(i))) i++;
+                int qty = numStart < i ? Integer.parseInt(formula.substring(numStart, i)) : 1;
+                st.peek().merge(atom, qty, Integer::sum);
+            }
+        }
+        TreeMap<String, Integer> sorted = new TreeMap<>(st.pop());
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Integer> e : sorted.entrySet()) {
+            sb.append(e.getKey());
+            if (e.getValue() > 1) sb.append(e.getValue());
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Calc I: " + calculateI("(1+(4+5+2)-3)+(6+8)"));
+        System.out.println("Calc II: " + calculateII(" 3+5 / 2 "));
+        System.out.println("Decode String: " + decodeString("3[a2[c]]"));
+        System.out.println("Atoms: " + countOfAtoms("K4(ON(SO3)2)2"));
+    }
 }
