@@ -73,6 +73,7 @@ public class CyclicIndex_P4_FindDisappearedNumbers {
             if (nums[i] < mod) {
                 missing.add(i + 1);
             }
+            // Undo added mod multiples so input array matches its original state on exit
             nums[i] %= mod;
         }
         return missing;
