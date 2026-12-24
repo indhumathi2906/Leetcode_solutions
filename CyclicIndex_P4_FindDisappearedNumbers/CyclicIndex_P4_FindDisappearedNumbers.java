@@ -10,6 +10,8 @@ import java.util.*;
 public class CyclicIndex_P4_FindDisappearedNumbers {
 
     public List<Integer> findDisappearedNumbers(int[] nums) {
-        return new ArrayList<>();
+        List<Integer> missing = new ArrayList<>();
+        if (nums == null || nums.length == 0) return missing;
+        return missing;
     }
 }
