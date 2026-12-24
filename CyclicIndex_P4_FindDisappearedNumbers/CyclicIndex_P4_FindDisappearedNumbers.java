@@ -85,4 +85,15 @@ public class CyclicIndex_P4_FindDisappearedNumbers {
         int distinctCount = nums.length - missingCount;
         return new int[]{distinctCount, missingCount};
     }
+
+    public static void main(String[] args) {
+        CyclicIndex_P4_FindDisappearedNumbers solver =
+                new CyclicIndex_P4_FindDisappearedNumbers();
+        int[] nums = {4, 3, 2, 7, 8, 2, 3, 1};
+        System.out.println("Sign Mark: " + solver.findDisappearedNumbers(nums.clone()));
+        System.out.println("Cyclic Sort: " + solver.findDisappearedCyclicSort(nums));
+        System.out.println("Non-Destructive Modulo: "
+                + solver.findDisappearedNonDestructive(nums));
+        System.out.println("Distinct vs Missing: " + Arrays.toString(solver.summaryStats(nums)));
+    }
 }
