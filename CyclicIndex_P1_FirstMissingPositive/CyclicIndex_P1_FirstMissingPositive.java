@@ -106,4 +106,16 @@ public class CyclicIndex_P1_FirstMissingPositive {
             nextVal++;
         }
     }
+
+    public static void main(String[] args) {
+        CyclicIndex_P1_FirstMissingPositive solver =
+                new CyclicIndex_P1_FirstMissingPositive();
+        int[] a = {3, 4, -1, 1};
+        int[] b = {7, 8, 9, 11, 12};
+        System.out.println("Cyclic Swap [3,4,-1,1]: " + solver.firstMissingPositive(a.clone()));
+        System.out.println("Sign Mark [7,8,9,11,12]: " + solver.firstMissingPositiveSignMark(b));
+        System.out.println("HashSet [3,4,-1,1]: " + solver.firstMissingPositiveSet(a));
+        System.out.println("2nd Missing Positive [3,4,-1,1]: "
+                + solver.kthMissingPositive(new int[]{3, 4, -1, 1}, 2));
+    }
 }
