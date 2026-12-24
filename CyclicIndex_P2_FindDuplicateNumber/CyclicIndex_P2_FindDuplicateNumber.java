@@ -93,4 +93,15 @@ public class CyclicIndex_P2_FindDuplicateNumber {
         } while (slow != fast);
         return len;
     }
+
+    public static void main(String[] args) {
+        CyclicIndex_P2_FindDuplicateNumber solver =
+                new CyclicIndex_P2_FindDuplicateNumber();
+        int[] nums = {3, 1, 3, 4, 2};
+        System.out.println("Floyd Cycle Duplicate: " + solver.findDuplicate(nums));
+        System.out.println("Pigeonhole BS Duplicate: "
+                + solver.findDuplicateBinarySearch(nums));
+        System.out.println("Bitwise Reconstructed: " + solver.findDuplicateBitwise(nums));
+        System.out.println("Functional Graph Cycle Length: " + solver.cycleLength(nums));
+    }
 }
