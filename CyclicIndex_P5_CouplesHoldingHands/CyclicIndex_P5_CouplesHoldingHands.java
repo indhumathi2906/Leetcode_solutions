@@ -103,4 +103,15 @@ public class CyclicIndex_P5_CouplesHoldingHands {
             if (!visited[v]) dfsCycle(v, adj, visited);
         }
     }
+
+    /**
+     * Helper: Count how many couples are already sitting together before any swaps.
+     */
+    public int initiallyPairedCouples(int[] row) {
+        int count = 0;
+        for (int i = 0; i < row.length; i += 2) {
+            if ((row[i] ^ 1) == row[i + 1]) count++;
+        }
+        return count;
+    }
 }
