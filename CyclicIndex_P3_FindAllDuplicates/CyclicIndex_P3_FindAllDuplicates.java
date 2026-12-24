@@ -19,6 +19,7 @@ public class CyclicIndex_P3_FindAllDuplicates {
         if (nums == null || nums.length < 2) return duplicates;
 
         for (int i = 0; i < nums.length; i++) {
+            // Restore true positive value because earlier elements may have negated index i
             int val = Math.abs(nums[i]);
             int slot = val - 1;
             if (nums[slot] < 0) {
