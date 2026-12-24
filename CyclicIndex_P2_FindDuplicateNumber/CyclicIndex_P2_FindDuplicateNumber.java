@@ -52,4 +52,27 @@ public class CyclicIndex_P2_FindDuplicateNumber {
         }
         return lo;
     }
+
+    /**
+     * Approach 3: Bitwise Population Reconstruction Across Bits [0..30].
+     * Sets bit b iff bit b appears more often in `nums` than in [1..N].
+     * Time Complexity: O(N log N), Space Complexity: O(1).
+     */
+    public int findDuplicateBitwise(int[] nums) {
+        int n = nums.length - 1;
+        int duplicate = 0;
+        for (int bit = 0; (1 << bit) <= n; bit++) {
+            int mask = 1 << bit;
+            int arrayBits = 0;
+            int rangeBits = 0;
+            for (int i = 0; i <= n; i++) {
+                if ((nums[i] & mask) != 0) arrayBits++;
+                if (i > 0 && (i & mask) != 0) rangeBits++;
+            }
+            if (arrayBits > rangeBits) {
+                duplicate |= mask;
+            }
+        }
+        return duplicate;
+    }
 }
