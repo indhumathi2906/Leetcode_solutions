@@ -9,8 +9,36 @@ import java.util.*;
  */
 public class CyclicIndex_P5_CouplesHoldingHands {
 
+    /**
+     * Approach 1: Greedy Cyclic Index-Map Partner Swapping.
+     * Partner of person `x` is always `x ^ 1`. Walks each sofa pair (2i, 2i+1)
+     * and swaps `row[2i+1]` with `partner(row[2i])` in O(1) using `pos[]`.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
     public int minSwapsCouples(int[] row) {
         if (row == null || row.length <= 2) return 0;
-        return 0;
+        int n = row.length;
+        int[] arr = row.clone();
+        int[] pos = new int[n];
+        for (int i = 0; i < n; i++) {
+            pos[arr[i]] = i;
+        }
+
+        int swaps = 0;
+        for (int i = 0; i < n; i += 2) {
+            int person = arr[i];
+            int partner = person ^ 1;
+            if (arr[i + 1] != partner) {
+                swaps++;
+                int partnerIdx = pos[partner];
+                int displaced = arr[i + 1];
+
+                arr[partnerIdx] = displaced;
+                arr[i + 1] = partner;
+                pos[displaced] = partnerIdx;
+                pos[partner] = i + 1;
+            }
+        }
+        return swaps;
     }
 }
