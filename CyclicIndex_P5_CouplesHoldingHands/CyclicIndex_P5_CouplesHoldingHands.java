@@ -41,4 +41,35 @@ public class CyclicIndex_P5_CouplesHoldingHands {
         }
         return swaps;
     }
+
+    /**
+     * Approach 2: Union-Find Permutation Cycle Decomposition.
+     * Each sofa connects couple (row[2i] / 2) and couple (row[2i+1] / 2).
+     * A connected component of K couples requires exactly K - 1 swaps -> total = N - components.
+     * Time Complexity: O(N * alpha(N)), Space Complexity: O(N).
+     */
+    public int minSwapsCouplesDSU(int[] row) {
+        if (row == null || row.length <= 2) return 0;
+        int couples = row.length / 2;
+        int[] parent = new int[couples];
+        for (int i = 0; i < couples; i++) parent[i] = i;
+
+        int components = couples;
+        for (int i = 0; i < row.length; i += 2) {
+            int c1 = row[i] / 2;
+            int c2 = row[i + 1] / 2;
+            int r1 = find(parent, c1);
+            int r2 = find(parent, c2);
+            if (r1 != r2) {
+                parent[r2] = r1;
+                components--;
+            }
+        }
+        return couples - components;
+    }
+
+    private int find(int[] parent, int x) {
+        if (parent[x] != x) parent[x] = find(parent, parent[x]);
+        return parent[x];
+    }
 }
