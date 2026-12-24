@@ -27,6 +27,7 @@ public class CyclicIndex_P5_CouplesHoldingHands {
         int swaps = 0;
         for (int i = 0; i < n; i += 2) {
             int person = arr[i];
+            // XOR with 1 flips least-significant bit: 0<->1, 2<->3, 4<->5, ...
             int partner = person ^ 1;
             if (arr[i + 1] != partner) {
                 swaps++;
