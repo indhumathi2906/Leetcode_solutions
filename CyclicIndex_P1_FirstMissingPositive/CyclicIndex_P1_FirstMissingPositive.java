@@ -23,6 +23,7 @@ public class CyclicIndex_P1_FirstMissingPositive {
         if (nums == null || nums.length == 0) return 1;
         int n = nums.length;
         for (int i = 0; i < n; i++) {
+            // Guard nums[nums[i]-1] != nums[i] prevents infinite swaps on duplicate positives
             while (nums[i] >= 1 && nums[i] <= n && nums[nums[i] - 1] != nums[i]) {
                 swap(nums, i, nums[i] - 1);
             }
