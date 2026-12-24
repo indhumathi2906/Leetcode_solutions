@@ -8,6 +8,9 @@ package CyclicIndex_P2_FindDuplicateNumber;
 public class CyclicIndex_P2_FindDuplicateNumber {
 
     public int findDuplicate(int[] nums) {
-        return 0;
+        if (nums == null || nums.length < 2) return -1;
+        int slow = nums[0];
+        int fast = nums[0];
+        return slow == fast ? slow : -1;
     }
 }
