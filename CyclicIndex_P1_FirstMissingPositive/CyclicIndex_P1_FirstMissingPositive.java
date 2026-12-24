@@ -53,6 +53,7 @@ public class CyclicIndex_P1_FirstMissingPositive {
         }
         for (int i = 0; i < n; i++) {
             int val = Math.abs(copy[i]);
+            // Guard copy[val - 1] > 0 makes marking idempotent so duplicates stay negative
             if (val <= n && copy[val - 1] > 0) {
                 copy[val - 1] = -copy[val - 1];
             }
