@@ -66,6 +66,7 @@ public class CyclicIndex_P5_CouplesHoldingHands {
                 components--;
             }
         }
+        // A k-couple permutation cycle requires k - 1 swaps; summing gives (totalCouples - cycleCount)
         return couples - components;
     }
 
