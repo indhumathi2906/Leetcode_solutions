@@ -72,4 +72,35 @@ public class CyclicIndex_P5_CouplesHoldingHands {
         if (parent[x] != x) parent[x] = find(parent, parent[x]);
         return parent[x];
     }
+
+    /**
+     * Approach 3: DFS Connected Cycle Counter Over Couple Sofa Graph.
+     */
+    public int minSwapsCouplesCycleDFS(int[] row) {
+        int couples = row.length / 2;
+        int[][] adj = new int[couples][2];
+        int[] deg = new int[couples];
+        for (int i = 0; i < row.length; i += 2) {
+            int a = row[i] / 2;
+            int b = row[i + 1] / 2;
+            adj[a][deg[a]++] = b;
+            adj[b][deg[b]++] = a;
+        }
+        boolean[] visited = new boolean[couples];
+        int cycles = 0;
+        for (int i = 0; i < couples; i++) {
+            if (!visited[i]) {
+                cycles++;
+                dfsCycle(i, adj, visited);
+            }
+        }
+        return couples - cycles;
+    }
+
+    private void dfsCycle(int u, int[][] adj, boolean[] visited) {
+        visited[u] = true;
+        for (int v : adj[u]) {
+            if (!visited[v]) dfsCycle(v, adj, visited);
+        }
+    }
 }
