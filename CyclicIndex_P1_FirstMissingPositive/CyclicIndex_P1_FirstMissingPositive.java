@@ -78,4 +78,32 @@ public class CyclicIndex_P1_FirstMissingPositive {
         }
         return candidate;
     }
+
+    /**
+     * Helper: Find the K-th missing positive integer across the array (1-indexed k).
+     */
+    public int kthMissingPositive(int[] nums, int k) {
+        int[] copy = nums.clone();
+        int n = copy.length;
+        for (int i = 0; i < n; i++) {
+            while (copy[i] >= 1 && copy[i] <= n && copy[copy[i] - 1] != copy[i]) {
+                swap(copy, i, copy[i] - 1);
+            }
+        }
+        Set<Integer> extras = new HashSet<>();
+        int missing = 0;
+        for (int i = 0; i < n; i++) {
+            if (copy[i] != i + 1) {
+                if (copy[i] > n) extras.add(copy[i]);
+                if (++missing == k) return i + 1;
+            }
+        }
+        int nextVal = n + 1;
+        while (true) {
+            if (!extras.contains(nextVal) && ++missing == k) {
+                return nextVal;
+            }
+            nextVal++;
+        }
+    }
 }
