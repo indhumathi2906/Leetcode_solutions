@@ -55,4 +55,25 @@ public class CyclicIndex_P4_FindDisappearedNumbers {
         }
         return missing;
     }
+
+    /**
+     * Approach 3: Modulo `(n + 1)` Addition Marking Preserving Original Magnitudes.
+     * Restores original input array cleanly before returning.
+     */
+    public List<Integer> findDisappearedNonDestructive(int[] nums) {
+        int n = nums.length;
+        int mod = n + 1;
+        for (int i = 0; i < n; i++) {
+            int val = nums[i] % mod;
+            nums[val - 1] += mod;
+        }
+        List<Integer> missing = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (nums[i] < mod) {
+                missing.add(i + 1);
+            }
+            nums[i] %= mod;
+        }
+        return missing;
+    }
 }
