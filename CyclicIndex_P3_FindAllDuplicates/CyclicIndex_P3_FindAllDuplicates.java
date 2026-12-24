@@ -29,4 +29,29 @@ public class CyclicIndex_P3_FindAllDuplicates {
         }
         return duplicates;
     }
+
+    /**
+     * Approach 2: Cyclic Swap Placement (Moves Every Unique Value to Index val - 1).
+     * Displaced elements staying out of position after swapping are the exact duplicates.
+     */
+    public List<Integer> findDuplicatesCyclicSwap(int[] nums) {
+        int[] copy = nums.clone();
+        int n = copy.length;
+        for (int i = 0; i < n; i++) {
+            while (copy[i] != copy[copy[i] - 1]) {
+                int target = copy[i] - 1;
+                int tmp = copy[i];
+                copy[i] = copy[target];
+                copy[target] = tmp;
+            }
+        }
+
+        List<Integer> duplicates = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (copy[i] != i + 1) {
+                duplicates.add(copy[i]);
+            }
+        }
+        return duplicates;
+    }
 }
