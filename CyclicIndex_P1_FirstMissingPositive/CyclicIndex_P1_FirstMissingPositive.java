@@ -34,4 +34,33 @@ public class CyclicIndex_P1_FirstMissingPositive {
         }
         return n + 1;
     }
+
+    /**
+     * Approach 2: Three-Pass In-Place Sign Marking.
+     * Clamps out-of-range values to (n + 1), then flips signs of seen indices.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public int firstMissingPositiveSignMark(int[] nums) {
+        if (nums == null || nums.length == 0) return 1;
+        int[] copy = nums.clone();
+        int n = copy.length;
+
+        for (int i = 0; i < n; i++) {
+            if (copy[i] <= 0 || copy[i] > n) {
+                copy[i] = n + 1;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            int val = Math.abs(copy[i]);
+            if (val <= n && copy[val - 1] > 0) {
+                copy[val - 1] = -copy[val - 1];
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            if (copy[i] > 0) {
+                return i + 1;
+            }
+        }
+        return n + 1;
+    }
 }
