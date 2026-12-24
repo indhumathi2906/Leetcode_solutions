@@ -10,6 +10,7 @@ import java.util.*;
 public class CyclicIndex_P5_CouplesHoldingHands {
 
     public int minSwapsCouples(int[] row) {
+        if (row == null || row.length <= 2) return 0;
         return 0;
     }
 }
