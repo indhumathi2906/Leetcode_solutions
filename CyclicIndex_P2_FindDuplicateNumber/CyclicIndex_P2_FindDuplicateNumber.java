@@ -45,6 +45,7 @@ public class CyclicIndex_P2_FindDuplicateNumber {
             for (int x : nums) {
                 if (x <= mid) countLE++;
             }
+            // By pigeonhole principle, > mid numbers in [1..mid] guarantees a duplicate <= mid
             if (countLE > mid) {
                 hi = mid;
             } else {
