@@ -63,4 +63,19 @@ public class CyclicIndex_P1_FirstMissingPositive {
         }
         return n + 1;
     }
+
+    /**
+     * Approach 3: HashSet Baseline (Non-Mutating Verification Helper).
+     */
+    public int firstMissingPositiveSet(int[] nums) {
+        Set<Integer> present = new HashSet<>();
+        for (int x : nums) {
+            if (x > 0) present.add(x);
+        }
+        int candidate = 1;
+        while (present.contains(candidate)) {
+            candidate++;
+        }
+        return candidate;
+    }
 }
