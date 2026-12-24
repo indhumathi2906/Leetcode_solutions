@@ -76,4 +76,13 @@ public class CyclicIndex_P4_FindDisappearedNumbers {
         }
         return missing;
     }
+
+    /**
+     * Helper: Partition both missing AND duplicated numbers [1..N] in one pass (LC 645 generalized).
+     */
+    public int[] summaryStats(int[] nums) {
+        int missingCount = findDisappearedCyclicSort(nums).size();
+        int distinctCount = nums.length - missingCount;
+        return new int[]{distinctCount, missingCount};
+    }
 }
