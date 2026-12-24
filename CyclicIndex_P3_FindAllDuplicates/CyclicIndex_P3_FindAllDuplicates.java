@@ -82,4 +82,12 @@ public class CyclicIndex_P3_FindAllDuplicates {
     public List<Integer> findDuplicatesNonMutating(int[] nums) {
         return findDuplicates(nums.clone());
     }
+
+    public static void main(String[] args) {
+        CyclicIndex_P3_FindAllDuplicates solver = new CyclicIndex_P3_FindAllDuplicates();
+        int[] nums = {4, 3, 2, 7, 8, 2, 3, 1};
+        System.out.println("Sign Flipping: " + solver.findDuplicatesNonMutating(nums));
+        System.out.println("Cyclic Swap: " + solver.findDuplicatesCyclicSwap(nums));
+        System.out.println("Modulo Encoding: " + solver.findDuplicatesModuloEncode(nums));
+    }
 }
