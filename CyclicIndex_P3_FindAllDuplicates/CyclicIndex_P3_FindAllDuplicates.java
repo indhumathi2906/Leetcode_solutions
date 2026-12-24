@@ -75,4 +75,11 @@ public class CyclicIndex_P3_FindAllDuplicates {
         }
         return duplicates;
     }
+
+    /**
+     * Helper: Non-destructive wrapper that finds duplicates without mutating caller's array.
+     */
+    public List<Integer> findDuplicatesNonMutating(int[] nums) {
+        return findDuplicates(nums.clone());
+    }
 }
