@@ -65,6 +65,7 @@ public class CyclicIndex_P3_FindAllDuplicates {
         int n = copy.length;
         int base = n + 1;
         for (int i = 0; i < n; i++) {
+            // Modulo `base = n + 1` decodes original value in [1..n] regardless of added offsets
             int orig = copy[i] % base;
             copy[orig - 1] += base;
         }
