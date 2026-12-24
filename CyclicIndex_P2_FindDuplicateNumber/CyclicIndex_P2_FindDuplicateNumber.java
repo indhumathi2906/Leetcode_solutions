@@ -75,4 +75,22 @@ public class CyclicIndex_P2_FindDuplicateNumber {
         }
         return duplicate;
     }
+
+    /**
+     * Helper: Compute cycle length inside functional graph i -> nums[i] using slow/fast pointers.
+     */
+    public int cycleLength(int[] nums) {
+        int slow = nums[0], fast = nums[0];
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+
+        int len = 0;
+        do {
+            slow = nums[slow];
+            len++;
+        } while (slow != fast);
+        return len;
+    }
 }
