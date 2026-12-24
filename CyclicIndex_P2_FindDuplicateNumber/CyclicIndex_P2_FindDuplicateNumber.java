@@ -29,4 +29,27 @@ public class CyclicIndex_P2_FindDuplicateNumber {
         }
         return slow;
     }
+
+    /**
+     * Approach 2: Pigeonhole Binary Search Over Value Range [1..N].
+     * Counts elements <= mid; if count > mid, the duplicate must reside in [1..mid].
+     * Time Complexity: O(N log N), Space Complexity: O(1), Read-Only Input.
+     */
+    public int findDuplicateBinarySearch(int[] nums) {
+        int lo = 1;
+        int hi = nums.length - 1;
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            int countLE = 0;
+            for (int x : nums) {
+                if (x <= mid) countLE++;
+            }
+            if (countLE > mid) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return lo;
+    }
 }
