@@ -10,6 +10,8 @@ import java.util.*;
 public class CyclicIndex_P3_FindAllDuplicates {
 
     public List<Integer> findDuplicates(int[] nums) {
-        return new ArrayList<>();
+        List<Integer> duplicates = new ArrayList<>();
+        if (nums == null || nums.length < 2) return duplicates;
+        return duplicates;
     }
 }
