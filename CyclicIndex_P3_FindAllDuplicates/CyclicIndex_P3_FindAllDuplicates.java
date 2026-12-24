@@ -54,4 +54,25 @@ public class CyclicIndex_P3_FindAllDuplicates {
         }
         return duplicates;
     }
+
+    /**
+     * Approach 3: In-Place Modulo-N Offset Frequency Encoding.
+     * Stores full multiplicity directly inside `nums[(x - 1) % n] += n + 1`.
+     */
+    public List<Integer> findDuplicatesModuloEncode(int[] nums) {
+        int[] copy = nums.clone();
+        int n = copy.length;
+        int base = n + 1;
+        for (int i = 0; i < n; i++) {
+            int orig = copy[i] % base;
+            copy[orig - 1] += base;
+        }
+        List<Integer> duplicates = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (copy[i] / base == 2) {
+                duplicates.add(i + 1);
+            }
+        }
+        return duplicates;
+    }
 }
