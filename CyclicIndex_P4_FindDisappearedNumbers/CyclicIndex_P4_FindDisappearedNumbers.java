@@ -31,4 +31,28 @@ public class CyclicIndex_P4_FindDisappearedNumbers {
         }
         return missing;
     }
+
+    /**
+     * Approach 2: Cyclic Placement Swap Variant.
+     * Time Complexity: O(N), Space Complexity: O(1) extra (on mutable array).
+     */
+    public List<Integer> findDisappearedCyclicSort(int[] nums) {
+        int[] copy = nums.clone();
+        int n = copy.length;
+        for (int i = 0; i < n; i++) {
+            while (copy[i] != copy[copy[i] - 1]) {
+                int target = copy[i] - 1;
+                int tmp = copy[i];
+                copy[i] = copy[target];
+                copy[target] = tmp;
+            }
+        }
+        List<Integer> missing = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (copy[i] != i + 1) {
+                missing.add(i + 1);
+            }
+        }
+        return missing;
+    }
 }
