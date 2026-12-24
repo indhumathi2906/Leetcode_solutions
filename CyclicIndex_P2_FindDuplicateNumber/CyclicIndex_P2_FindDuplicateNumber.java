@@ -7,10 +7,26 @@ package CyclicIndex_P2_FindDuplicateNumber;
  */
 public class CyclicIndex_P2_FindDuplicateNumber {
 
+    /**
+     * Approach 1: Floyd's Cycle Detection on Functional Graph i -> nums[i].
+     * Duplicate target has in-degree >= 2, making it the cycle entry point from index 0.
+     * Time Complexity: O(N), Space Complexity: O(1), Read-Only Input.
+     */
     public int findDuplicate(int[] nums) {
         if (nums == null || nums.length < 2) return -1;
         int slow = nums[0];
         int fast = nums[0];
-        return slow == fast ? slow : -1;
+
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+
+        slow = nums[0];
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[fast];
+        }
+        return slow;
     }
 }
