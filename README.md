@@ -393,6 +393,23 @@ A structured collection of 5 classic Expression Evaluation, Recursive Descent Pa
 
 ---
 
+## Cyclic Sort & In-Place Array Indexing Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Cyclic Sort, Sign-Marking, Pigeonhole Cycle, and Greedy Permutation Swap problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **CyclicIndex P1** | [41. First Missing Positive](https://leetcode.com/problems/first-missing-positive/) | [`CyclicIndex_P1_FirstMissingPositive/CyclicIndex_P1_FirstMissingPositive.java`](./CyclicIndex_P1_FirstMissingPositive/CyclicIndex_P1_FirstMissingPositive.java) | Cyclic Swap, Sign Mark, Kth Missing |
+| **CyclicIndex P2** | [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) | [`CyclicIndex_P2_FindDuplicateNumber/CyclicIndex_P2_FindDuplicateNumber.java`](./CyclicIndex_P2_FindDuplicateNumber/CyclicIndex_P2_FindDuplicateNumber.java) | Floyd's Cycle, Pigeonhole BS, Bitwise |
+| **CyclicIndex P3** | [442. Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/) | [`CyclicIndex_P3_FindAllDuplicates/CyclicIndex_P3_FindAllDuplicates.java`](./CyclicIndex_P3_FindAllDuplicates/CyclicIndex_P3_FindAllDuplicates.java) | Sign Flip, Cyclic Swap, Modulo Offset |
+| **CyclicIndex P4** | [448. Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) | [`CyclicIndex_P4_FindDisappearedNumbers/CyclicIndex_P4_FindDisappearedNumbers.java`](./CyclicIndex_P4_FindDisappearedNumbers/CyclicIndex_P4_FindDisappearedNumbers.java) | Sign Negation, Cyclic Sort, Restore Mod |
+| **CyclicIndex P5** | [765. Couples Holding Hands](https://leetcode.com/problems/couples-holding-hands/) | [`CyclicIndex_P5_CouplesHoldingHands/CyclicIndex_P5_CouplesHoldingHands.java`](./CyclicIndex_P5_CouplesHoldingHands/CyclicIndex_P5_CouplesHoldingHands.java) | Greedy `x^1` Swap, DSU Cycles, DFS |
+
+- **Combined Master Java File:** [`CyclicIndex_Solutions.java`](./CyclicIndex_Solutions.java)
+- **Full Documentation & Guide:** [`CyclicIndex_Collection.md`](./CyclicIndex_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
