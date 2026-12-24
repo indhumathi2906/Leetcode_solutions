@@ -114,4 +114,15 @@ public class CyclicIndex_P5_CouplesHoldingHands {
         }
         return count;
     }
+
+    public static void main(String[] args) {
+        CyclicIndex_P5_CouplesHoldingHands solver =
+                new CyclicIndex_P5_CouplesHoldingHands();
+        int[] row1 = {0, 2, 1, 3};
+        int[] row2 = {2, 0, 5, 4, 3, 1};
+        System.out.println("Greedy XOR Swaps (row1): " + solver.minSwapsCouples(row1));
+        System.out.println("DSU Cycle Swaps (row2): " + solver.minSwapsCouplesDSU(row2));
+        System.out.println("Cycle DFS Swaps (row2): " + solver.minSwapsCouplesCycleDFS(row2));
+        System.out.println("Already Paired (row2): " + solver.initiallyPairedCouples(row2));
+    }
 }
