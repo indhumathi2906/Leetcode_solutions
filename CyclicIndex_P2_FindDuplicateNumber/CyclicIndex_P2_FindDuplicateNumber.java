@@ -22,6 +22,7 @@ public class CyclicIndex_P2_FindDuplicateNumber {
             fast = nums[nums[fast]];
         } while (slow != fast);
 
+        // Distance from index 0 to cycle entry matches remaining steps from meeting node
         slow = nums[0];
         while (slow != fast) {
             slow = nums[slow];
