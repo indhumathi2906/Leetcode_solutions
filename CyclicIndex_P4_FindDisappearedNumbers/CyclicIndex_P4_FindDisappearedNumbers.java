@@ -20,6 +20,7 @@ public class CyclicIndex_P4_FindDisappearedNumbers {
 
         for (int i = 0; i < nums.length; i++) {
             int idx = Math.abs(nums[i]) - 1;
+            // Flip positive marker strictly once so duplicates leave nums[idx] negative
             if (nums[idx] > 0) {
                 nums[idx] = -nums[idx];
             }
