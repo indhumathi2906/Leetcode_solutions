@@ -46,4 +46,34 @@ public class StockDP_P5_BuySellStockWithFee {
         }
         return profit;
     }
+
+    /**
+     * Approach 3: Track Both Maximum Profit AND Minimum Transaction Count Realizing It.
+     */
+    public int[] maxProfitAndMinTrades(int[] prices, int fee) {
+        if (prices == null || prices.length <= 1) return new int[]{0, 0};
+        int cash = 0, cashTrades = 0;
+        int hold = -prices[0], holdTrades = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+            int sellVal = hold + prices[i] - fee;
+            int nextCash = cash, nextCashTrades = cashTrades;
+            if (sellVal > cash || (sellVal == cash && holdTrades + 1 < cashTrades)) {
+                nextCash = sellVal;
+                nextCashTrades = holdTrades + 1;
+            }
+
+            int buyVal = cash - prices[i];
+            int nextHold = hold, nextHoldTrades = holdTrades;
+            if (buyVal > hold || (buyVal == hold && cashTrades < holdTrades)) {
+                nextHold = buyVal;
+                nextHoldTrades = cashTrades;
+            }
+            cash = nextCash;
+            cashTrades = nextCashTrades;
+            hold = nextHold;
+            holdTrades = nextHoldTrades;
+        }
+        return new int[]{cash, cashTrades};
+    }
 }
