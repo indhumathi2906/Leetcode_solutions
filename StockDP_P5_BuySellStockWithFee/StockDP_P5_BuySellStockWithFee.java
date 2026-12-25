@@ -57,6 +57,7 @@ public class StockDP_P5_BuySellStockWithFee {
         int hold = -prices[0], holdTrades = 0;
 
         for (int i = 1; i < prices.length; i++) {
+            // Tie-breaking prefers equal maximum profit with fewer fee-paying round trips
             int sellVal = hold + prices[i] - fee;
             int nextCash = cash, nextCashTrades = cashTrades;
             if (sellVal > cash || (sellVal == cash && holdTrades + 1 < cashTrades)) {
