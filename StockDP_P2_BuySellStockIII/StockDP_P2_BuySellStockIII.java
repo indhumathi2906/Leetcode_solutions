@@ -57,4 +57,23 @@ public class StockDP_P2_BuySellStockIII {
         }
         return combined;
     }
+
+    /**
+     * Approach 3: General K=2 Tabulated Transaction DP (`dp[t][day]`).
+     * Maintains running `maxDiff = max(dp[t-1][j] - prices[j])` for O(K * N) complexity.
+     */
+    public int maxProfitTabulated(int[] prices) {
+        if (prices == null || prices.length <= 1) return 0;
+        int n = prices.length;
+        int[][] dp = new int[3][n];
+
+        for (int t = 1; t <= 2; t++) {
+            int maxDiff = -prices[0];
+            for (int d = 1; d < n; d++) {
+                dp[t][d] = Math.max(dp[t][d - 1], prices[d] + maxDiff);
+                maxDiff = Math.max(maxDiff, dp[t - 1][d] - prices[d]);
+            }
+        }
+        return dp[2][n - 1];
+    }
 }
