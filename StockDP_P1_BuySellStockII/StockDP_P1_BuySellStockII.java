@@ -38,6 +38,7 @@ public class StockDP_P1_BuySellStockII {
 
         for (int i = 1; i < prices.length; i++) {
             int nextCash = Math.max(cash, hold + prices[i]);
+            // Transition allows selling and buying on the same day without violating single-share cap
             int nextHold = Math.max(hold, cash - prices[i]);
             cash = nextCash;
             hold = nextHold;
