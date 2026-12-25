@@ -24,6 +24,7 @@ public class StockDP_P3_BuySellStockIV {
     public int maxProfit(int k, int[] prices) {
         if (k <= 0 || prices == null || prices.length <= 1) return 0;
         int n = prices.length;
+        // At most floor(N / 2) non-overlapping up-swings can ever exist in an N-day array
         if (k >= n / 2) return unlimitedTradesProfit(prices);
 
         int[] buy = new int[k + 1];
