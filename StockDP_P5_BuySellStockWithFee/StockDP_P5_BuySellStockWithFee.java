@@ -76,4 +76,12 @@ public class StockDP_P5_BuySellStockWithFee {
         }
         return new int[]{cash, cashTrades};
     }
+
+    /**
+     * Helper: Compute total commission fees paid across the minimum-trade optimal plan.
+     */
+    public int totalFeesPaid(int[] prices, int fee) {
+        int[] stats = maxProfitAndMinTrades(prices, fee);
+        return stats[1] * fee;
+    }
 }
