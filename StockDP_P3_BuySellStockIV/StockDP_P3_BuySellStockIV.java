@@ -99,4 +99,15 @@ public class StockDP_P3_BuySellStockIV {
         for (int g : gains) total += g;
         return total;
     }
+
+    /**
+     * Helper: Return diminishing marginal profit gained by adding each extra allowed trade 1..k.
+     */
+    public int[] marginalProfitCurve(int k, int[] prices) {
+        int[] curve = new int[k + 1];
+        for (int t = 1; t <= k; t++) {
+            curve[t] = maxProfit(t, prices);
+        }
+        return curve;
+    }
 }
