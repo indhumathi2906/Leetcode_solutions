@@ -9,10 +9,19 @@ import java.util.*;
  */
 public class StockDP_P1_BuySellStockII {
 
+    /**
+     * Approach 1: Greedy Adjacent Positive Slope Capture.
+     * Any multi-day uphill segment decomposes cleanly into unit-day positive increments.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
     public int maxProfit(int[] prices) {
-        if (prices == null || prices.length <= 1) {
-            return 0;
+        if (prices == null || prices.length <= 1) return 0;
+        int profit = 0;
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] > prices[i - 1]) {
+                profit += prices[i] - prices[i - 1];
+            }
         }
-        return 0;
+        return profit;
     }
 }
