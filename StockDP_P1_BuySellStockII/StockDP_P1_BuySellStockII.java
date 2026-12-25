@@ -63,4 +63,23 @@ public class StockDP_P1_BuySellStockII {
         }
         return profit;
     }
+
+    /**
+     * Helper: Extract minimal list of (buyDay, sellDay) swing pairs realizing maximum profit.
+     */
+    public List<int[]> extractOptimalSwings(int[] prices) {
+        List<int[]> trades = new ArrayList<>();
+        if (prices == null || prices.length <= 1) return trades;
+        int i = 0, n = prices.length;
+        while (i < n - 1) {
+            while (i < n - 1 && prices[i] >= prices[i + 1]) i++;
+            int buyDay = i;
+            while (i < n - 1 && prices[i] <= prices[i + 1]) i++;
+            int sellDay = i;
+            if (sellDay > buyDay) {
+                trades.add(new int[]{buyDay, sellDay});
+            }
+        }
+        return trades;
+    }
 }
