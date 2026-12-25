@@ -84,4 +84,16 @@ public class StockDP_P5_BuySellStockWithFee {
         int[] stats = maxProfitAndMinTrades(prices, fee);
         return stats[1] * fee;
     }
+
+    public static void main(String[] args) {
+        StockDP_P5_BuySellStockWithFee solver = new StockDP_P5_BuySellStockWithFee();
+        int[] prices = {1, 3, 2, 8, 4, 9};
+        int fee = 2;
+        int[] stats = solver.maxProfitAndMinTrades(prices, fee);
+        System.out.println("State DP Profit: " + solver.maxProfit(prices, fee));
+        System.out.println("Greedy Hysteresis Profit: "
+                + solver.maxProfitGreedyHysteresis(prices, fee));
+        System.out.println("Optimal Profit=" + stats[0] + ", MinTrades=" + stats[1]
+                + ", FeesPaid=" + solver.totalFeesPaid(prices, fee));
+    }
 }
