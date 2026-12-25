@@ -82,4 +82,15 @@ public class StockDP_P1_BuySellStockII {
         }
         return trades;
     }
+
+    public static void main(String[] args) {
+        StockDP_P1_BuySellStockII solver = new StockDP_P1_BuySellStockII();
+        int[] prices = {7, 1, 5, 3, 6, 4};
+        System.out.println("Greedy Positive Slopes: " + solver.maxProfit(prices));
+        System.out.println("State Machine DP: " + solver.maxProfitStateDP(prices));
+        System.out.println("Peak-Valley Swings: " + solver.maxProfitPeakValley(prices));
+        for (int[] t : solver.extractOptimalSwings(prices)) {
+            System.out.println("Trade day " + t[0] + " -> day " + t[1]);
+        }
+    }
 }
