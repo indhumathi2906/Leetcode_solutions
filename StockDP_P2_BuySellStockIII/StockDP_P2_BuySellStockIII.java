@@ -76,4 +76,32 @@ public class StockDP_P2_BuySellStockIII {
         }
         return dp[2][n - 1];
     }
+
+    /**
+     * Helper: Find the optimal split day dividing first and second non-overlapping trades.
+     */
+    public int findOptimalSplitDay(int[] prices) {
+        if (prices == null || prices.length <= 1) return 0;
+        int n = prices.length;
+        int[] left = new int[n];
+        int minP = prices[0];
+        for (int i = 1; i < n; i++) {
+            minP = Math.min(minP, prices[i]);
+            left[i] = Math.max(left[i - 1], prices[i] - minP);
+        }
+        int[] right = new int[n];
+        int maxP = prices[n - 1];
+        for (int i = n - 2; i >= 0; i--) {
+            maxP = Math.max(maxP, prices[i]);
+            right[i] = Math.max(right[i + 1], maxP - prices[i]);
+        }
+        int bestDay = 0, bestSum = -1;
+        for (int i = 0; i < n; i++) {
+            if (left[i] + right[i] > bestSum) {
+                bestSum = left[i] + right[i];
+                bestDay = i;
+            }
+        }
+        return bestDay;
+    }
 }
