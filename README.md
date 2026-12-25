@@ -410,6 +410,23 @@ A structured collection of 5 classic Cyclic Sort, Sign-Marking, Pigeonhole Cycle
 
 ---
 
+## Stock State-Machine DP Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Stock Trading Finite State Machine, Limited-K Transaction, Cooldown, and Transaction-Fee DP problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **StockDP P1** | [122. Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) | [`StockDP_P1_BuySellStockII/StockDP_P1_BuySellStockII.java`](./StockDP_P1_BuySellStockII/StockDP_P1_BuySellStockII.java) | Greedy Slopes, `hold/cash` FSM, Peak-Valley |
+| **StockDP P2** | [123. Best Time to Buy and Sell Stock III](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) | [`StockDP_P2_BuySellStockIII/StockDP_P2_BuySellStockIII.java`](./StockDP_P2_BuySellStockIII/StockDP_P2_BuySellStockIII.java) | 4-State FSM, Bidirectional DP, Tabulated |
+| **StockDP P3** | [188. Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/) | [`StockDP_P3_BuySellStockIV/StockDP_P3_BuySellStockIV.java`](./StockDP_P3_BuySellStockIV/StockDP_P3_BuySellStockIV.java) | Rolling $O(K)$ DP, 2D DP, Heap Swing Merge |
+| **StockDP P4** | [309. Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/) | [`StockDP_P4_BuySellStockCooldown/StockDP_P4_BuySellStockCooldown.java`](./StockDP_P4_BuySellStockCooldown/StockDP_P4_BuySellStockCooldown.java) | 3-State FSM, Generalized Cooldown, Trace |
+| **StockDP P5** | [714. Best Time to Buy and Sell Stock with Transaction Fee](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/) | [`StockDP_P5_BuySellStockWithFee/StockDP_P5_BuySellStockWithFee.java`](./StockDP_P5_BuySellStockWithFee/StockDP_P5_BuySellStockWithFee.java) | Fee FSM, Greedy Hysteresis, Min-Trade Tie |
+
+- **Combined Master Java File:** [`StockDP_Solutions.java`](./StockDP_Solutions.java)
+- **Full Documentation & Guide:** [`StockDP_Collection.md`](./StockDP_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
