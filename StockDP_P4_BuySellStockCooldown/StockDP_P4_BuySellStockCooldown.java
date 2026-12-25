@@ -67,6 +67,7 @@ public class StockDP_P4_BuySellStockCooldown {
         if (holding == 0) {
             doAction = -prices[day] + dfs(prices, day + 1, 1, memo);
         } else {
+            // Selling skips day + 1 directly to day + 2 to enforce mandatory 1-day cooldown
             doAction = prices[day] + dfs(prices, day + 2, 0, memo);
         }
         memo[day][holding] = Math.max(doNothing, doAction);
