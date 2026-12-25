@@ -23,6 +23,7 @@ public class StockDP_P4_BuySellStockCooldown {
         for (int i = 1; i < prices.length; i++) {
             int prevSold = sold;
             sold = hold + prices[i];
+            // Buying is strictly permitted from `rest`, never directly from `prevSold`
             hold = Math.max(hold, rest - prices[i]);
             rest = Math.max(rest, prevSold);
         }
