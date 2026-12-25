@@ -28,4 +28,23 @@ public class StockDP_P4_BuySellStockCooldown {
         }
         return Math.max(sold, rest);
     }
+
+    /**
+     * Approach 2: General `c`-Day Cooldown Tabular DP (`c = 1` Here).
+     * Explicit arrays make arbitrary multi-day cooldowns trivial to parameterize.
+     */
+    public int maxProfitGeneralizedCooldown(int[] prices, int cooldownDays) {
+        if (prices == null || prices.length <= 1) return 0;
+        int n = prices.length;
+        int[] cash = new int[n];
+        int[] hold = new int[n];
+        hold[0] = -prices[0];
+
+        for (int i = 1; i < n; i++) {
+            cash[i] = Math.max(cash[i - 1], hold[i - 1] + prices[i]);
+            int eligibleCash = (i - cooldownDays - 1 >= 0) ? cash[i - cooldownDays - 1] : 0;
+            hold[i] = Math.max(hold[i - 1], eligibleCash - prices[i]);
+        }
+        return cash[n - 1];
+    }
 }
