@@ -25,4 +25,25 @@ public class StockDP_P5_BuySellStockWithFee {
         }
         return cash;
     }
+
+    /**
+     * Approach 2: Greedy Effective-Buy Hysteresis Tracker.
+     * Maintains `effectiveBuy = price + fee` so dipping at least `fee` resets cost basis cleanly.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public int maxProfitGreedyHysteresis(int[] prices, int fee) {
+        if (prices == null || prices.length <= 1) return 0;
+        int effectiveBuy = prices[0] + fee;
+        int profit = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] + fee < effectiveBuy) {
+                effectiveBuy = prices[i] + fee;
+            } else if (prices[i] > effectiveBuy) {
+                profit += prices[i] - effectiveBuy;
+                effectiveBuy = prices[i];
+            }
+        }
+        return profit;
+    }
 }
