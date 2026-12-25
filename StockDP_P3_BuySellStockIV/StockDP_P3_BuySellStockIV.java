@@ -58,4 +58,45 @@ public class StockDP_P3_BuySellStockIV {
         }
         return dp[k][n - 1];
     }
+
+    /**
+     * Approach 3: Min-Heap + Stack Valley/Peak Swing Merging (O(N log N) Even for Huge K).
+     * Extracts all positive rising swings and repeatedly merges/drops minimum-loss swings until <= k remain.
+     */
+    public int maxProfitHeapMerge(int k, int[] prices) {
+        if (k <= 0 || prices == null || prices.length <= 1) return 0;
+        int n = prices.length;
+        Deque<int[]> stack = new ArrayDeque<>();
+        PriorityQueue<Integer> gains = new PriorityQueue<>();
+
+        int v = 0, p = 0;
+        while (p < n) {
+            for (v = p; v < n - 1 && prices[v] >= prices[v + 1]; v++);
+            for (p = v + 1; p < n && prices[p] >= prices[p - 1]; p++);
+            p--;
+            if (v >= p) break;
+
+            while (!stack.isEmpty() && prices[v] < prices[stack.peek()[0]]) {
+                int[] prev = stack.pop();
+                gains.offer(prices[prev[1]] - prices[prev[0]]);
+            }
+            while (!stack.isEmpty() && prices[p] >= prices[stack.peek()[1]]) {
+                int[] prev = stack.pop();
+                gains.offer(prices[prev[1]] - prices[v]);
+                v = prev[0];
+            }
+            stack.push(new int[]{v, p});
+            p++;
+        }
+        while (!stack.isEmpty()) {
+            int[] rem = stack.pop();
+            gains.offer(prices[rem[1]] - prices[rem[0]]);
+        }
+        while (gains.size() > k) {
+            gains.poll();
+        }
+        int total = 0;
+        for (int g : gains) total += g;
+        return total;
+    }
 }
