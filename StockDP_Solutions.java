@@ -44,4 +44,36 @@ public class StockDP_Solutions {
         }
         return sell[k];
     }
+
+    // 4. LC 309: Best Time to Buy and Sell Stock with Cooldown
+    public static int maxProfitCooldown(int[] prices) {
+        if (prices.length <= 1) return 0;
+        int hold = -prices[0], sold = 0, rest = 0;
+        for (int i = 1; i < prices.length; i++) {
+            int prevSold = sold;
+            sold = hold + prices[i];
+            hold = Math.max(hold, rest - prices[i]);
+            rest = Math.max(rest, prevSold);
+        }
+        return Math.max(sold, rest);
+    }
+
+    // 5. LC 714: Best Time to Buy and Sell Stock with Transaction Fee
+    public static int maxProfitWithFee(int[] prices, int fee) {
+        int cash = 0, hold = -prices[0];
+        for (int i = 1; i < prices.length; i++) {
+            int prevCash = cash;
+            cash = Math.max(cash, hold + prices[i] - fee);
+            hold = Math.max(hold, prevCash - prices[i]);
+        }
+        return cash;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Stock II: " + maxProfitII(new int[]{7, 1, 5, 3, 6, 4}));
+        System.out.println("Stock III: " + maxProfitIII(new int[]{3, 3, 5, 0, 0, 3, 1, 4}));
+        System.out.println("Stock IV (k=2): " + maxProfitIV(2, new int[]{3, 2, 6, 5, 0, 3}));
+        System.out.println("Cooldown: " + maxProfitCooldown(new int[]{1, 2, 3, 0, 2}));
+        System.out.println("Fee (fee=2): " + maxProfitWithFee(new int[]{1, 3, 2, 8, 4, 9}, 2));
+    }
 }
