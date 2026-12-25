@@ -28,4 +28,33 @@ public class StockDP_P2_BuySellStockIII {
         }
         return sell2;
     }
+
+    /**
+     * Approach 2: Bidirectional Prefix-Suffix Peak Split DP.
+     * Computes max 1-trade profit in [0..i] from left and [i..n-1] from right, then takes max sum.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
+    public int maxProfitBidirectional(int[] prices) {
+        if (prices == null || prices.length <= 1) return 0;
+        int n = prices.length;
+        int[] leftProfit = new int[n];
+        int minPrice = prices[0];
+        for (int i = 1; i < n; i++) {
+            minPrice = Math.min(minPrice, prices[i]);
+            leftProfit[i] = Math.max(leftProfit[i - 1], prices[i] - minPrice);
+        }
+
+        int[] rightProfit = new int[n];
+        int maxPrice = prices[n - 1];
+        for (int i = n - 2; i >= 0; i--) {
+            maxPrice = Math.max(maxPrice, prices[i]);
+            rightProfit[i] = Math.max(rightProfit[i + 1], maxPrice - prices[i]);
+        }
+
+        int combined = 0;
+        for (int i = 0; i < n; i++) {
+            combined = Math.max(combined, leftProfit[i] + rightProfit[i]);
+        }
+        return combined;
+    }
 }
