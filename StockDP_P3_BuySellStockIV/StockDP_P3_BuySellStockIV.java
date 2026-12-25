@@ -33,6 +33,7 @@ public class StockDP_P3_BuySellStockIV {
 
         for (int price : prices) {
             for (int t = 1; t <= k; t++) {
+                // Iterating t ascending lets `sell[t-1]` reflect same-day optimal profit for t-1 trades
                 buy[t] = Math.max(buy[t], sell[t - 1] - price);
                 sell[t] = Math.max(sell[t], buy[t] + price);
             }
