@@ -24,4 +24,23 @@ public class StockDP_P1_BuySellStockII {
         }
         return profit;
     }
+
+    /**
+     * Approach 2: Finite State Machine DP (`cash` vs `hold`).
+     * Generalizes directly to fees, cooldowns, and short-selling constraints.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public int maxProfitStateDP(int[] prices) {
+        if (prices == null || prices.length <= 1) return 0;
+        int cash = 0;
+        int hold = -prices[0];
+
+        for (int i = 1; i < prices.length; i++) {
+            int nextCash = Math.max(cash, hold + prices[i]);
+            int nextHold = Math.max(hold, cash - prices[i]);
+            cash = nextCash;
+            hold = nextHold;
+        }
+        return cash;
+    }
 }
