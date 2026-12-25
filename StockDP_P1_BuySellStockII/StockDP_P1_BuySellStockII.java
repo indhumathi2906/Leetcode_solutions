@@ -10,6 +10,9 @@ import java.util.*;
 public class StockDP_P1_BuySellStockII {
 
     public int maxProfit(int[] prices) {
+        if (prices == null || prices.length <= 1) {
+            return 0;
+        }
         return 0;
     }
 }
