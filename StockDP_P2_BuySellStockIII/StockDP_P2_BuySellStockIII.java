@@ -104,4 +104,13 @@ public class StockDP_P2_BuySellStockIII {
         }
         return bestDay;
     }
+
+    public static void main(String[] args) {
+        StockDP_P2_BuySellStockIII solver = new StockDP_P2_BuySellStockIII();
+        int[] prices = {3, 3, 5, 0, 0, 3, 1, 4};
+        System.out.println("4-State FSM: " + solver.maxProfit(prices));
+        System.out.println("Bidirectional DP: " + solver.maxProfitBidirectional(prices));
+        System.out.println("Tabulated K=2: " + solver.maxProfitTabulated(prices));
+        System.out.println("Optimal Split Day: " + solver.findOptimalSplitDay(prices));
+    }
 }
