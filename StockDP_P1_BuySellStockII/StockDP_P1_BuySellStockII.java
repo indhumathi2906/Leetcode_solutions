@@ -43,4 +43,24 @@ public class StockDP_P1_BuySellStockII {
         }
         return cash;
     }
+
+    /**
+     * Approach 3: Explicit Peak-Valley Swing Matcher.
+     * Captures exact minimum valleys and maximum peaks for fewer executed trades.
+     */
+    public int maxProfitPeakValley(int[] prices) {
+        if (prices == null || prices.length <= 1) return 0;
+        int i = 0;
+        int n = prices.length;
+        int profit = 0;
+
+        while (i < n - 1) {
+            while (i < n - 1 && prices[i] >= prices[i + 1]) i++;
+            int valley = prices[i];
+            while (i < n - 1 && prices[i] <= prices[i + 1]) i++;
+            int peak = prices[i];
+            profit += peak - valley;
+        }
+        return profit;
+    }
 }
