@@ -71,4 +71,39 @@ public class StockDP_P4_BuySellStockCooldown {
         memo[day][holding] = Math.max(doNothing, doAction);
         return memo[day][holding];
     }
+
+    /**
+     * Helper: Reconstruct daily action sequence ("BUY", "SELL", "COOLDOWN/REST").
+     */
+    public List<String> traceActionPlan(int[] prices) {
+        List<String> plan = new ArrayList<>();
+        if (prices == null || prices.length == 0) return plan;
+        int n = prices.length;
+        Integer[][] memo = new Integer[n][2];
+        dfs(prices, 0, 0, memo);
+
+        int day = 0, holding = 0;
+        while (day < n) {
+            int skip = (day + 1 < n) ? dfs(prices, day + 1, holding, memo) : 0;
+            int act = (holding == 0)
+                    ? -prices[day] + dfs(prices, day + 1, 1, memo)
+                    : prices[day] + dfs(prices, day + 2, 0, memo);
+            if (act > skip) {
+                if (holding == 0) {
+                    plan.add("BUY@" + prices[day]);
+                    holding = 1;
+                    day++;
+                } else {
+                    plan.add("SELL@" + prices[day]);
+                    if (day + 1 < n) plan.add("COOLDOWN");
+                    holding = 0;
+                    day += 2;
+                }
+            } else {
+                plan.add("REST");
+                day++;
+            }
+        }
+        return plan;
+    }
 }
