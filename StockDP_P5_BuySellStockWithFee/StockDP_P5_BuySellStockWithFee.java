@@ -41,6 +41,7 @@ public class StockDP_P5_BuySellStockWithFee {
                 effectiveBuy = prices[i] + fee;
             } else if (prices[i] > effectiveBuy) {
                 profit += prices[i] - effectiveBuy;
+                // Setting effectiveBuy = prices[i] (without +fee) lets rising climbs extend fee-free
                 effectiveBuy = prices[i];
             }
         }
