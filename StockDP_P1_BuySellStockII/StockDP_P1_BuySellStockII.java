@@ -19,6 +19,7 @@ public class StockDP_P1_BuySellStockII {
         int profit = 0;
         for (int i = 1; i < prices.length; i++) {
             if (prices[i] > prices[i - 1]) {
+                // Telescoping sum property: (p[b]-p[a]) equals sum of adjacent upward steps
                 profit += prices[i] - prices[i - 1];
             }
         }
