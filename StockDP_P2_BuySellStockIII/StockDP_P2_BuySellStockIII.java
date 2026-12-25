@@ -23,6 +23,7 @@ public class StockDP_P2_BuySellStockIII {
         for (int price : prices) {
             buy1 = Math.max(buy1, -price);
             sell1 = Math.max(sell1, buy1 + price);
+            // Reinvest proceeds from 1st completed trade into 2nd buy position
             buy2 = Math.max(buy2, sell1 - price);
             sell2 = Math.max(sell2, buy2 + price);
         }
