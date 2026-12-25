@@ -47,4 +47,28 @@ public class StockDP_P4_BuySellStockCooldown {
         }
         return cash[n - 1];
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Search (`memo[day][holding]`).
+     */
+    public int maxProfitMemo(int[] prices) {
+        if (prices == null || prices.length <= 1) return 0;
+        Integer[][] memo = new Integer[prices.length][2];
+        return dfs(prices, 0, 0, memo);
+    }
+
+    private int dfs(int[] prices, int day, int holding, Integer[][] memo) {
+        if (day >= prices.length) return 0;
+        if (memo[day][holding] != null) return memo[day][holding];
+
+        int doNothing = dfs(prices, day + 1, holding, memo);
+        int doAction;
+        if (holding == 0) {
+            doAction = -prices[day] + dfs(prices, day + 1, 1, memo);
+        } else {
+            doAction = prices[day] + dfs(prices, day + 2, 0, memo);
+        }
+        memo[day][holding] = Math.max(doNothing, doAction);
+        return memo[day][holding];
+    }
 }
