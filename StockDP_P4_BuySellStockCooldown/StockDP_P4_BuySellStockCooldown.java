@@ -106,4 +106,14 @@ public class StockDP_P4_BuySellStockCooldown {
         }
         return plan;
     }
+
+    public static void main(String[] args) {
+        StockDP_P4_BuySellStockCooldown solver = new StockDP_P4_BuySellStockCooldown();
+        int[] prices = {1, 2, 3, 0, 2};
+        System.out.println("3-State FSM: " + solver.maxProfit(prices));
+        System.out.println("Generalized (1-day): "
+                + solver.maxProfitGeneralizedCooldown(prices, 1));
+        System.out.println("Memoized DFS: " + solver.maxProfitMemo(prices));
+        System.out.println("Action Trace: " + solver.traceActionPlan(prices));
+    }
 }
