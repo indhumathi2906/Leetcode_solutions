@@ -8,10 +8,21 @@ import java.util.*;
  */
 public class StockDP_P5_BuySellStockWithFee {
 
+    /**
+     * Approach 1: O(1)-Space `cash` vs `hold` Finite State Machine DP.
+     * Deducts `fee` once upon each sell transition without integer overflow risk.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
     public int maxProfit(int[] prices, int fee) {
         if (prices == null || prices.length <= 1) return 0;
         int cash = 0;
         int hold = -prices[0];
-        return Math.max(cash, hold + prices[0] - fee);
+
+        for (int i = 1; i < prices.length; i++) {
+            int prevCash = cash;
+            cash = Math.max(cash, hold + prices[i] - fee);
+            hold = Math.max(hold, prevCash - prices[i]);
+        }
+        return cash;
     }
 }
