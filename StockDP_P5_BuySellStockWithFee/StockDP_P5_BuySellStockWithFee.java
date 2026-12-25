@@ -9,6 +9,9 @@ import java.util.*;
 public class StockDP_P5_BuySellStockWithFee {
 
     public int maxProfit(int[] prices, int fee) {
-        return 0;
+        if (prices == null || prices.length <= 1) return 0;
+        int cash = 0;
+        int hold = -prices[0];
+        return Math.max(cash, hold + prices[0] - fee);
     }
 }
