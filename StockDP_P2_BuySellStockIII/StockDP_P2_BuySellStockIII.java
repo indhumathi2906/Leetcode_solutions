@@ -54,6 +54,7 @@ public class StockDP_P2_BuySellStockIII {
 
         int combined = 0;
         for (int i = 0; i < n; i++) {
+            // Day i can serve as sell day of trade 1 and/or buy day of trade 2 cleanly
             combined = Math.max(combined, leftProfit[i] + rightProfit[i]);
         }
         return combined;
