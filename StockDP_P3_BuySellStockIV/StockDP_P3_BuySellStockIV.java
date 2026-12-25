@@ -38,4 +38,24 @@ public class StockDP_P3_BuySellStockIV {
         }
         return sell[k];
     }
+
+    /**
+     * Approach 2: Explicit 2D Transaction Table DP (`dp[t][day]`).
+     * Supports backtracking exact transaction intervals afterward.
+     */
+    public int maxProfit2D(int k, int[] prices) {
+        if (k <= 0 || prices == null || prices.length <= 1) return 0;
+        int n = prices.length;
+        if (k >= n / 2) return unlimitedTradesProfit(prices);
+
+        int[][] dp = new int[k + 1][n];
+        for (int t = 1; t <= k; t++) {
+            int bestPrev = -prices[0];
+            for (int d = 1; d < n; d++) {
+                dp[t][d] = Math.max(dp[t][d - 1], prices[d] + bestPrev);
+                bestPrev = Math.max(bestPrev, dp[t - 1][d] - prices[d]);
+            }
+        }
+        return dp[k][n - 1];
+    }
 }
