@@ -110,4 +110,14 @@ public class StockDP_P3_BuySellStockIV {
         }
         return curve;
     }
+
+    public static void main(String[] args) {
+        StockDP_P3_BuySellStockIV solver = new StockDP_P3_BuySellStockIV();
+        int[] prices = {3, 2, 6, 5, 0, 3};
+        System.out.println("Rolling O(K) DP (k=2): " + solver.maxProfit(2, prices));
+        System.out.println("2D Table DP (k=2): " + solver.maxProfit2D(2, prices));
+        System.out.println("Heap-Merge O(N log N) (k=2): " + solver.maxProfitHeapMerge(2, prices));
+        System.out.println("Marginal Curve k=0..3: "
+                + Arrays.toString(solver.marginalProfitCurve(3, prices)));
+    }
 }
