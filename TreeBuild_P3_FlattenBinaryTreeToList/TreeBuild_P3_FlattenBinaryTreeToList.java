@@ -38,4 +38,22 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
             curr = curr.right;
         }
     }
+
+    /**
+     * Approach 2: Reverse Post-Order Recursion (Right -> Left -> Root).
+     * Builds the flattened chain from tail to head cleanly via `prev[0]`.
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
+    public void flattenReversePostOrder(TreeNode root) {
+        flattenRec(root, new TreeNode[]{null});
+    }
+
+    private void flattenRec(TreeNode node, TreeNode[] nextHead) {
+        if (node == null) return;
+        flattenRec(node.right, nextHead);
+        flattenRec(node.left, nextHead);
+        node.right = nextHead[0];
+        node.left = null;
+        nextHead[0] = node;
+    }
 }
