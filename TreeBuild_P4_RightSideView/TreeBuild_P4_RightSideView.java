@@ -92,4 +92,20 @@ public class TreeBuild_P4_RightSideView {
         }
         return view;
     }
+
+    /**
+     * Helper: Compute symmetrical Left Side View (first element per depth via Root->Left->Right).
+     */
+    public List<Integer> leftSideView(TreeNode root) {
+        List<Integer> view = new ArrayList<>();
+        dfsLeftFirst(root, 0, view);
+        return view;
+    }
+
+    private void dfsLeftFirst(TreeNode node, int depth, List<Integer> view) {
+        if (node == null) return;
+        if (depth == view.size()) view.add(node.val);
+        dfsLeftFirst(node.left, depth + 1, view);
+        dfsLeftFirst(node.right, depth + 1, view);
+    }
 }
