@@ -99,4 +99,20 @@ public class TreeBuild_P1_ConstructPreorderInorder {
         }
         return root;
     }
+
+    /**
+     * Helper: Collect inorder traversal to verify reconstructed tree matches original input.
+     */
+    public List<Integer> collectInorder(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        inorderDfs(root, res);
+        return res;
+    }
+
+    private void inorderDfs(TreeNode node, List<Integer> res) {
+        if (node == null) return;
+        inorderDfs(node.left, res);
+        res.add(node.val);
+        inorderDfs(node.right, res);
+    }
 }
