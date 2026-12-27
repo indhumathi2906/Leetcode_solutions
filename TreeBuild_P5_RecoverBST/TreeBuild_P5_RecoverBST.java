@@ -131,4 +131,26 @@ public class TreeBuild_P5_RecoverBST {
         if (node.val <= min || node.val >= max) return false;
         return checkBounds(node.left, min, node.val) && checkBounds(node.right, node.val, max);
     }
+
+    private static TreeNode swappedBstSample() {
+        TreeNode r = new TreeNode(3);
+        r.left = new TreeNode(1);
+        r.right = new TreeNode(4);
+        r.right.left = new TreeNode(2);
+        return r;
+    }
+
+    public static void main(String[] args) {
+        TreeBuild_P5_RecoverBST solver = new TreeBuild_P5_RecoverBST();
+        TreeNode morris = swappedBstSample();
+        TreeNode iter = swappedBstSample();
+        TreeNode rec = swappedBstSample();
+        System.out.println("Initially Valid BST: " + solver.isValidBST(morris));
+        solver.recoverTree(morris);
+        solver.recoverTreeIterative(iter);
+        solver.recoverTreeRecursive(rec);
+        System.out.println("Morris Valid=" + solver.isValidBST(morris)
+                + ", Iterative Valid=" + solver.isValidBST(iter)
+                + ", Recursive Valid=" + solver.isValidBST(rec));
+    }
 }
