@@ -115,4 +115,17 @@ public class TreeBuild_P1_ConstructPreorderInorder {
         res.add(node.val);
         inorderDfs(node.right, res);
     }
+
+    public static void main(String[] args) {
+        TreeBuild_P1_ConstructPreorderInorder solver =
+                new TreeBuild_P1_ConstructPreorderInorder();
+        int[] preorder = {3, 9, 20, 15, 7};
+        int[] inorder = {9, 3, 15, 20, 7};
+        TreeNode t1 = solver.buildTree(preorder, inorder);
+        TreeNode t2 = solver.buildTreeNoMap(preorder, inorder);
+        TreeNode t3 = solver.buildTreeIterative(preorder, inorder);
+        System.out.println("HashMap Builder Inorder: " + solver.collectInorder(t1));
+        System.out.println("No-Map Sentinel Inorder: " + solver.collectInorder(t2));
+        System.out.println("Iterative Stack Inorder: " + solver.collectInorder(t3));
+    }
 }
