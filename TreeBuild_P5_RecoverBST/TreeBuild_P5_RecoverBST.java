@@ -48,6 +48,7 @@ public class TreeBuild_P5_RecoverBST {
                     pred.right = curr;
                     curr = curr.left;
                 } else {
+                    // Sever temporary Morris thread before processing `curr` so tree structure remains intact
                     pred.right = null;
                     if (prev != null && prev.val > curr.val) {
                         if (first == null) first = prev;
