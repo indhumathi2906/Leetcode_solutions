@@ -19,5 +19,10 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
     }
 
     public void flatten(TreeNode root) {
+        if (root == null) return;
+        TreeNode curr = root;
+        while (curr != null) {
+            curr = curr.right;
+        }
     }
 }
