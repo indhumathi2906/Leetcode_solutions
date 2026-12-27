@@ -75,4 +75,20 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
             curr.left = null;
         }
     }
+
+    /**
+     * Helper: Traverse flattened right-skewed chain and verify all left pointers are null.
+     */
+    public List<Integer> verifyFlattenedChain(TreeNode root) {
+        List<Integer> values = new ArrayList<>();
+        TreeNode cur = root;
+        while (cur != null) {
+            if (cur.left != null) {
+                throw new IllegalStateException("Non-null left child at value " + cur.val);
+            }
+            values.add(cur.val);
+            cur = cur.right;
+        }
+        return values;
+    }
 }
