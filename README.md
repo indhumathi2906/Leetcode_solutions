@@ -427,6 +427,23 @@ A structured collection of 5 classic Stock Trading Finite State Machine, Limited
 
 ---
 
+## Binary Tree Construction & Structural Transformations Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Tree Reconstruction, Morris `O(1)` Flattening, Silhouette View, and In-Place BST Recovery problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **TreeBuild P1** | [105. Construct Preorder + Inorder](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | [`TreeBuild_P1_ConstructPreorderInorder/TreeBuild_P1_ConstructPreorderInorder.java`](./TreeBuild_P1_ConstructPreorderInorder/TreeBuild_P1_ConstructPreorderInorder.java) | HashMap Cursor, Sentinel $O(H)$, Stack |
+| **TreeBuild P2** | [106. Construct Inorder + Postorder](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) | [`TreeBuild_P2_ConstructInorderPostorder/TreeBuild_P2_ConstructInorderPostorder.java`](./TreeBuild_P2_ConstructInorderPostorder/TreeBuild_P2_ConstructInorderPostorder.java) | Reverse Postorder, Sentinel, Stack |
+| **TreeBuild P3** | [114. Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) | [`TreeBuild_P3_FlattenBinaryTreeToList/TreeBuild_P3_FlattenBinaryTreeToList.java`](./TreeBuild_P3_FlattenBinaryTreeToList/TreeBuild_P3_FlattenBinaryTreeToList.java) | Morris $O(1)$, Reverse Post-Order, Stack |
+| **TreeBuild P4** | [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | [`TreeBuild_P4_RightSideView/TreeBuild_P4_RightSideView.java`](./TreeBuild_P4_RightSideView/TreeBuild_P4_RightSideView.java) | Right-First DFS, BFS Level, Left View |
+| **TreeBuild P5** | [99. Recover Binary Search Tree](https://leetcode.com/problems/recover-binary-search-tree/) | [`TreeBuild_P5_RecoverBST/TreeBuild_P5_RecoverBST.java`](./TreeBuild_P5_RecoverBST/TreeBuild_P5_RecoverBST.java) | Morris $O(1)$, Stack Inorder, Recursive |
+
+- **Combined Master Java File:** [`TreeBuild_Solutions.java`](./TreeBuild_Solutions.java)
+- **Full Documentation & Guide:** [`TreeBuild_Collection.md`](./TreeBuild_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
