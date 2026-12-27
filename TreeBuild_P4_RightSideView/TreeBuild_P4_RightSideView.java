@@ -38,4 +38,28 @@ public class TreeBuild_P4_RightSideView {
         dfsRightFirst(node.right, depth + 1, view);
         dfsRightFirst(node.left, depth + 1, view);
     }
+
+    /**
+     * Approach 2: Level-Order BFS Capturing Final Element per Level.
+     * Time Complexity: O(N), Space Complexity: O(W) where W is max tree width.
+     */
+    public List<Integer> rightSideViewBFS(TreeNode root) {
+        List<Integer> view = new ArrayList<>();
+        if (root == null) return view;
+
+        Deque<TreeNode> queue = new ArrayDeque<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode cur = queue.poll();
+                if (i == size - 1) {
+                    view.add(cur.val);
+                }
+                if (cur.left != null) queue.offer(cur.left);
+                if (cur.right != null) queue.offer(cur.right);
+            }
+        }
+        return view;
+    }
 }
