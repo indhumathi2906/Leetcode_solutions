@@ -45,6 +45,7 @@ public class TreeBuild_P1_ConstructPreorderInorder {
         int rootVal = preorder[preCursor[0]++];
         TreeNode root = new TreeNode(rootVal);
         int mid = inorderIdx.get(rootVal);
+        // Must construct left subtree before right so preorder cursor advances in pre-order
         root.left = buildSubtree(preorder, preCursor, inLeft, mid - 1, inorderIdx);
         root.right = buildSubtree(preorder, preCursor, mid + 1, inRight, inorderIdx);
         return root;
