@@ -71,4 +71,32 @@ public class TreeBuild_P1_ConstructPreorderInorder {
         root.right = buildWithStop(pre, in, cursors, stopVal);
         return root;
     }
+
+    /**
+     * Approach 3: Iterative Monotonic Preorder Stack Builder.
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
+    public TreeNode buildTreeIterative(int[] preorder, int[] inorder) {
+        if (preorder == null || preorder.length == 0) return null;
+        TreeNode root = new TreeNode(preorder[0]);
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+        int inIdx = 0;
+
+        for (int i = 1; i < preorder.length; i++) {
+            TreeNode node = stack.peek();
+            if (node.val != inorder[inIdx]) {
+                node.left = new TreeNode(preorder[i]);
+                stack.push(node.left);
+            } else {
+                while (!stack.isEmpty() && stack.peek().val == inorder[inIdx]) {
+                    node = stack.pop();
+                    inIdx++;
+                }
+                node.right = new TreeNode(preorder[i]);
+                stack.push(node.right);
+            }
+        }
+        return root;
+    }
 }
