@@ -99,4 +99,20 @@ public class TreeBuild_P2_ConstructInorderPostorder {
         }
         return root;
     }
+
+    /**
+     * Helper: Collect postorder list for exact roundtrip verification.
+     */
+    public List<Integer> collectPostorder(TreeNode root) {
+        List<Integer> res = new ArrayList<>();
+        postDfs(root, res);
+        return res;
+    }
+
+    private void postDfs(TreeNode node, List<Integer> res) {
+        if (node == null) return;
+        postDfs(node.left, res);
+        postDfs(node.right, res);
+        res.add(node.val);
+    }
 }
