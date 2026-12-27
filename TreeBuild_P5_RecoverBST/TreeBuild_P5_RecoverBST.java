@@ -33,6 +33,7 @@ public class TreeBuild_P5_RecoverBST {
         while (curr != null) {
             if (curr.left == null) {
                 if (prev != null && prev.val > curr.val) {
+                    // Record `prev` only on first inversion, and update `second` on every inversion
                     if (first == null) first = prev;
                     second = curr;
                 }
