@@ -19,6 +19,10 @@ public class TreeBuild_P2_ConstructInorderPostorder {
     }
 
     public TreeNode buildTree(int[] inorder, int[] postorder) {
-        return null;
+        if (inorder == null || postorder == null || inorder.length == 0
+                || inorder.length != postorder.length) {
+            return null;
+        }
+        return new TreeNode(postorder[postorder.length - 1]);
     }
 }
