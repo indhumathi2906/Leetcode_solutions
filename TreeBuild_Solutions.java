@@ -64,4 +64,60 @@ public class TreeBuild_Solutions {
             cur = cur.right;
         }
     }
+
+    // 4. LC 199: Binary Tree Right Side View
+    public static List<Integer> rightSideView(TreeNode root) {
+        List<Integer> view = new ArrayList<>();
+        rightDfs(root, 0, view);
+        return view;
+    }
+
+    private static void rightDfs(TreeNode node, int depth, List<Integer> view) {
+        if (node == null) return;
+        if (depth == view.size()) view.add(node.val);
+        rightDfs(node.right, depth + 1, view);
+        rightDfs(node.left, depth + 1, view);
+    }
+
+    // 5. LC 99: Recover Binary Search Tree (Morris O(1))
+    public static void recoverTree(TreeNode root) {
+        TreeNode cur = root, prev = null, first = null, second = null;
+        while (cur != null) {
+            if (cur.left == null) {
+                if (prev != null && prev.val > cur.val) {
+                    if (first == null) first = prev;
+                    second = cur;
+                }
+                prev = cur;
+                cur = cur.right;
+            } else {
+                TreeNode pred = cur.left;
+                while (pred.right != null && pred.right != cur) pred = pred.right;
+                if (pred.right == null) {
+                    pred.right = cur;
+                    cur = cur.left;
+                } else {
+                    pred.right = null;
+                    if (prev != null && prev.val > cur.val) {
+                        if (first == null) first = prev;
+                        second = cur;
+                    }
+                    prev = cur;
+                    cur = cur.right;
+                }
+            }
+        }
+        if (first != null && second != null) {
+            int tmp = first.val;
+            first.val = second.val;
+            second.val = tmp;
+        }
+    }
+
+    public static void main(String[] args) {
+        TreeNode built = buildFromPreIn(new int[]{3, 9, 20, 15, 7}, new int[]{9, 3, 15, 20, 7});
+        System.out.println("Right Side View: " + rightSideView(built));
+        flatten(built);
+        System.out.println("Flattened root.right.val: " + built.right.val);
+    }
 }
