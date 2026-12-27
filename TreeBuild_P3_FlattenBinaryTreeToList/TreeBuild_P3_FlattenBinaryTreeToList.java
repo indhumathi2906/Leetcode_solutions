@@ -56,4 +56,23 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
         node.left = null;
         nextHead[0] = node;
     }
+
+    /**
+     * Approach 3: Iterative Preorder Stack Linker.
+     */
+    public void flattenIterativeStack(TreeNode root) {
+        if (root == null) return;
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+
+        while (!stack.isEmpty()) {
+            TreeNode curr = stack.pop();
+            if (curr.right != null) stack.push(curr.right);
+            if (curr.left != null) stack.push(curr.left);
+            if (!stack.isEmpty()) {
+                curr.right = stack.peek();
+            }
+            curr.left = null;
+        }
+    }
 }
