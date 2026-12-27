@@ -118,4 +118,17 @@ public class TreeBuild_P5_RecoverBST {
         refs[0] = node;
         inorderRecover(node.right, refs);
     }
+
+    /**
+     * Helper: Check whether the tree satisfies strict BST ordering after recovery.
+     */
+    public boolean isValidBST(TreeNode root) {
+        return checkBounds(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private boolean checkBounds(TreeNode node, long min, long max) {
+        if (node == null) return true;
+        if (node.val <= min || node.val >= max) return false;
+        return checkBounds(node.left, min, node.val) && checkBounds(node.right, node.val, max);
+    }
 }
