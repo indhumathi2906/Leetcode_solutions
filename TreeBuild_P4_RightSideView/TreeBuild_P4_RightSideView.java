@@ -20,6 +20,8 @@ public class TreeBuild_P4_RightSideView {
     }
 
     public List<Integer> rightSideView(TreeNode root) {
-        return new ArrayList<>();
+        List<Integer> view = new ArrayList<>();
+        if (root == null) return view;
+        return view;
     }
 }
