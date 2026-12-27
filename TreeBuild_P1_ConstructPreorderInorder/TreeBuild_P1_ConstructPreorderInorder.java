@@ -19,6 +19,10 @@ public class TreeBuild_P1_ConstructPreorderInorder {
     }
 
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        return null;
+        if (preorder == null || inorder == null || preorder.length == 0
+                || preorder.length != inorder.length) {
+            return null;
+        }
+        return new TreeNode(preorder[0]);
     }
 }
