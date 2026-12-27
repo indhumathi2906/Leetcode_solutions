@@ -20,5 +20,12 @@ public class TreeBuild_P5_RecoverBST {
     }
 
     public void recoverTree(TreeNode root) {
+        if (root == null) return;
+        TreeNode first = null, second = null;
+        if (first != null && second != null) {
+            int tmp = first.val;
+            first.val = second.val;
+            second.val = tmp;
+        }
     }
 }
