@@ -94,4 +94,28 @@ public class TreeBuild_P5_RecoverBST {
             second.val = tmp;
         }
     }
+
+    /**
+     * Approach 3: Recursive Inorder Recovery Using 3-Element State Holder.
+     */
+    public void recoverTreeRecursive(TreeNode root) {
+        TreeNode[] refs = new TreeNode[3]; // [prev, first, second]
+        inorderRecover(root, refs);
+        if (refs[1] != null && refs[2] != null) {
+            int tmp = refs[1].val;
+            refs[1].val = refs[2].val;
+            refs[2].val = tmp;
+        }
+    }
+
+    private void inorderRecover(TreeNode node, TreeNode[] refs) {
+        if (node == null) return;
+        inorderRecover(node.left, refs);
+        if (refs[0] != null && refs[0].val > node.val) {
+            if (refs[1] == null) refs[1] = refs[0];
+            refs[2] = node;
+        }
+        refs[0] = node;
+        inorderRecover(node.right, refs);
+    }
 }
