@@ -19,9 +19,45 @@ public class TreeBuild_P5_RecoverBST {
         }
     }
 
+    /**
+     * Approach 1: Morris Inorder Traversal (True O(1) Auxiliary Space).
+     * Detects 1 adjacent inversion OR 2 separated inversions in sorted inorder stream.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
     public void recoverTree(TreeNode root) {
-        if (root == null) return;
-        TreeNode first = null, second = null;
+        TreeNode first = null;
+        TreeNode second = null;
+        TreeNode prev = null;
+        TreeNode curr = root;
+
+        while (curr != null) {
+            if (curr.left == null) {
+                if (prev != null && prev.val > curr.val) {
+                    if (first == null) first = prev;
+                    second = curr;
+                }
+                prev = curr;
+                curr = curr.right;
+            } else {
+                TreeNode pred = curr.left;
+                while (pred.right != null && pred.right != curr) {
+                    pred = pred.right;
+                }
+                if (pred.right == null) {
+                    pred.right = curr;
+                    curr = curr.left;
+                } else {
+                    pred.right = null;
+                    if (prev != null && prev.val > curr.val) {
+                        if (first == null) first = prev;
+                        second = curr;
+                    }
+                    prev = curr;
+                    curr = curr.right;
+                }
+            }
+        }
+
         if (first != null && second != null) {
             int tmp = first.val;
             first.val = second.val;
