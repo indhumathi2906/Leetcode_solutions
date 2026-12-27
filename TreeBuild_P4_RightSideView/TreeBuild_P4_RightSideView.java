@@ -54,6 +54,7 @@ public class TreeBuild_P4_RightSideView {
             int size = queue.size();
             for (int i = 0; i < size; i++) {
                 TreeNode cur = queue.poll();
+                // Left-to-right level sweep guarantees the last polled node is the level's right edge
                 if (i == size - 1) {
                     view.add(cur.val);
                 }
