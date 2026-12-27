@@ -90,6 +90,7 @@ public class TreeBuild_P2_ConstructInorderPostorder {
                 node.right = new TreeNode(postorder[i]);
                 stack.push(node.right);
             } else {
+                // Unwind completed right-spine nodes until hitting the parent receiving a left child
                 while (!stack.isEmpty() && stack.peek().val == inorder[inIdx]) {
                     node = stack.pop();
                     inIdx--;
