@@ -91,4 +91,28 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
         }
         return values;
     }
+
+    private static TreeNode buildSample() {
+        TreeNode r = new TreeNode(1);
+        r.left = new TreeNode(2);
+        r.right = new TreeNode(5);
+        r.left.left = new TreeNode(3);
+        r.left.right = new TreeNode(4);
+        r.right.right = new TreeNode(6);
+        return r;
+    }
+
+    public static void main(String[] args) {
+        TreeBuild_P3_FlattenBinaryTreeToList solver =
+                new TreeBuild_P3_FlattenBinaryTreeToList();
+        TreeNode a = buildSample();
+        TreeNode b = buildSample();
+        TreeNode c = buildSample();
+        solver.flatten(a);
+        solver.flattenReversePostOrder(b);
+        solver.flattenIterativeStack(c);
+        System.out.println("Morris O(1): " + solver.verifyFlattenedChain(a));
+        System.out.println("Reverse Post-Order: " + solver.verifyFlattenedChain(b));
+        System.out.println("Iterative Stack: " + solver.verifyFlattenedChain(c));
+    }
 }
