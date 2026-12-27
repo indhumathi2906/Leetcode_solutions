@@ -68,6 +68,7 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
 
         while (!stack.isEmpty()) {
             TreeNode curr = stack.pop();
+            // Push right child first so left child sits on top as immediate preorder successor
             if (curr.right != null) stack.push(curr.right);
             if (curr.left != null) stack.push(curr.left);
             if (!stack.isEmpty()) {
