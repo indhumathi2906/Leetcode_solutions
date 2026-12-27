@@ -62,4 +62,34 @@ public class TreeBuild_P4_RightSideView {
         }
         return view;
     }
+
+    /**
+     * Approach 3: Iterative Right-First Stack Search Tracking `(node, depth)`.
+     */
+    public List<Integer> rightSideViewIterative(TreeNode root) {
+        List<Integer> view = new ArrayList<>();
+        if (root == null) return view;
+
+        Deque<TreeNode> nodeStack = new ArrayDeque<>();
+        Deque<Integer> depthStack = new ArrayDeque<>();
+        nodeStack.push(root);
+        depthStack.push(0);
+
+        while (!nodeStack.isEmpty()) {
+            TreeNode node = nodeStack.pop();
+            int depth = depthStack.pop();
+            if (depth == view.size()) {
+                view.add(node.val);
+            }
+            if (node.left != null) {
+                nodeStack.push(node.left);
+                depthStack.push(depth + 1);
+            }
+            if (node.right != null) {
+                nodeStack.push(node.right);
+                depthStack.push(depth + 1);
+            }
+        }
+        return view;
+    }
 }
