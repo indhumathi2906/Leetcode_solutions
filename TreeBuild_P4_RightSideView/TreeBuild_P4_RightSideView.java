@@ -19,9 +19,23 @@ public class TreeBuild_P4_RightSideView {
         }
     }
 
+    /**
+     * Approach 1: Right-First Preorder DFS (`Root -> Right -> Left`).
+     * The very first node visited at any `depth == view.size()` is the rightmost node at that depth.
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
     public List<Integer> rightSideView(TreeNode root) {
         List<Integer> view = new ArrayList<>();
-        if (root == null) return view;
+        dfsRightFirst(root, 0, view);
         return view;
+    }
+
+    private void dfsRightFirst(TreeNode node, int depth, List<Integer> view) {
+        if (node == null) return;
+        if (depth == view.size()) {
+            view.add(node.val);
+        }
+        dfsRightFirst(node.right, depth + 1, view);
+        dfsRightFirst(node.left, depth + 1, view);
     }
 }
