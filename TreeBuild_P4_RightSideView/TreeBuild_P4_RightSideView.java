@@ -108,4 +108,18 @@ public class TreeBuild_P4_RightSideView {
         dfsLeftFirst(node.left, depth + 1, view);
         dfsLeftFirst(node.right, depth + 1, view);
     }
+
+    public static void main(String[] args) {
+        TreeBuild_P4_RightSideView solver = new TreeBuild_P4_RightSideView();
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.right = new TreeNode(5);
+        root.left.right.left = new TreeNode(7);
+        root.right.right = new TreeNode(4);
+        System.out.println("Right-First DFS: " + solver.rightSideView(root));
+        System.out.println("Level-Order BFS: " + solver.rightSideViewBFS(root));
+        System.out.println("Iterative DFS: " + solver.rightSideViewIterative(root));
+        System.out.println("Left Side View: " + solver.leftSideView(root));
+    }
 }
