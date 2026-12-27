@@ -49,4 +49,26 @@ public class TreeBuild_P1_ConstructPreorderInorder {
         root.right = buildSubtree(preorder, preCursor, mid + 1, inRight, inorderIdx);
         return root;
     }
+
+    /**
+     * Approach 2: Zero-Map O(N) Sentinel Stop-Boundary Recursion.
+     * Eliminates HashMap overhead using `stopVal` from ancestor frame.
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
+    public TreeNode buildTreeNoMap(int[] preorder, int[] inorder) {
+        if (preorder == null || inorder == null || preorder.length == 0) return null;
+        int[] cursors = {0, 0}; // cursors[0] = preIdx, cursors[1] = inIdx
+        return buildWithStop(preorder, inorder, cursors, Integer.MAX_VALUE);
+    }
+
+    private TreeNode buildWithStop(int[] pre, int[] in, int[] cursors, long stopVal) {
+        if (cursors[0] >= pre.length || in[cursors[1]] == stopVal) {
+            return null;
+        }
+        TreeNode root = new TreeNode(pre[cursors[0]++]);
+        root.left = buildWithStop(pre, in, cursors, root.val);
+        cursors[1]++;
+        root.right = buildWithStop(pre, in, cursors, stopVal);
+        return root;
+    }
 }
