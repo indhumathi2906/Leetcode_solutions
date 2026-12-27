@@ -32,6 +32,7 @@ public class TreeBuild_P4_RightSideView {
 
     private void dfsRightFirst(TreeNode node, int depth, List<Integer> view) {
         if (node == null) return;
+        // Right-first traversal ensures first arrival at a brand-new depth is rightmost
         if (depth == view.size()) {
             view.add(node.val);
         }
