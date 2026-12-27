@@ -90,6 +90,7 @@ public class TreeBuild_P1_ConstructPreorderInorder {
                 node.left = new TreeNode(preorder[i]);
                 stack.push(node.left);
             } else {
+                // Pop finished left-chain ancestors until finding the exact parent branching right
                 while (!stack.isEmpty() && stack.peek().val == inorder[inIdx]) {
                     node = stack.pop();
                     inIdx++;
