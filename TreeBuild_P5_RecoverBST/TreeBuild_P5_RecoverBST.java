@@ -64,4 +64,34 @@ public class TreeBuild_P5_RecoverBST {
             second.val = tmp;
         }
     }
+
+    /**
+     * Approach 2: Iterative Inorder Stack Swap Recovery (Does Not Temporarily Mutate Tree Links).
+     * Time Complexity: O(N), Space Complexity: O(H).
+     */
+    public void recoverTreeIterative(TreeNode root) {
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode curr = root;
+        TreeNode prev = null, first = null, second = null;
+
+        while (curr != null || !stack.isEmpty()) {
+            while (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            }
+            curr = stack.pop();
+            if (prev != null && prev.val > curr.val) {
+                if (first == null) first = prev;
+                second = curr;
+            }
+            prev = curr;
+            curr = curr.right;
+        }
+
+        if (first != null && second != null) {
+            int tmp = first.val;
+            first.val = second.val;
+            second.val = tmp;
+        }
+    }
 }
