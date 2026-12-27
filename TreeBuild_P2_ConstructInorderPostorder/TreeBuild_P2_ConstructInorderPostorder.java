@@ -18,11 +18,36 @@ public class TreeBuild_P2_ConstructInorderPostorder {
         }
     }
 
+    /**
+     * Approach 1: O(N) HashMap Lookup + Right-First Postorder Cursor Decrement.
+     * Reading postorder backward yields Root -> Right -> Left, so build Right subtree first.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
     public TreeNode buildTree(int[] inorder, int[] postorder) {
         if (inorder == null || postorder == null || inorder.length == 0
                 || inorder.length != postorder.length) {
             return null;
         }
-        return new TreeNode(postorder[postorder.length - 1]);
+        Map<Integer, Integer> inorderIdx = new HashMap<>(inorder.length * 2);
+        for (int i = 0; i < inorder.length; i++) {
+            inorderIdx.put(inorder[i], i);
+        }
+        int[] postCursor = {postorder.length - 1};
+        return build(postorder, postCursor, 0, inorder.length - 1, inorderIdx);
+    }
+
+    private TreeNode build(
+            int[] postorder,
+            int[] postCursor,
+            int inLeft,
+            int inRight,
+            Map<Integer, Integer> inorderIdx) {
+        if (inLeft > inRight) return null;
+        int rootVal = postorder[postCursor[0]--];
+        TreeNode root = new TreeNode(rootVal);
+        int mid = inorderIdx.get(rootVal);
+        root.right = build(postorder, postCursor, mid + 1, inRight, inorderIdx);
+        root.left = build(postorder, postCursor, inLeft, mid - 1, inorderIdx);
+        return root;
     }
 }
