@@ -18,10 +18,23 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
         }
     }
 
+    /**
+     * Approach 1: Morris-Style O(1) Space In-Place Predecessor Rewiring.
+     * Links rightmost node of `curr.left` to `curr.right`, then promotes `curr.left` to `curr.right`.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
     public void flatten(TreeNode root) {
-        if (root == null) return;
         TreeNode curr = root;
         while (curr != null) {
+            if (curr.left != null) {
+                TreeNode predecessor = curr.left;
+                while (predecessor.right != null) {
+                    predecessor = predecessor.right;
+                }
+                predecessor.right = curr.right;
+                curr.right = curr.left;
+                curr.left = null;
+            }
             curr = curr.right;
         }
     }
