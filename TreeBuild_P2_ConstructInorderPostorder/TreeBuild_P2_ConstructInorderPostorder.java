@@ -46,6 +46,7 @@ public class TreeBuild_P2_ConstructInorderPostorder {
         int rootVal = postorder[postCursor[0]--];
         TreeNode root = new TreeNode(rootVal);
         int mid = inorderIdx.get(rootVal);
+        // Postorder reversed visits Root -> Right -> Left, so right child must be built before left
         root.right = build(postorder, postCursor, mid + 1, inRight, inorderIdx);
         root.left = build(postorder, postCursor, inLeft, mid - 1, inorderIdx);
         return root;
