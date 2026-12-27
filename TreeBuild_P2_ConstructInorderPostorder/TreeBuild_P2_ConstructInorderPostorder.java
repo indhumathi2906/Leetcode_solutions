@@ -71,4 +71,32 @@ public class TreeBuild_P2_ConstructInorderPostorder {
         root.left = buildReverseStop(in, post, cursors, stopVal);
         return root;
     }
+
+    /**
+     * Approach 3: Iterative Mirror Stack Builder Scanning Right-to-Left.
+     */
+    public TreeNode buildTreeIterative(int[] inorder, int[] postorder) {
+        if (postorder == null || postorder.length == 0) return null;
+        int n = postorder.length;
+        TreeNode root = new TreeNode(postorder[n - 1]);
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        stack.push(root);
+        int inIdx = n - 1;
+
+        for (int i = n - 2; i >= 0; i--) {
+            TreeNode node = stack.peek();
+            if (node.val != inorder[inIdx]) {
+                node.right = new TreeNode(postorder[i]);
+                stack.push(node.right);
+            } else {
+                while (!stack.isEmpty() && stack.peek().val == inorder[inIdx]) {
+                    node = stack.pop();
+                    inIdx--;
+                }
+                node.left = new TreeNode(postorder[i]);
+                stack.push(node.left);
+            }
+        }
+        return root;
+    }
 }
