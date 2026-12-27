@@ -31,6 +31,7 @@ public class TreeBuild_P3_FlattenBinaryTreeToList {
                 while (predecessor.right != null) {
                     predecessor = predecessor.right;
                 }
+                // Attach original right subtree onto tail of left subtree before shifting left -> right
                 predecessor.right = curr.right;
                 curr.right = curr.left;
                 curr.left = null;
