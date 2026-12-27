@@ -50,4 +50,25 @@ public class TreeBuild_P2_ConstructInorderPostorder {
         root.left = build(postorder, postCursor, inLeft, mid - 1, inorderIdx);
         return root;
     }
+
+    /**
+     * Approach 2: Zero-Map Reverse Sentinel Stop-Boundary Recursion.
+     * Walks both postorder and inorder from the right end with O(H) auxiliary space.
+     */
+    public TreeNode buildTreeNoMap(int[] inorder, int[] postorder) {
+        if (inorder == null || inorder.length == 0) return null;
+        int[] cursors = {postorder.length - 1, inorder.length - 1};
+        return buildReverseStop(inorder, postorder, cursors, Integer.MAX_VALUE);
+    }
+
+    private TreeNode buildReverseStop(int[] in, int[] post, int[] cursors, long stopVal) {
+        if (cursors[0] < 0 || in[cursors[1]] == stopVal) {
+            return null;
+        }
+        TreeNode root = new TreeNode(post[cursors[0]--]);
+        root.right = buildReverseStop(in, post, cursors, root.val);
+        cursors[1]--;
+        root.left = buildReverseStop(in, post, cursors, stopVal);
+        return root;
+    }
 }
