@@ -444,6 +444,23 @@ A structured collection of 5 classic Tree Reconstruction, Morris `O(1)` Flatteni
 
 ---
 
+## 2D Grid & Matrix Dynamic Programming Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic 2D Grid DP, Reverse Health Transitions, Maximal Square Compression, Dual-Walker Round-Trip DP, and Falling Path problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **GridDP P1** | [64. Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/) | [`GridDP_P1_MinimumPathSum/GridDP_P1_MinimumPathSum.java`](./GridDP_P1_MinimumPathSum/GridDP_P1_MinimumPathSum.java) | $O(C)$ Rolling DP, 2D DP, Path Trace |
+| **GridDP P2** | [174. Dungeon Game](https://leetcode.com/problems/dungeon-game/) | [`GridDP_P2_DungeonGame/GridDP_P2_DungeonGame.java`](./GridDP_P2_DungeonGame/GridDP_P2_DungeonGame.java) | Reverse $O(C)$ DP, 2D Reverse, Memo DFS |
+| **GridDP P3** | [221. Maximal Square](https://leetcode.com/problems/maximal-square/) | [`GridDP_P3_MaximalSquare/GridDP_P3_MaximalSquare.java`](./GridDP_P3_MaximalSquare/GridDP_P3_MaximalSquare.java) | `prevDiag` $O(C)$ DP, 2D DP, Histogram |
+| **GridDP P4** | [741. Cherry Pickup](https://leetcode.com/problems/cherry-pickup/) | [`GridDP_P4_CherryPickup/GridDP_P4_CherryPickup.java`](./GridDP_P4_CherryPickup/GridDP_P4_CherryPickup.java) | 3D Memo Dual-Walker, $O(N^2)$ Step Roll |
+| **GridDP P5** | [931. Minimum Falling Path Sum](https://leetcode.com/problems/minimum-falling-path-sum/) | [`GridDP_P5_MinFallingPathSum/GridDP_P5_MinFallingPathSum.java`](./GridDP_P5_MinFallingPathSum/GridDP_P5_MinFallingPathSum.java) | Rolling $O(N)$ DP, Top-2 Non-Adj, Trace |
+
+- **Combined Master Java File:** [`GridDP_Solutions.java`](./GridDP_Solutions.java)
+- **Full Documentation & Guide:** [`GridDP_Collection.md`](./GridDP_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
