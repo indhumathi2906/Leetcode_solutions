@@ -69,4 +69,29 @@ public class GridDP_P5_MinFallingPathSum {
         }
         return best1;
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Column Search.
+     */
+    public int minFallingPathSumMemo(int[][] matrix) {
+        int n = matrix.length;
+        Integer[][] memo = new Integer[n][n];
+        int ans = Integer.MAX_VALUE;
+        for (int c = 0; c < n; c++) {
+            ans = Math.min(ans, dfs(matrix, 0, c, memo));
+        }
+        return ans;
+    }
+
+    private int dfs(int[][] grid, int r, int c, Integer[][] memo) {
+        int n = grid.length;
+        if (c < 0 || c >= n) return Integer.MAX_VALUE / 2;
+        if (r == n - 1) return grid[r][c];
+        if (memo[r][c] != null) return memo[r][c];
+
+        int bestNext = Math.min(dfs(grid, r + 1, c, memo),
+                Math.min(dfs(grid, r + 1, c - 1, memo), dfs(grid, r + 1, c + 1, memo)));
+        memo[r][c] = grid[r][c] + bestNext;
+        return memo[r][c];
+    }
 }
