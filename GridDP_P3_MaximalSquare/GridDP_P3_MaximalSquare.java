@@ -108,4 +108,18 @@ public class GridDP_P3_MaximalSquare {
         }
         return totalSquares;
     }
+
+    public static void main(String[] args) {
+        GridDP_P3_MaximalSquare solver = new GridDP_P3_MaximalSquare();
+        char[][] mat = {
+            {'1', '0', '1', '0', '0'},
+            {'1', '0', '1', '1', '1'},
+            {'1', '1', '1', '1', '1'},
+            {'1', '0', '0', '1', '0'}
+        };
+        System.out.println("1D Rolling Square Area: " + solver.maximalSquare(mat));
+        System.out.println("2D DP Square Area: " + solver.maximalSquare2D(mat));
+        System.out.println("Histogram Square Area: " + solver.maximalSquareHistogram(mat));
+        System.out.println("Total Square Submatrices: " + solver.countAllSquareSubmatrices(mat));
+    }
 }
