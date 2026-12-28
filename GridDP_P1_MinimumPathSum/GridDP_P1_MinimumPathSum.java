@@ -10,6 +10,14 @@ import java.util.*;
 public class GridDP_P1_MinimumPathSum {
 
     public int minPathSum(int[][] grid) {
-        return 0;
+        if (grid == null || grid.length == 0 || grid[0].length == 0) return 0;
+        int m = grid.length;
+        int n = grid[0].length;
+        int[] dp = new int[n];
+        dp[0] = grid[0][0];
+        for (int c = 1; c < n; c++) {
+            dp[c] = dp[c - 1] + grid[0][c];
+        }
+        return m == 1 ? dp[n - 1] : 0;
     }
 }
