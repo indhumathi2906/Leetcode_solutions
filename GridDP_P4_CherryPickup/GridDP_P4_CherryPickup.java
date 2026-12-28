@@ -72,6 +72,7 @@ public class GridDP_P4_CherryPickup {
             for (int r1 = rMin; r1 <= rMax; r1++) {
                 int c1 = t - r1;
                 if (grid[r1][c1] == -1) continue;
+                // Symmetry r2 >= r1 avoids recomputing symmetric walker pairs (r1,r2) vs (r2,r1)
                 for (int r2 = r1; r2 <= rMax; r2++) {
                     int c2 = t - r2;
                     if (grid[r2][c2] == -1) continue;
