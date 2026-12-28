@@ -127,4 +127,19 @@ public class GridDP_P5_MinFallingPathSum {
         }
         return cols;
     }
+
+    public static void main(String[] args) {
+        GridDP_P5_MinFallingPathSum solver = new GridDP_P5_MinFallingPathSum();
+        int[][] mat = {
+            {2, 1, 3},
+            {6, 5, 4},
+            {7, 8, 9}
+        };
+        System.out.println("1D Rolling Min Sum: " + solver.minFallingPathSum(mat));
+        System.out.println("Memo Min Sum: " + solver.minFallingPathSumMemo(mat));
+        System.out.println("Non-Adjacent Min Sum (LC 1289): "
+                + solver.minFallingPathSumNonAdjacent(mat));
+        System.out.println("Falling Columns: "
+                + Arrays.toString(solver.reconstructFallingColumns(mat)));
+    }
 }
