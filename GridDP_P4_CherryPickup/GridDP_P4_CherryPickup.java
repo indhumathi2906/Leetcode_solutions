@@ -91,4 +91,17 @@ public class GridDP_P4_CherryPickup {
         }
         return Math.max(0, dp[n - 1][n - 1]);
     }
+
+    /**
+     * Helper: Count total available cherry cells present in the entire grid.
+     */
+    public int totalCherriesInGrid(int[][] grid) {
+        int sum = 0;
+        for (int[] row : grid) {
+            for (int val : row) {
+                if (val == 1) sum++;
+            }
+        }
+        return sum;
+    }
 }
