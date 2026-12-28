@@ -51,4 +51,21 @@ public class GridDP_P1_MinimumPathSum {
         }
         return dp[rows - 1][cols - 1];
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Search.
+     */
+    public int minPathSumMemo(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length;
+        Integer[][] memo = new Integer[rows][cols];
+        return solve(grid, rows - 1, cols - 1, memo);
+    }
+
+    private int solve(int[][] grid, int r, int c, Integer[][] memo) {
+        if (r == 0 && c == 0) return grid[0][0];
+        if (r < 0 || c < 0) return Integer.MAX_VALUE / 2;
+        if (memo[r][c] != null) return memo[r][c];
+        memo[r][c] = grid[r][c] + Math.min(solve(grid, r - 1, c, memo), solve(grid, r, c - 1, memo));
+        return memo[r][c];
+    }
 }
