@@ -71,4 +71,29 @@ public class GridDP_P2_DungeonGame {
         memo[r][c] = res;
         return res;
     }
+
+    /**
+     * Helper: Simulate whether a starting HP value can reach (m-1, n-1) keeping HP >= 1.
+     */
+    public boolean canSurviveWithInitialHP(int[][] dungeon, int initialHp) {
+        int m = dungeon.length, n = dungeon[0].length;
+        int[][] maxHp = new int[m][n];
+        for (int[] row : maxHp) Arrays.fill(row, -1);
+
+        maxHp[0][0] = initialHp + dungeon[0][0];
+        if (maxHp[0][0] <= 0) return false;
+
+        for (int r = 0; r < m; r++) {
+            for (int c = 0; c < n; c++) {
+                if (maxHp[r][c] <= 0) continue;
+                if (r + 1 < m && maxHp[r][c] + dungeon[r + 1][c] > 0) {
+                    maxHp[r + 1][c] = Math.max(maxHp[r + 1][c], maxHp[r][c] + dungeon[r + 1][c]);
+                }
+                if (c + 1 < n && maxHp[r][c] + dungeon[r][c + 1] > 0) {
+                    maxHp[r][c + 1] = Math.max(maxHp[r][c + 1], maxHp[r][c] + dungeon[r][c + 1]);
+                }
+            }
+        }
+        return maxHp[m - 1][n - 1] > 0;
+    }
 }
