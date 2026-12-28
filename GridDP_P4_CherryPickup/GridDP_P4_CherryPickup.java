@@ -104,4 +104,13 @@ public class GridDP_P4_CherryPickup {
         }
         return sum;
     }
+
+    /**
+     * Helper: Check whether a valid thorn-free path exists to bottom-right at all.
+     */
+    public boolean isGoalReachable(int[][] grid) {
+        int n = grid.length;
+        Integer[][][] memo = new Integer[n][n][n];
+        return dfs(grid, 0, 0, 0, n, memo) >= 0;
+    }
 }
