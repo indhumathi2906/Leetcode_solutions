@@ -113,4 +113,17 @@ public class GridDP_P4_CherryPickup {
         Integer[][][] memo = new Integer[n][n][n];
         return dfs(grid, 0, 0, 0, n, memo) >= 0;
     }
+
+    public static void main(String[] args) {
+        GridDP_P4_CherryPickup solver = new GridDP_P4_CherryPickup();
+        int[][] grid = {
+            {0, 1, -1},
+            {1, 0, -1},
+            {1, 1, 1}
+        };
+        System.out.println("3D Memoized Dual-Walker: " + solver.cherryPickup(grid));
+        System.out.println("2D Step-Rolled DP: " + solver.cherryPickupSpaceOptimized(grid));
+        System.out.println("Total Cherries Available: " + solver.totalCherriesInGrid(grid)
+                + ", Goal Reachable=" + solver.isGoalReachable(grid));
+    }
 }
