@@ -97,4 +97,17 @@ public class GridDP_P1_MinimumPathSum {
         Collections.reverse(path);
         return path;
     }
+
+    public static void main(String[] args) {
+        GridDP_P1_MinimumPathSum solver = new GridDP_P1_MinimumPathSum();
+        int[][] grid = {
+            {1, 3, 1},
+            {1, 5, 1},
+            {4, 2, 1}
+        };
+        System.out.println("1D Rolling DP: " + solver.minPathSum(grid));
+        System.out.println("2D Table DP: " + solver.minPathSum2D(grid));
+        System.out.println("Memoized DFS: " + solver.minPathSumMemo(grid));
+        System.out.println("Optimal Path Values: " + solver.reconstructOptimalPath(grid));
+    }
 }
