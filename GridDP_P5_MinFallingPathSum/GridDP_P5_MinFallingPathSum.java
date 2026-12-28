@@ -94,4 +94,37 @@ public class GridDP_P5_MinFallingPathSum {
         memo[r][c] = grid[r][c] + bestNext;
         return memo[r][c];
     }
+
+    /**
+     * Helper: Reconstruct exact falling column indices achieving minimum falling sum.
+     */
+    public int[] reconstructFallingColumns(int[][] matrix) {
+        int n = matrix.length;
+        int[][] dp = new int[n][n];
+        System.arraycopy(matrix[0], 0, dp[0], 0, n);
+        for (int r = 1; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                int best = dp[r - 1][c];
+                if (c > 0) best = Math.min(best, dp[r - 1][c - 1]);
+                if (c + 1 < n) best = Math.min(best, dp[r - 1][c + 1]);
+                dp[r][c] = matrix[r][c] + best;
+            }
+        }
+
+        int[] cols = new int[n];
+        int curCol = 0;
+        for (int c = 1; c < n; c++) {
+            if (dp[n - 1][c] < dp[n - 1][curCol]) curCol = c;
+        }
+        cols[n - 1] = curCol;
+
+        for (int r = n - 1; r >= 1; r--) {
+            int nextCol = curCol;
+            if (curCol > 0 && dp[r - 1][curCol - 1] < dp[r - 1][nextCol]) nextCol = curCol - 1;
+            if (curCol + 1 < n && dp[r - 1][curCol + 1] < dp[r - 1][nextCol]) nextCol = curCol + 1;
+            curCol = nextCol;
+            cols[r - 1] = curCol;
+        }
+        return cols;
+    }
 }
