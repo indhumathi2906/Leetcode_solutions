@@ -68,4 +68,33 @@ public class GridDP_P1_MinimumPathSum {
         memo[r][c] = grid[r][c] + Math.min(solve(grid, r - 1, c, memo), solve(grid, r, c - 1, memo));
         return memo[r][c];
     }
+
+    /**
+     * Helper: Reconstruct exact sequence of cell values along an optimal minimum path.
+     */
+    public List<Integer> reconstructOptimalPath(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length;
+        int[][] dp = new int[rows][cols];
+        dp[0][0] = grid[0][0];
+        for (int r = 1; r < rows; r++) dp[r][0] = dp[r - 1][0] + grid[r][0];
+        for (int c = 1; c < cols; c++) dp[0][c] = dp[0][c - 1] + grid[0][c];
+        for (int r = 1; r < rows; r++) {
+            for (int c = 1; c < cols; c++) {
+                dp[r][c] = grid[r][c] + Math.min(dp[r - 1][c], dp[r][c - 1]);
+            }
+        }
+
+        List<Integer> path = new ArrayList<>();
+        int r = rows - 1, c = cols - 1;
+        while (r > 0 || c > 0) {
+            path.add(grid[r][c]);
+            if (r == 0) c--;
+            else if (c == 0) r--;
+            else if (dp[r - 1][c] <= dp[r][c - 1]) r--;
+            else c--;
+        }
+        path.add(grid[0][0]);
+        Collections.reverse(path);
+        return path;
+    }
 }
