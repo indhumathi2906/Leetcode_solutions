@@ -29,6 +29,7 @@ public class GridDP_P5_MinFallingPathSum {
                 if (c + 1 < n) bestAbove = Math.min(bestAbove, prev[c + 1]);
                 curr[c] = matrix[r][c] + bestAbove;
             }
+            // Swap buffers instead of re-allocating a new row array on every iteration
             int[] tmp = prev;
             prev = curr;
             curr = tmp;
