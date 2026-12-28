@@ -10,6 +10,9 @@ import java.util.*;
 public class GridDP_P4_CherryPickup {
 
     public int cherryPickup(int[][] grid) {
+        if (grid == null || grid.length == 0) return 0;
+        int n = grid.length;
+        if (grid[0][0] == -1 || grid[n - 1][n - 1] == -1) return 0;
         return 0;
     }
 }
