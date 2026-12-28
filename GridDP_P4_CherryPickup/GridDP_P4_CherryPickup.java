@@ -50,4 +50,45 @@ public class GridDP_P4_CherryPickup {
         memo[r1][c1][r2] = cherries;
         return cherries;
     }
+
+    /**
+     * Approach 2: Bottom-Up Step-by-Step Rolling 2D DP (`O(N^2)` Space!).
+     * Compresses time step `t = r1 + c1 = r2 + c2` from 0 to 2*N - 2 so only dp[r1][r2] is needed.
+     * Time Complexity: O(N^3), Space Complexity: O(N^2).
+     */
+    public int cherryPickupSpaceOptimized(int[][] grid) {
+        int n = grid.length;
+        int[][] dp = new int[n][n];
+        for (int[] row : dp) Arrays.fill(row, Integer.MIN_VALUE / 2);
+        dp[0][0] = grid[0][0];
+
+        int maxSteps = 2 * n - 2;
+        for (int t = 1; t <= maxSteps; t++) {
+            int[][] next = new int[n][n];
+            for (int[] row : next) Arrays.fill(row, Integer.MIN_VALUE / 2);
+
+            int rMin = Math.max(0, t - (n - 1));
+            int rMax = Math.min(n - 1, t);
+            for (int r1 = rMin; r1 <= rMax; r1++) {
+                int c1 = t - r1;
+                if (grid[r1][c1] == -1) continue;
+                for (int r2 = r1; r2 <= rMax; r2++) {
+                    int c2 = t - r2;
+                    if (grid[r2][c2] == -1) continue;
+
+                    int bestPrev = dp[r1][r2];
+                    if (r1 > 0) bestPrev = Math.max(bestPrev, dp[r1 - 1][r2]);
+                    if (r2 > 0) bestPrev = Math.max(bestPrev, dp[r1][r2 - 1]);
+                    if (r1 > 0 && r2 > 0) bestPrev = Math.max(bestPrev, dp[r1 - 1][r2 - 1]);
+                    if (bestPrev < 0) continue;
+
+                    int gained = grid[r1][c1] + (r1 != r2 ? grid[r2][c2] : 0);
+                    next[r1][r2] = bestPrev + gained;
+                    next[r2][r1] = next[r1][r2];
+                }
+            }
+            dp = next;
+        }
+        return Math.max(0, dp[n - 1][n - 1]);
+    }
 }
