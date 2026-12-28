@@ -25,6 +25,7 @@ public class GridDP_P2_DungeonGame {
         for (int r = m - 1; r >= 0; r--) {
             for (int c = n - 1; c >= 0; c--) {
                 int minExitNeed = Math.min(dp[c], dp[c + 1]);
+                // Even huge healing orbs never let health entering a room drop below 1
                 dp[c] = Math.max(1, minExitNeed - dungeon[r][c]);
             }
         }
