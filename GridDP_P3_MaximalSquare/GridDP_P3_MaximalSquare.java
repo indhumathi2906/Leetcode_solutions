@@ -8,6 +8,9 @@ package GridDP_P3_MaximalSquare;
 public class GridDP_P3_MaximalSquare {
 
     public int maximalSquare(char[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return 0;
+        }
         return 0;
     }
 }
