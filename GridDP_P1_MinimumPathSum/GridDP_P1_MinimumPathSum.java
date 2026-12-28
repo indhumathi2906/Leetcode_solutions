@@ -32,4 +32,23 @@ public class GridDP_P1_MinimumPathSum {
         }
         return dp[cols - 1];
     }
+
+    /**
+     * Approach 2: Full 2D DP Table (Non-Destructive Tabulation).
+     * Time Complexity: O(R * C), Space Complexity: O(R * C).
+     */
+    public int minPathSum2D(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length;
+        int[][] dp = new int[rows][cols];
+        dp[0][0] = grid[0][0];
+        for (int r = 1; r < rows; r++) dp[r][0] = dp[r - 1][0] + grid[r][0];
+        for (int c = 1; c < cols; c++) dp[0][c] = dp[0][c - 1] + grid[0][c];
+
+        for (int r = 1; r < rows; r++) {
+            for (int c = 1; c < cols; c++) {
+                dp[r][c] = grid[r][c] + Math.min(dp[r - 1][c], dp[r][c - 1]);
+            }
+        }
+        return dp[rows - 1][cols - 1];
+    }
 }
