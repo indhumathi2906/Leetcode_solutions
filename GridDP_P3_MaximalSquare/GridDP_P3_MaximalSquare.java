@@ -77,6 +77,7 @@ public class GridDP_P3_MaximalSquare {
                 while (!stack.isEmpty() && heights[stack.peek()] > h) {
                     int height = heights[stack.pop()];
                     int width = stack.isEmpty() ? i : i - stack.peek() - 1;
+                    // Largest square fitting inside a histogram rectangle has side min(height, width)
                     int side = Math.min(height, width);
                     maxSide = Math.max(maxSide, side);
                 }
