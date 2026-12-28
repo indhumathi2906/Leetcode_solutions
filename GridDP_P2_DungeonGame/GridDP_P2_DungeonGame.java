@@ -50,4 +50,25 @@ public class GridDP_P2_DungeonGame {
         }
         return dp[0][0];
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Reverse Health Search.
+     */
+    public int calculateMinimumHPMemo(int[][] dungeon) {
+        int m = dungeon.length, n = dungeon[0].length;
+        int[][] memo = new int[m][n];
+        return dfs(dungeon, 0, 0, m, n, memo);
+    }
+
+    private int dfs(int[][] grid, int r, int c, int m, int n, int[][] memo) {
+        if (r >= m || c >= n) return Integer.MAX_VALUE;
+        if (r == m - 1 && c == n - 1) return Math.max(1, 1 - grid[r][c]);
+        if (memo[r][c] != 0) return memo[r][c];
+
+        int down = dfs(grid, r + 1, c, m, n, memo);
+        int right = dfs(grid, r, c + 1, m, n, memo);
+        int res = Math.max(1, Math.min(down, right) - grid[r][c]);
+        memo[r][c] = res;
+        return res;
+    }
 }
