@@ -37,6 +37,7 @@ public class GridDP_P4_CherryPickup {
         }
 
         int cherries = grid[r1][c1];
+        // Count cherry strictly once if both synchronized walkers occupy the same square
         if (r1 != r2 || c1 != c2) {
             cherries += grid[r2][c2];
         }
