@@ -40,4 +40,33 @@ public class GridDP_P5_MinFallingPathSum {
         }
         return minSum;
     }
+
+    /**
+     * Approach 2: Generalized Non-Adjacent Column Variant (Minimum Falling Path Sum II - LC 1289).
+     * Picks top-1 and top-2 minimums per row in O(N) per row for O(N^2) total time.
+     */
+    public int minFallingPathSumNonAdjacent(int[][] matrix) {
+        int n = matrix.length;
+        if (n == 1) return matrix[0][0];
+
+        int best1 = 0, best2 = 0, best1Col = -1;
+        for (int[] row : matrix) {
+            int next1 = Integer.MAX_VALUE, next2 = Integer.MAX_VALUE, next1Col = -1;
+            for (int c = 0; c < n; c++) {
+                int base = (c == best1Col) ? best2 : best1;
+                int val = row[c] + base;
+                if (val < next1) {
+                    next2 = next1;
+                    next1 = val;
+                    next1Col = c;
+                } else if (val < next2) {
+                    next2 = val;
+                }
+            }
+            best1 = next1;
+            best2 = next2;
+            best1Col = next1Col;
+        }
+        return best1;
+    }
 }
