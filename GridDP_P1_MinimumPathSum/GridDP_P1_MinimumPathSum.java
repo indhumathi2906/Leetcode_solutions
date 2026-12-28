@@ -27,6 +27,7 @@ public class GridDP_P1_MinimumPathSum {
         for (int r = 1; r < rows; r++) {
             dp[0] += grid[r][0];
             for (int c = 1; c < cols; c++) {
+                // dp[c] holds top neighbor from previous row; dp[c-1] holds already-updated left neighbor
                 dp[c] = grid[r][c] + Math.min(dp[c], dp[c - 1]);
             }
         }
