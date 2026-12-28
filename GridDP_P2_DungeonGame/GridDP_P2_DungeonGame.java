@@ -96,4 +96,21 @@ public class GridDP_P2_DungeonGame {
         }
         return maxHp[m - 1][n - 1] > 0;
     }
+
+    public static void main(String[] args) {
+        GridDP_P2_DungeonGame solver = new GridDP_P2_DungeonGame();
+        int[][] dungeon = {
+            {-2, -3, 3},
+            {-5, -10, 1},
+            {10, 30, -5}
+        };
+        int minHp = solver.calculateMinimumHP(dungeon);
+        System.out.println("1D Reverse DP Min HP: " + minHp);
+        System.out.println("2D Reverse DP Min HP: " + solver.calculateMinimumHP2D(dungeon));
+        System.out.println("Memo Min HP: " + solver.calculateMinimumHPMemo(dungeon));
+        System.out.println("Can survive with " + minHp + ": "
+                + solver.canSurviveWithInitialHP(dungeon, minHp)
+                + ", with " + (minHp - 1) + ": "
+                + solver.canSurviveWithInitialHP(dungeon, minHp - 1));
+    }
 }
