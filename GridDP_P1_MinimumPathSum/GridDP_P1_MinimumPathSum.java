@@ -9,15 +9,27 @@ import java.util.*;
  */
 public class GridDP_P1_MinimumPathSum {
 
+    /**
+     * Approach 1: Space-Optimized 1D Rolling Array DP.
+     * Preserves input grid untouched while using only O(Cols) memory.
+     * Time Complexity: O(R * C), Space Complexity: O(C).
+     */
     public int minPathSum(int[][] grid) {
         if (grid == null || grid.length == 0 || grid[0].length == 0) return 0;
-        int m = grid.length;
-        int n = grid[0].length;
-        int[] dp = new int[n];
+        int rows = grid.length;
+        int cols = grid[0].length;
+        int[] dp = new int[cols];
         dp[0] = grid[0][0];
-        for (int c = 1; c < n; c++) {
+        for (int c = 1; c < cols; c++) {
             dp[c] = dp[c - 1] + grid[0][c];
         }
-        return m == 1 ? dp[n - 1] : 0;
+
+        for (int r = 1; r < rows; r++) {
+            dp[0] += grid[r][0];
+            for (int c = 1; c < cols; c++) {
+                dp[c] = grid[r][c] + Math.min(dp[c], dp[c - 1]);
+            }
+        }
+        return dp[cols - 1];
     }
 }
