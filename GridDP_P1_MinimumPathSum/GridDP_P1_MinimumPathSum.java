@@ -91,6 +91,7 @@ public class GridDP_P1_MinimumPathSum {
             path.add(grid[r][c]);
             if (r == 0) c--;
             else if (c == 0) r--;
+            // Step backward toward whichever predecessor cell achieved the smaller DP cost
             else if (dp[r - 1][c] <= dp[r][c - 1]) r--;
             else c--;
         }
