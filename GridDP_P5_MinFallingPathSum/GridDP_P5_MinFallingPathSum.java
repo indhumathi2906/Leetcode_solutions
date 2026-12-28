@@ -10,6 +10,9 @@ import java.util.*;
 public class GridDP_P5_MinFallingPathSum {
 
     public int minFallingPathSum(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) return 0;
+        int n = matrix.length;
+        if (n == 1) return matrix[0][0];
         return 0;
     }
 }
