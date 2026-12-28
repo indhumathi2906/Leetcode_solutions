@@ -20,6 +20,7 @@ public class GridDP_P2_DungeonGame {
         int n = dungeon[0].length;
         int[] dp = new int[n + 1];
         Arrays.fill(dp, Integer.MAX_VALUE);
+        // Knight needs at least 1 HP remaining right after stepping out of the princess cell
         dp[n - 1] = 1;
 
         for (int r = m - 1; r >= 0; r--) {
