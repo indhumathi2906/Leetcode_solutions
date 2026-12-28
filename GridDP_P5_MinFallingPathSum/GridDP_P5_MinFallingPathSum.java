@@ -53,6 +53,7 @@ public class GridDP_P5_MinFallingPathSum {
         for (int[] row : matrix) {
             int next1 = Integer.MAX_VALUE, next2 = Integer.MAX_VALUE, next1Col = -1;
             for (int c = 0; c < n; c++) {
+                // Only column sharing previous minimum falls back to second-best cost `best2`
                 int base = (c == best1Col) ? best2 : best1;
                 int val = row[c] + base;
                 if (val < next1) {
