@@ -24,6 +24,7 @@ public class GridDP_P3_MaximalSquare {
             for (int c = 1; c <= cols; c++) {
                 int oldTop = dp[c];
                 if (matrix[r - 1][c - 1] == '1') {
+                    // A k x k square ending at (r, c) requires (k-1)x(k-1) squares top-left, top, and left
                     dp[c] = 1 + Math.min(prevDiag, Math.min(dp[c], dp[c - 1]));
                     maxSide = Math.max(maxSide, dp[c]);
                 } else {
