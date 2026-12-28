@@ -84,4 +84,28 @@ public class GridDP_P3_MaximalSquare {
         }
         return maxSide * maxSide;
     }
+
+    /**
+     * Helper: Count total all-'1' square submatrices across the entire grid (LeetCode 1277).
+     */
+    public int countAllSquareSubmatrices(char[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return 0;
+        int rows = matrix.length, cols = matrix[0].length;
+        int[] dp = new int[cols + 1];
+        int totalSquares = 0;
+        for (int r = 1; r <= rows; r++) {
+            int prevDiag = 0;
+            for (int c = 1; c <= cols; c++) {
+                int oldTop = dp[c];
+                if (matrix[r - 1][c - 1] == '1') {
+                    dp[c] = 1 + Math.min(prevDiag, Math.min(dp[c], dp[c - 1]));
+                    totalSquares += dp[c];
+                } else {
+                    dp[c] = 0;
+                }
+                prevDiag = oldTop;
+            }
+        }
+        return totalSquares;
+    }
 }
