@@ -55,4 +55,33 @@ public class GridDP_P3_MaximalSquare {
         }
         return maxSide * maxSide;
     }
+
+    /**
+     * Approach 3: Row-Histogram + Monotonic Stack Square Check Variant.
+     * Useful comparison bridging Maximal Square (LC 221) and Maximal Rectangle (LC 85).
+     */
+    public int maximalSquareHistogram(char[][] matrix) {
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) return 0;
+        int cols = matrix[0].length;
+        int[] heights = new int[cols];
+        int maxSide = 0;
+
+        for (char[] row : matrix) {
+            for (int c = 0; c < cols; c++) {
+                heights[c] = row[c] == '1' ? heights[c] + 1 : 0;
+            }
+            java.util.Deque<Integer> stack = new java.util.ArrayDeque<>();
+            for (int i = 0; i <= cols; i++) {
+                int h = (i == cols) ? 0 : heights[i];
+                while (!stack.isEmpty() && heights[stack.peek()] > h) {
+                    int height = heights[stack.pop()];
+                    int width = stack.isEmpty() ? i : i - stack.peek() - 1;
+                    int side = Math.min(height, width);
+                    maxSide = Math.max(maxSide, side);
+                }
+                stack.push(i);
+            }
+        }
+        return maxSide * maxSide;
+    }
 }
