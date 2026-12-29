@@ -60,6 +60,7 @@ public class GreedyAlloc_P1_TaskScheduler {
             if (!maxHeap.isEmpty()) {
                 int rem = maxHeap.poll() - 1;
                 if (rem > 0) {
+                    // Executed at `tick`, identical task becomes eligible again right after `tick + n`
                     cooldown.offer(new int[]{rem, tick + n});
                 }
             }
