@@ -52,4 +52,37 @@ public class GreedyAlloc_P3_ReorganizeString {
         }
         return new String(result);
     }
+
+    /**
+     * Approach 2: Max-Heap Greedy Alternating Pair Builder.
+     * Always pairs the two most frequent remaining characters (LC 358 k=2 specialization).
+     */
+    public String reorganizeStringHeap(String s) {
+        if (s == null || s.isEmpty()) return "";
+        int[] freq = new int[26];
+        for (int i = 0; i < s.length(); i++) freq[s.charAt(i) - 'a']++;
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+                (a, b) -> b[1] != a[1] ? Integer.compare(b[1], a[1]) : Integer.compare(a[0], b[0]));
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] > 0) pq.offer(new int[]{i, freq[i]});
+        }
+
+        StringBuilder sb = new StringBuilder(s.length());
+        while (pq.size() >= 2) {
+            int[] first = pq.poll();
+            int[] second = pq.poll();
+            sb.append((char) ('a' + first[0]));
+            sb.append((char) ('a' + second[0]));
+            if (--first[1] > 0) pq.offer(first);
+            if (--second[1] > 0) pq.offer(second);
+        }
+
+        if (!pq.isEmpty()) {
+            int[] rem = pq.poll();
+            if (rem[1] > 1) return "";
+            sb.append((char) ('a' + rem[0]));
+        }
+        return sb.toString();
+    }
 }
