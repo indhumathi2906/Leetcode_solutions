@@ -104,4 +104,11 @@ public class GreedyAlloc_P1_TaskScheduler {
         }
         return timeline.toString();
     }
+
+    /**
+     * Helper: Count total unavoidable CPU idle ticks inserted under optimal schedule.
+     */
+    public int minimumIdleTicks(char[] tasks, int n) {
+        return leastInterval(tasks, n) - tasks.length;
+    }
 }
