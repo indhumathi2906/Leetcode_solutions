@@ -42,6 +42,7 @@ public class GreedyAlloc_P3_ReorganizeString {
 
         for (int c = 0; c < 26; c++) {
             while (freq[c] > 0) {
+                // Wrap strictly once from exhausted even indices onto odd index 1
                 if (writeIdx >= n) {
                     writeIdx = 1;
                 }
