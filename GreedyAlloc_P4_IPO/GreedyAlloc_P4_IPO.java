@@ -113,4 +113,15 @@ public class GreedyAlloc_P4_IPO {
         }
         return chosen;
     }
+
+    /**
+     * Helper: Count total projects initially unlocked by starting capital `w`.
+     */
+    public int countInitiallyUnlocked(int w, int[] capital) {
+        int count = 0;
+        for (int c : capital) {
+            if (c <= w) count++;
+        }
+        return count;
+    }
 }
