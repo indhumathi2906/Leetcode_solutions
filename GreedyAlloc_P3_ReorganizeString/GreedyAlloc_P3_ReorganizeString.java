@@ -85,4 +85,33 @@ public class GreedyAlloc_P3_ReorganizeString {
         }
         return sb.toString();
     }
+
+    /**
+     * Approach 3: Generalized K-Distance String Rearrangement (LC 358 Extension).
+     */
+    public String rearrangeAtLeastKApart(String s, int k) {
+        if (k <= 1) return s;
+        int[] freq = new int[26];
+        for (int i = 0; i < s.length(); i++) freq[s.charAt(i) - 'a']++;
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+                (a, b) -> b[1] != a[1] ? Integer.compare(b[1], a[1]) : Integer.compare(a[0], b[0]));
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] > 0) pq.offer(new int[]{i, freq[i]});
+        }
+
+        Deque<int[]> waitQueue = new ArrayDeque<>();
+        StringBuilder sb = new StringBuilder();
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            sb.append((char) ('a' + cur[0]));
+            cur[1]--;
+            waitQueue.offer(cur);
+            if (waitQueue.size() == k) {
+                int[] released = waitQueue.poll();
+                if (released[1] > 0) pq.offer(released);
+            }
+        }
+        return sb.length() == s.length() ? sb.toString() : "";
+    }
 }
