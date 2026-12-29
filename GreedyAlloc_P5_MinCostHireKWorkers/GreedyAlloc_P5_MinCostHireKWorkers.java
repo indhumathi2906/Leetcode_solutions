@@ -47,6 +47,7 @@ public class GreedyAlloc_P5_MinCostHireKWorkers {
         for (Worker w : workers) {
             maxQualityHeap.offer(w.quality);
             qualitySum += w.quality;
+            // Dropping highest quality shrinks qualitySum while `w.ratio` remains feasible for all kept workers
             if (maxQualityHeap.size() > k) {
                 qualitySum -= maxQualityHeap.poll();
             }
