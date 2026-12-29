@@ -35,4 +35,37 @@ public class GreedyAlloc_P2_Candy {
         }
         return total;
     }
+
+    /**
+     * Approach 2: Single-Pass Constant-Space Up/Down/Peak Counter (`O(1)` Space).
+     * Counts consecutive rising (`up`), falling (`down`), and peak heights analytically.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public int candyConstantSpace(int[] ratings) {
+        if (ratings == null || ratings.length == 0) return 0;
+        int n = ratings.length;
+        int total = 1;
+        int up = 0;
+        int down = 0;
+        int peak = 0;
+
+        for (int i = 1; i < n; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                up++;
+                peak = up;
+                down = 0;
+                total += 1 + up;
+            } else if (ratings[i] == ratings[i - 1]) {
+                up = 0;
+                down = 0;
+                peak = 0;
+                total += 1;
+            } else {
+                up = 0;
+                down++;
+                total += 1 + down + (peak >= down ? -1 : 0);
+            }
+        }
+        return total;
+    }
 }
