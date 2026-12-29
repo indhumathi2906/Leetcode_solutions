@@ -124,4 +124,18 @@ public class GreedyAlloc_P4_IPO {
         }
         return count;
     }
+
+    public static void main(String[] args) {
+        GreedyAlloc_P4_IPO solver = new GreedyAlloc_P4_IPO();
+        int[] profits = {1, 2, 3};
+        int[] capital = {0, 1, 1};
+        System.out.println("Sorted+Heap Max Cap (k=2, w=0): "
+                + solver.findMaximizedCapital(2, 0, profits, capital));
+        System.out.println("Dual-Heap Max Cap (k=3, w=0): "
+                + solver.findMaximizedCapitalDualHeap(3, 0, profits, new int[]{0, 1, 2}));
+        System.out.println("Chosen Project Indices: "
+                + solver.selectOptimalProjects(2, 0, profits, capital));
+        System.out.println("Initially Unlocked (w=0): "
+                + solver.countInitiallyUnlocked(0, capital));
+    }
 }
