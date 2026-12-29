@@ -124,4 +124,16 @@ public class GreedyAlloc_P3_ReorganizeString {
         }
         return !s.isEmpty();
     }
+
+    public static void main(String[] args) {
+        GreedyAlloc_P3_ReorganizeString solver = new GreedyAlloc_P3_ReorganizeString();
+        String r1 = solver.reorganizeString("vvvlo");
+        String r2 = solver.reorganizeStringHeap("aab");
+        System.out.println("Parity Interleave ('vvvlo'): " + r1
+                + " valid=" + solver.hasNoAdjacentDuplicates(r1));
+        System.out.println("Max-Heap ('aab'): " + r2);
+        System.out.println("Impossible ('aaab'): '" + solver.reorganizeString("aaab") + "'");
+        System.out.println("Distance k=3 ('aabbcc'): "
+                + solver.rearrangeAtLeastKApart("aabbcc", 3));
+    }
 }
