@@ -10,6 +10,8 @@ import java.util.*;
 public class GreedyAlloc_P3_ReorganizeString {
 
     public String reorganizeString(String s) {
+        if (s == null || s.isEmpty()) return "";
+        if (s.length() == 1) return s;
         return "";
     }
 }
