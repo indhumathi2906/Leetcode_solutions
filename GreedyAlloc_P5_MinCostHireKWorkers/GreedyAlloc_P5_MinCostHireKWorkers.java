@@ -116,4 +116,16 @@ public class GreedyAlloc_P5_MinCostHireKWorkers {
         Arrays.sort(bestTeam);
         return bestTeam;
     }
+
+    /**
+     * Helper: Compute effective pay rate (wage / quality) for the bottleneck worker of the team.
+     */
+    public double bottleneckPayRate(int[] quality, int[] wage, int k) {
+        int[] team = selectOptimalTeamIndices(quality, wage, k);
+        double maxRatio = 0.0;
+        for (int idx : team) {
+            maxRatio = Math.max(maxRatio, (double) wage[idx] / quality[idx]);
+        }
+        return maxRatio;
+    }
 }
