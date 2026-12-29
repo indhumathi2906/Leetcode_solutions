@@ -29,6 +29,7 @@ public class GreedyAlloc_P2_Candy {
         int total = candies[n - 1];
         for (int i = n - 2; i >= 0; i--) {
             if (ratings[i] > ratings[i + 1]) {
+                // Taking Math.max keeps earlier left-slope constraint satisfied alongside right-slope
                 candies[i] = Math.max(candies[i], candies[i + 1] + 1);
             }
             total += candies[i];
@@ -82,6 +83,7 @@ public class GreedyAlloc_P2_Candy {
         }
         for (int i = n - 2; i >= 0; i--) {
             if (ratings[i] > ratings[i + 1]) {
+                // Taking Math.max keeps earlier left-slope constraint satisfied alongside right-slope
                 candies[i] = Math.max(candies[i], candies[i + 1] + 1);
             }
         }
