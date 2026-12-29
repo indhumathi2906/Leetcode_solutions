@@ -101,4 +101,15 @@ public class GreedyAlloc_P2_Candy {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        GreedyAlloc_P2_Candy solver = new GreedyAlloc_P2_Candy();
+        int[] r1 = {1, 0, 2};
+        int[] r2 = {1, 2, 87, 87, 87, 2, 1};
+        int[] dist = solver.candyDistribution(r2);
+        System.out.println("Two-Pass [1,0,2]: " + solver.candy(r1));
+        System.out.println("O(1) Constant Space r2: " + solver.candyConstantSpace(r2));
+        System.out.println("Distribution r2: " + Arrays.toString(dist)
+                + ", valid=" + solver.verifyCandies(r2, dist));
+    }
 }
