@@ -68,4 +68,40 @@ public class GreedyAlloc_P1_TaskScheduler {
         }
         return tick;
     }
+
+    /**
+     * Approach 3: Build Concrete Execution Timeline String (Including '_' Idle Slots).
+     */
+    public String buildExecutionTimeline(char[] tasks, int n) {
+        int[] freq = new int[26];
+        for (char t : tasks) freq[t - 'A']++;
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+                (a, b) -> b[1] != a[1] ? Integer.compare(b[1], a[1]) : Integer.compare(a[0], b[0]));
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] > 0) pq.offer(new int[]{i, freq[i]});
+        }
+
+        StringBuilder timeline = new StringBuilder();
+        Deque<int[]> waitQueue = new ArrayDeque<>(); // {charIdx, remFreq, readyTick}
+        int tick = 0;
+
+        while (!pq.isEmpty() || !waitQueue.isEmpty()) {
+            tick++;
+            if (!pq.isEmpty()) {
+                int[] task = pq.poll();
+                timeline.append((char) ('A' + task[0]));
+                if (--task[1] > 0) {
+                    waitQueue.offer(new int[]{task[0], task[1], tick + n});
+                }
+            } else {
+                timeline.append('_');
+            }
+            if (!waitQueue.isEmpty() && waitQueue.peek()[2] == tick) {
+                int[] ready = waitQueue.poll();
+                pq.offer(new int[]{ready[0], ready[1]});
+            }
+        }
+        return timeline.toString();
+    }
 }
