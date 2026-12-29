@@ -10,6 +10,8 @@ import java.util.*;
 public class GreedyAlloc_P1_TaskScheduler {
 
     public int leastInterval(char[] tasks, int n) {
-        return 0;
+        if (tasks == null || tasks.length == 0) return 0;
+        if (n == 0) return tasks.length;
+        return tasks.length;
     }
 }
