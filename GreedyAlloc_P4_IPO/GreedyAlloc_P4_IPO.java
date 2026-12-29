@@ -60,4 +60,27 @@ public class GreedyAlloc_P4_IPO {
         }
         return currentCap;
     }
+
+    /**
+     * Approach 2: Classic Dual-Heap (Min-Capital Heap + Max-Profit Heap).
+     * Avoids manual index pointers and cleanly models streaming project discovery.
+     */
+    public int findMaximizedCapitalDualHeap(int k, int w, int[] profits, int[] capital) {
+        int n = profits.length;
+        PriorityQueue<int[]> locked = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+        for (int i = 0; i < n; i++) {
+            locked.offer(new int[]{capital[i], profits[i]});
+        }
+        PriorityQueue<Integer> available = new PriorityQueue<>(Collections.reverseOrder());
+
+        int cap = w;
+        for (int i = 0; i < k; i++) {
+            while (!locked.isEmpty() && locked.peek()[0] <= cap) {
+                available.offer(locked.poll()[1]);
+            }
+            if (available.isEmpty()) break;
+            cap += available.poll();
+        }
+        return cap;
+    }
 }
