@@ -9,9 +9,47 @@ import java.util.*;
  */
 public class GreedyAlloc_P3_ReorganizeString {
 
+    /**
+     * Approach 1: O(N) Parity Interleaving Placement (Even Slots First, Then Odd Slots).
+     * Pigeonhole limit: impossible iff maxFreq > (n + 1) / 2.
+     * Time Complexity: O(N), Space Complexity: O(N) for result buffer.
+     */
     public String reorganizeString(String s) {
         if (s == null || s.isEmpty()) return "";
-        if (s.length() == 1) return s;
-        return "";
+        int n = s.length();
+        int[] freq = new int[26];
+        int maxFreq = 0;
+        int maxChar = 0;
+
+        for (int i = 0; i < n; i++) {
+            int idx = s.charAt(i) - 'a';
+            if (++freq[idx] > maxFreq) {
+                maxFreq = freq[idx];
+                maxChar = idx;
+            }
+        }
+        if (maxFreq > (n + 1) / 2) {
+            return "";
+        }
+
+        char[] result = new char[n];
+        int writeIdx = 0;
+        while (freq[maxChar] > 0) {
+            result[writeIdx] = (char) ('a' + maxChar);
+            writeIdx += 2;
+            freq[maxChar]--;
+        }
+
+        for (int c = 0; c < 26; c++) {
+            while (freq[c] > 0) {
+                if (writeIdx >= n) {
+                    writeIdx = 1;
+                }
+                result[writeIdx] = (char) ('a' + c);
+                writeIdx += 2;
+                freq[c]--;
+            }
+        }
+        return new String(result);
     }
 }
