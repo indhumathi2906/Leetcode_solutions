@@ -10,6 +10,8 @@ import java.util.*;
 public class GreedyAlloc_P2_Candy {
 
     public int candy(int[] ratings) {
-        return 0;
+        if (ratings == null || ratings.length == 0) return 0;
+        if (ratings.length == 1) return 1;
+        return ratings.length;
     }
 }
