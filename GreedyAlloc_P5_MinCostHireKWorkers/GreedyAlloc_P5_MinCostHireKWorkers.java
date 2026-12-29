@@ -66,6 +66,7 @@ public class GreedyAlloc_P5_MinCostHireKWorkers {
         int n = quality.length;
         Integer[] order = new Integer[n];
         for (int i = 0; i < n; i++) order[i] = i;
+        // Cross-multiplying avoids floating-point rounding drift when sorting exact fractions
         Arrays.sort(order, (a, b) -> Long.compare(
                 (long) wage[a] * quality[b], (long) wage[b] * quality[a]));
 
