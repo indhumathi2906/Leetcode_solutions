@@ -34,6 +34,7 @@ public class GreedyAlloc_P1_TaskScheduler {
             }
         }
 
+        // When non-max tasks fill all gaps, tasks.length exceeds framedSlots cleanly
         int framedSlots = (maxFreq - 1) * (n + 1) + maxCount;
         return Math.max(tasks.length, framedSlots);
     }
