@@ -63,6 +63,7 @@ public class GreedyAlloc_P2_Candy {
             } else {
                 up = 0;
                 down++;
+                // Peak already owns `1 + peak` candies; only raise peak once `down > peak`
                 total += 1 + down + (peak >= down ? -1 : 0);
             }
         }
