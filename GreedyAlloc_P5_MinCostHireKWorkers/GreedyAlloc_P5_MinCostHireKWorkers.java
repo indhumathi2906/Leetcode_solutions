@@ -128,4 +128,19 @@ public class GreedyAlloc_P5_MinCostHireKWorkers {
         }
         return maxRatio;
     }
+
+    public static void main(String[] args) {
+        GreedyAlloc_P5_MinCostHireKWorkers solver =
+                new GreedyAlloc_P5_MinCostHireKWorkers();
+        int[] q = {10, 20, 5};
+        int[] w = {70, 50, 30};
+        System.out.printf("Ratio+Heap Min Cost (k=2): %.5f%n",
+                solver.mincostToHireWorkers(q, w, 2));
+        System.out.printf("Exact Sort Min Cost (k=2): %.5f%n",
+                solver.mincostExactSort(q, w, 2));
+        System.out.println("Optimal Team Indices: "
+                + Arrays.toString(solver.selectOptimalTeamIndices(q, w, 2)));
+        System.out.printf("Bottleneck Pay Rate: %.2f%n",
+                solver.bottleneckPayRate(q, w, 2));
+    }
 }
