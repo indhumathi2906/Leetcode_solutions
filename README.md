@@ -461,6 +461,23 @@ A structured collection of 5 classic 2D Grid DP, Reverse Health Transitions, Max
 
 ---
 
+## Greedy Scheduling & Dual-Heap Allocation Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Greedy Scheduling, Slope Allocation, Parity Placement, and Dual-Objective Heap problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **GreedyAlloc P1** | [621. Task Scheduler](https://leetcode.com/problems/task-scheduler/) | [`GreedyAlloc_P1_TaskScheduler/GreedyAlloc_P1_TaskScheduler.java`](./GreedyAlloc_P1_TaskScheduler/GreedyAlloc_P1_TaskScheduler.java) | $O(T)$ Max-Freq Frame, Heap Sim, Timeline |
+| **GreedyAlloc P2** | [135. Candy](https://leetcode.com/problems/candy/) | [`GreedyAlloc_P2_Candy/GreedyAlloc_P2_Candy.java`](./GreedyAlloc_P2_Candy/GreedyAlloc_P2_Candy.java) | Two-Pass Slopes, $O(1)$ Mountain, Verify |
+| **GreedyAlloc P3** | [767. Reorganize String](https://leetcode.com/problems/reorganize-string/) | [`GreedyAlloc_P3_ReorganizeString/GreedyAlloc_P3_ReorganizeString.java`](./GreedyAlloc_P3_ReorganizeString/GreedyAlloc_P3_ReorganizeString.java) | Parity Interleave, Max-Heap, $K$-Distance |
+| **GreedyAlloc P4** | [502. IPO](https://leetcode.com/problems/ipo/) | [`GreedyAlloc_P4_IPO/GreedyAlloc_P4_IPO.java`](./GreedyAlloc_P4_IPO/GreedyAlloc_P4_IPO.java) | Sorted Unlock Heap, Dual-Heap, Trace |
+| **GreedyAlloc P5** | [857. Minimum Cost to Hire K Workers](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/) | [`GreedyAlloc_P5_MinCostHireKWorkers/GreedyAlloc_P5_MinCostHireKWorkers.java`](./GreedyAlloc_P5_MinCostHireKWorkers/GreedyAlloc_P5_MinCostHireKWorkers.java) | Ratio Sort + Max-Heap, Exact Cross-Mult |
+
+- **Combined Master Java File:** [`GreedyAlloc_Solutions.java`](./GreedyAlloc_Solutions.java)
+- **Full Documentation & Guide:** [`GreedyAlloc_Collection.md`](./GreedyAlloc_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
