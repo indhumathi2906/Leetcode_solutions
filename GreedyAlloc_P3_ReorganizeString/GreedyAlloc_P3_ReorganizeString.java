@@ -28,6 +28,7 @@ public class GreedyAlloc_P3_ReorganizeString {
                 maxChar = idx;
             }
         }
+        // Even indices hold ceil(n / 2) = (n + 1) / 2 slots; exceeding that forces adjacency
         if (maxFreq > (n + 1) / 2) {
             return "";
         }
