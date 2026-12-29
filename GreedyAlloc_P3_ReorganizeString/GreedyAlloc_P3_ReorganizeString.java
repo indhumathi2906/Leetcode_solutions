@@ -114,4 +114,14 @@ public class GreedyAlloc_P3_ReorganizeString {
         }
         return sb.length() == s.length() ? sb.toString() : "";
     }
+
+    /**
+     * Helper: Verify that no two adjacent characters match in a rearranged string.
+     */
+    public boolean hasNoAdjacentDuplicates(String s) {
+        for (int i = 1; i < s.length(); i++) {
+            if (s.charAt(i) == s.charAt(i - 1)) return false;
+        }
+        return !s.isEmpty();
+    }
 }
