@@ -56,4 +56,29 @@ public class GreedyAlloc_P5_MinCostHireKWorkers {
         }
         return minCost;
     }
+
+    /**
+     * Approach 2: Exact Cross-Multiplication Sorting Variant (Avoids Floating-Point Sort Error).
+     * Sorts indices by exact integer ratio comparison `wage[a] * quality[b] < wage[b] * quality[a]`.
+     */
+    public double mincostExactSort(int[] quality, int[] wage, int k) {
+        int n = quality.length;
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, (a, b) -> Long.compare(
+                (long) wage[a] * quality[b], (long) wage[b] * quality[a]));
+
+        PriorityQueue<Integer> maxQ = new PriorityQueue<>(Collections.reverseOrder());
+        long sumQ = 0;
+        double best = Double.MAX_VALUE;
+        for (int idx : order) {
+            maxQ.offer(quality[idx]);
+            sumQ += quality[idx];
+            if (maxQ.size() > k) sumQ -= maxQ.poll();
+            if (maxQ.size() == k) {
+                best = Math.min(best, sumQ * ((double) wage[idx] / quality[idx]));
+            }
+        }
+        return best;
+    }
 }
