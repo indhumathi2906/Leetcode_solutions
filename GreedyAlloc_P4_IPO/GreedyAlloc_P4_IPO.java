@@ -83,4 +83,34 @@ public class GreedyAlloc_P4_IPO {
         }
         return cap;
     }
+
+    /**
+     * Helper: Reconstruct sequence of chosen project indices achieving maximum capital.
+     */
+    public List<Integer> selectOptimalProjects(int k, int w, int[] profits, int[] capital) {
+        int n = profits.length;
+        int[][] indexed = new int[n][3];
+        for (int i = 0; i < n; i++) {
+            indexed[i][0] = capital[i];
+            indexed[i][1] = profits[i];
+            indexed[i][2] = i;
+        }
+        Arrays.sort(indexed, Comparator.comparingInt(a -> a[0]));
+
+        PriorityQueue<int[]> maxHeap = new PriorityQueue<>(
+                (a, b) -> Integer.compare(b[1], a[1]));
+        List<Integer> chosen = new ArrayList<>();
+        int ptr = 0, cap = w;
+
+        for (int step = 0; step < Math.min(k, n); step++) {
+            while (ptr < n && indexed[ptr][0] <= cap) {
+                maxHeap.offer(indexed[ptr++]);
+            }
+            if (maxHeap.isEmpty()) break;
+            int[] best = maxHeap.poll();
+            cap += best[1];
+            chosen.add(best[2]);
+        }
+        return chosen;
+    }
 }
