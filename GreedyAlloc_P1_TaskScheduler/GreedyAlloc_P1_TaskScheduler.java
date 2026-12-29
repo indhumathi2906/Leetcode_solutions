@@ -37,4 +37,35 @@ public class GreedyAlloc_P1_TaskScheduler {
         int framedSlots = (maxFreq - 1) * (n + 1) + maxCount;
         return Math.max(tasks.length, framedSlots);
     }
+
+    /**
+     * Approach 2: Max-Heap + Cooldown Queue Simulation.
+     * Directly schedules highest-frequency available tasks tick-by-tick.
+     */
+    public int leastIntervalHeap(char[] tasks, int n) {
+        if (tasks == null || tasks.length == 0) return 0;
+        int[] freq = new int[26];
+        for (char t : tasks) freq[t - 'A']++;
+
+        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+        for (int f : freq) {
+            if (f > 0) maxHeap.offer(f);
+        }
+
+        Deque<int[]> cooldown = new ArrayDeque<>(); // {remainingFreq, readyTick}
+        int tick = 0;
+        while (!maxHeap.isEmpty() || !cooldown.isEmpty()) {
+            tick++;
+            if (!maxHeap.isEmpty()) {
+                int rem = maxHeap.poll() - 1;
+                if (rem > 0) {
+                    cooldown.offer(new int[]{rem, tick + n});
+                }
+            }
+            if (!cooldown.isEmpty() && cooldown.peek()[1] == tick) {
+                maxHeap.offer(cooldown.poll()[0]);
+            }
+        }
+        return tick;
+    }
 }
