@@ -86,4 +86,19 @@ public class GreedyAlloc_P2_Candy {
         }
         return candies;
     }
+
+    /**
+     * Helper: Verify every adjacent higher-rating invariant holds for a candidate assignment.
+     */
+    public boolean verifyCandies(int[] ratings, int[] candies) {
+        for (int i = 0; i < ratings.length; i++) {
+            if (candies[i] < 1) return false;
+            if (i > 0 && ratings[i] > ratings[i - 1] && candies[i] <= candies[i - 1]) return false;
+            if (i + 1 < ratings.length && ratings[i] > ratings[i + 1]
+                    && candies[i] <= candies[i + 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
