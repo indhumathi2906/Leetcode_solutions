@@ -81,4 +81,39 @@ public class GreedyAlloc_P5_MinCostHireKWorkers {
         }
         return best;
     }
+
+    /**
+     * Helper: Reconstruct exact chosen worker indices achieving minimum hire cost.
+     */
+    public int[] selectOptimalTeamIndices(int[] quality, int[] wage, int k) {
+        int n = quality.length;
+        Integer[] order = new Integer[n];
+        for (int i = 0; i < n; i++) order[i] = i;
+        Arrays.sort(order, (a, b) -> Long.compare(
+                (long) wage[a] * quality[b], (long) wage[b] * quality[a]));
+
+        PriorityQueue<int[]> maxQ = new PriorityQueue<>(
+                (a, b) -> Integer.compare(b[0], a[0])); // {quality, origIdx}
+        long sumQ = 0;
+        double bestCost = Double.MAX_VALUE;
+        int[] bestTeam = new int[k];
+
+        for (int idx : order) {
+            maxQ.offer(new int[]{quality[idx], idx});
+            sumQ += quality[idx];
+            if (maxQ.size() > k) {
+                sumQ -= maxQ.poll()[0];
+            }
+            if (maxQ.size() == k) {
+                double cost = sumQ * ((double) wage[idx] / quality[idx]);
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    int pos = 0;
+                    for (int[] w : maxQ) bestTeam[pos++] = w[1];
+                }
+            }
+        }
+        Arrays.sort(bestTeam);
+        return bestTeam;
+    }
 }
