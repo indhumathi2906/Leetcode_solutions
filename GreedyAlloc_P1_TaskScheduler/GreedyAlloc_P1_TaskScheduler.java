@@ -111,4 +111,13 @@ public class GreedyAlloc_P1_TaskScheduler {
     public int minimumIdleTicks(char[] tasks, int n) {
         return leastInterval(tasks, n) - tasks.length;
     }
+
+    public static void main(String[] args) {
+        GreedyAlloc_P1_TaskScheduler solver = new GreedyAlloc_P1_TaskScheduler();
+        char[] tasks = {'A', 'A', 'A', 'B', 'B', 'B'};
+        System.out.println("Formula Intervals (n=2): " + solver.leastInterval(tasks, 2));
+        System.out.println("Heap Sim Intervals (n=2): " + solver.leastIntervalHeap(tasks, 2));
+        System.out.println("Timeline (n=2): " + solver.buildExecutionTimeline(tasks, 2));
+        System.out.println("Idle ticks: " + solver.minimumIdleTicks(tasks, 2));
+    }
 }
