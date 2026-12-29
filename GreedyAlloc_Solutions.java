@@ -57,4 +57,54 @@ public class GreedyAlloc_Solutions {
         }
         return new String(res);
     }
+
+    // 4. LC 502: IPO
+    public static int findMaximizedCapital(int k, int w, int[] profits, int[] capital) {
+        int n = profits.length;
+        int[][] p = new int[n][2];
+        for (int i = 0; i < n; i++) {
+            p[i][0] = capital[i];
+            p[i][1] = profits[i];
+        }
+        Arrays.sort(p, Comparator.comparingInt(a -> a[0]));
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+        int ptr = 0, cap = w;
+        for (int i = 0; i < Math.min(k, n); i++) {
+            while (ptr < n && p[ptr][0] <= cap) pq.offer(p[ptr++][1]);
+            if (pq.isEmpty()) break;
+            cap += pq.poll();
+        }
+        return cap;
+    }
+
+    // 5. LC 857: Minimum Cost to Hire K Workers
+    public static double mincostToHireWorkers(int[] quality, int[] wage, int k) {
+        int n = quality.length;
+        Integer[] ord = new Integer[n];
+        for (int i = 0; i < n; i++) ord[i] = i;
+        Arrays.sort(ord, (a, b) -> Long.compare(
+                (long) wage[a] * quality[b], (long) wage[b] * quality[a]));
+        PriorityQueue<Integer> maxQ = new PriorityQueue<>(Collections.reverseOrder());
+        long sumQ = 0;
+        double minCost = Double.MAX_VALUE;
+        for (int i : ord) {
+            maxQ.offer(quality[i]);
+            sumQ += quality[i];
+            if (maxQ.size() > k) sumQ -= maxQ.poll();
+            if (maxQ.size() == k) {
+                minCost = Math.min(minCost, sumQ * ((double) wage[i] / quality[i]));
+            }
+        }
+        return minCost;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Task Scheduler: " + leastInterval(new char[]{'A', 'A', 'A', 'B', 'B', 'B'}, 2));
+        System.out.println("Candy [1,0,2]: " + candy(new int[]{1, 0, 2}));
+        System.out.println("Reorganize ('aab'): " + reorganizeString("aab"));
+        System.out.println("IPO Max Cap: "
+                + findMaximizedCapital(2, 0, new int[]{1, 2, 3}, new int[]{0, 1, 1}));
+        System.out.printf("Min Cost Workers: %.5f%n",
+                mincostToHireWorkers(new int[]{10, 20, 5}, new int[]{70, 50, 30}, 2));
+    }
 }
