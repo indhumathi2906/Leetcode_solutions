@@ -52,6 +52,7 @@ public class GreedyAlloc_P4_IPO {
         int currentCap = w;
 
         for (int step = 0; step < Math.min(k, n); step++) {
+            // Capital only increases monotonically, so `ptr` advances across `projects` strictly once
             while (ptr < n && projects[ptr][0] <= currentCap) {
                 maxProfitHeap.offer(projects[ptr][1]);
                 ptr++;
