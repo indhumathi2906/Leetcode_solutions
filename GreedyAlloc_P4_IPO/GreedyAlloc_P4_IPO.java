@@ -35,6 +35,7 @@ public class GreedyAlloc_P4_IPO {
                 break;
             }
         }
+        // When every project is affordable upfront, select top-k profits with a size-k min-heap
         if (allAffordable) {
             return quickAllUnlockedMax(Math.min(k, n), w, profits);
         }
