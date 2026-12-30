@@ -78,4 +78,16 @@ public class BST_P4_TrimABST {
         copy.right = cloneTree(node.right);
         return copy;
     }
+
+    /**
+     * Helper: Verify every remaining node falls inside [low, high] and count retained nodes.
+     */
+    public int verifyAndCountRange(TreeNode root, int low, int high) {
+        if (root == null) return 0;
+        if (root.val < low || root.val > high) {
+            throw new IllegalStateException("Out-of-bounds node: " + root.val);
+        }
+        return 1 + verifyAndCountRange(root.left, low, high)
+                + verifyAndCountRange(root.right, low, high);
+    }
 }
