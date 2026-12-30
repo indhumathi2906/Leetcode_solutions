@@ -78,6 +78,7 @@ public class BST_P2_DeleteNodeInBST {
             successorParent = successor;
             successor = successor.left;
         }
+        // Promote successor node cleanly while preserving any right subtree attached to successor
         if (successorParent != target) {
             successorParent.left = successor.right;
             successor.right = target.right;
