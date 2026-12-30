@@ -55,6 +55,7 @@ public class BST_P1_KthSmallestElement {
 
         while (curr != null) {
             if (curr.left == null) {
+                // Complete full Morris traversal without early return so every temporary thread is cleaned up
                 if (++count == k) ans = curr.val;
                 curr = curr.right;
             } else {
