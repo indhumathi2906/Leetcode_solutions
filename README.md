@@ -478,6 +478,23 @@ A structured collection of 5 classic Greedy Scheduling, Slope Allocation, Parity
 
 ---
 
+## Binary Search Trees & Iterators Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic BST Operations, Controlled Inorder Iterators, Range Trimming, and Catalan BST Enumeration problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **BST P1** | [230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | [`BST_P1_KthSmallestElement/BST_P1_KthSmallestElement.java`](./BST_P1_KthSmallestElement/BST_P1_KthSmallestElement.java) | Early-Stop Stack, Morris $O(1)$, Ranked BST |
+| **BST P2** | [450. Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | [`BST_P2_DeleteNodeInBST/BST_P2_DeleteNodeInBST.java`](./BST_P2_DeleteNodeInBST/BST_P2_DeleteNodeInBST.java) | Successor Recursion, $O(1)$ Rewire, Pred |
+| **BST P3** | [173. Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/) | [`BST_P3_BSTIterator/BST_P3_BSTIterator.java`](./BST_P3_BSTIterator/BST_P3_BSTIterator.java) | Lazy Stack, Bidirectional, Morris Iterator |
+| **BST P4** | [669. Trim a Binary Search Tree](https://leetcode.com/problems/trim-a-binary-search-tree/) | [`BST_P4_TrimABST/BST_P4_TrimABST.java`](./BST_P4_TrimABST/BST_P4_TrimABST.java) | Recursive Prune, $O(1)$ Iterative Trim |
+| **BST P5** | [95. Unique Binary Search Trees II](https://leetcode.com/problems/unique-binary-search-trees-ii/) | [`BST_P5_UniqueBSTsII/BST_P5_UniqueBSTsII.java`](./BST_P5_UniqueBSTsII/BST_P5_UniqueBSTsII.java) | Range Memo, Offset DP, Catalan $O(N)$ |
+
+- **Combined Master Java File:** [`BST_Solutions.java`](./BST_Solutions.java)
+- **Full Documentation & Guide:** [`BST_Collection.md`](./BST_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
