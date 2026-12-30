@@ -40,6 +40,7 @@ public class BST_P2_DeleteNodeInBST {
             if (root.right == null) return root.left;
 
             TreeNode successor = findMinNode(root.right);
+            // Replace deleted value with smallest node in right subtree, then remove that leaf/single-child duplicate
             root.val = successor.val;
             root.right = deleteNode(root.right, successor.val);
         }
