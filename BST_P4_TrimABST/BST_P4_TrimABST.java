@@ -26,6 +26,7 @@ public class BST_P4_TrimABST {
      */
     public TreeNode trimBST(TreeNode root, int low, int high) {
         if (root == null || low > high) return null;
+        // All values in root.left are < root.val < low, so discard root + root.left entirely
         if (root.val < low) {
             return trimBST(root.right, low, high);
         }
