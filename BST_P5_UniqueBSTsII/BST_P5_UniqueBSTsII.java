@@ -72,6 +72,7 @@ public class BST_P5_UniqueBSTsII {
                     for (TreeNode rightTemplate : dp[rightLen]) {
                         TreeNode root = new TreeNode(rootVal);
                         root.left = left;
+                        // Right subtree of rootVal has values [rootVal+1 .. len], isomorphic to dp[len - rootVal] + rootVal
                         root.right = cloneWithOffset(rightTemplate, rootVal);
                         dp[len].add(root);
                     }
