@@ -114,4 +114,23 @@ public class BST_P1_KthSmallestElement {
             return n == null ? 0 : n.size;
         }
     }
+
+    /**
+     * Helper: Find k-th LARGEST element in a BST via reverse inorder traversal (Right -> Node -> Left).
+     */
+    public int kthLargest(TreeNode root, int k) {
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        TreeNode curr = root;
+        int remaining = k;
+        while (curr != null || !stack.isEmpty()) {
+            while (curr != null) {
+                stack.push(curr);
+                curr = curr.right;
+            }
+            curr = stack.pop();
+            if (--remaining == 0) return curr.val;
+            curr = curr.left;
+        }
+        return -1;
+    }
 }
