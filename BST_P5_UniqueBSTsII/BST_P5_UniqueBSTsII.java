@@ -18,16 +18,38 @@ public class BST_P5_UniqueBSTsII {
         }
     }
 
+    /**
+     * Approach 1: Top-Down Range Recursion with Cartesian Subtree Memoization.
+     * Caches generated immutable structural lists keyed by (start, end).
+     */
     public List<TreeNode> generateTrees(int n) {
         if (n <= 0) return new ArrayList<>();
-        return buildRange(1, n);
+        @SuppressWarnings("unchecked")
+        List<TreeNode>[][] memo = new List[n + 2][n + 2];
+        return buildRangeMemo(1, n, memo);
     }
 
-    private List<TreeNode> buildRange(int start, int end) {
-        List<TreeNode> list = new ArrayList<>();
+    private List<TreeNode> buildRangeMemo(int start, int end, List<TreeNode>[][] memo) {
         if (start > end) {
-            list.add(null);
+            return Collections.singletonList(null);
         }
-        return list;
+        if (memo[start][end] != null) {
+            return memo[start][end];
+        }
+        List<TreeNode> trees = new ArrayList<>();
+        for (int rootVal = start; rootVal <= end; rootVal++) {
+            List<TreeNode> leftSubtrees = buildRangeMemo(start, rootVal - 1, memo);
+            List<TreeNode> rightSubtrees = buildRangeMemo(rootVal + 1, end, memo);
+            for (TreeNode left : leftSubtrees) {
+                for (TreeNode right : rightSubtrees) {
+                    TreeNode root = new TreeNode(rootVal);
+                    root.left = left;
+                    root.right = right;
+                    trees.add(root);
+                }
+            }
+        }
+        memo[start][end] = trees;
+        return trees;
     }
 }
