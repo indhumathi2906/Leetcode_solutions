@@ -45,4 +45,44 @@ public class BST_P2_DeleteNodeInBST {
         }
         return root;
     }
+
+    /**
+     * Approach 2: True O(1)-Space Iterative Deletion Rewiring Tree Pointers Directly.
+     * Never copies payload values (useful when nodes carry immutable IDs or heavy data).
+     * Time Complexity: O(H), Space Complexity: O(1).
+     */
+    public TreeNode deleteNodeIterative(TreeNode root, int key) {
+        TreeNode parent = null;
+        TreeNode curr = root;
+
+        while (curr != null && curr.val != key) {
+            parent = curr;
+            curr = (key < curr.val) ? curr.left : curr.right;
+        }
+        if (curr == null) return root;
+
+        TreeNode replacement = rebuildSubtreeWithoutRoot(curr);
+        if (parent == null) return replacement;
+        if (parent.left == curr) parent.left = replacement;
+        else parent.right = replacement;
+        return root;
+    }
+
+    private TreeNode rebuildSubtreeWithoutRoot(TreeNode target) {
+        if (target.left == null) return target.right;
+        if (target.right == null) return target.left;
+
+        TreeNode successorParent = target;
+        TreeNode successor = target.right;
+        while (successor.left != null) {
+            successorParent = successor;
+            successor = successor.left;
+        }
+        if (successorParent != target) {
+            successorParent.left = successor.right;
+            successor.right = target.right;
+        }
+        successor.left = target.left;
+        return successor;
+    }
 }
