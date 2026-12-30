@@ -18,7 +18,15 @@ public class BST_P2_DeleteNodeInBST {
         }
     }
 
+    private TreeNode findMinNode(TreeNode node) {
+        while (node.left != null) {
+            node = node.left;
+        }
+        return node;
+    }
+
     public TreeNode deleteNode(TreeNode root, int key) {
+        if (root == null) return null;
         return root;
     }
 }
