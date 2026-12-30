@@ -25,8 +25,24 @@ public class BST_P2_DeleteNodeInBST {
         return node;
     }
 
+    /**
+     * Approach 1: Recursive Deletion Using Inorder Successor Replacement.
+     * Time Complexity: O(H), Space Complexity: O(H).
+     */
     public TreeNode deleteNode(TreeNode root, int key) {
         if (root == null) return null;
+        if (key < root.val) {
+            root.left = deleteNode(root.left, key);
+        } else if (key > root.val) {
+            root.right = deleteNode(root.right, key);
+        } else {
+            if (root.left == null) return root.right;
+            if (root.right == null) return root.left;
+
+            TreeNode successor = findMinNode(root.right);
+            root.val = successor.val;
+            root.right = deleteNode(root.right, successor.val);
+        }
         return root;
     }
 }
