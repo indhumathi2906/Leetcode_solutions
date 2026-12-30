@@ -67,4 +67,15 @@ public class BST_P4_TrimABST {
         }
         return root;
     }
+
+    /**
+     * Helper: Deep-copy a BST so non-destructive iterative/recursive comparisons run safely.
+     */
+    public TreeNode cloneTree(TreeNode node) {
+        if (node == null) return null;
+        TreeNode copy = new TreeNode(node.val);
+        copy.left = cloneTree(node.left);
+        copy.right = cloneTree(node.right);
+        return copy;
+    }
 }
