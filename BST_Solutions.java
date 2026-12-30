@@ -73,4 +73,51 @@ public class BST_Solutions {
             return top.val;
         }
     }
+
+    // 4. LC 669: Trim a Binary Search Tree
+    public static TreeNode trimBST(TreeNode root, int low, int high) {
+        if (root == null) return null;
+        if (root.val < low) return trimBST(root.right, low, high);
+        if (root.val > high) return trimBST(root.left, low, high);
+        root.left = trimBST(root.left, low, high);
+        root.right = trimBST(root.right, low, high);
+        return root;
+    }
+
+    // 5. LC 95: Unique Binary Search Trees II
+    public static List<TreeNode> generateTrees(int n) {
+        if (n <= 0) return Collections.emptyList();
+        return build(1, n);
+    }
+
+    private static List<TreeNode> build(int lo, int hi) {
+        if (lo > hi) return Collections.singletonList(null);
+        List<TreeNode> out = new ArrayList<>();
+        for (int r = lo; r <= hi; r++) {
+            for (TreeNode l : build(lo, r - 1)) {
+                for (TreeNode ri : build(r + 1, hi)) {
+                    TreeNode root = new TreeNode(r);
+                    root.left = l;
+                    root.right = ri;
+                    out.add(root);
+                }
+            }
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(5);
+        root.left = new TreeNode(3);
+        root.right = new TreeNode(6);
+        root.left.left = new TreeNode(2);
+        root.left.right = new TreeNode(4);
+        System.out.println("Kth Smallest (k=2): " + kthSmallest(root, 2));
+        root = deleteNode(root, 3);
+        BSTIterator it = new BSTIterator(trimBST(root, 2, 5));
+        List<Integer> vals = new ArrayList<>();
+        while (it.hasNext()) vals.add(it.next());
+        System.out.println("After Delete(3) & Trim[2..5]: " + vals);
+        System.out.println("Unique BSTs(3) count: " + generateTrees(3).size());
+    }
 }
