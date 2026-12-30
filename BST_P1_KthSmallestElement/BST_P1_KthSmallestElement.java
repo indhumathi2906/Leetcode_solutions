@@ -133,4 +133,23 @@ public class BST_P1_KthSmallestElement {
         }
         return -1;
     }
+
+    public static void main(String[] args) {
+        BST_P1_KthSmallestElement solver = new BST_P1_KthSmallestElement();
+        TreeNode root = new TreeNode(5);
+        root.left = new TreeNode(3);
+        root.right = new TreeNode(6);
+        root.left.left = new TreeNode(2);
+        root.left.right = new TreeNode(4);
+        root.left.left.left = new TreeNode(1);
+
+        RankedBstNode ranked = null;
+        for (int v : new int[]{5, 3, 6, 2, 4, 1}) {
+            ranked = RankedBstNode.insert(ranked, v);
+        }
+        System.out.println("Iterative 3rd Smallest: " + solver.kthSmallest(root, 3));
+        System.out.println("Morris 3rd Smallest: " + solver.kthSmallestMorris(root, 3));
+        System.out.println("Ranked BST 3rd Smallest: " + RankedBstNode.kth(ranked, 3));
+        System.out.println("2nd Largest: " + solver.kthLargest(root, 2));
+    }
 }
