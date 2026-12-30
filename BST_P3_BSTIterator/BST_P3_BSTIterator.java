@@ -104,4 +104,42 @@ public class BST_P3_BSTIterator {
             return n.val;
         }
     }
+
+    /**
+     * Approach 3: O(1)-Space Lazy Morris Inorder Iterator (Zero Stack Space).
+     */
+    public static class MorrisBSTIterator {
+        private TreeNode curr;
+
+        public MorrisBSTIterator(TreeNode root) {
+            this.curr = root;
+        }
+
+        public boolean hasNext() {
+            return curr != null;
+        }
+
+        public int next() {
+            int val = 0;
+            while (curr != null) {
+                if (curr.left == null) {
+                    val = curr.val;
+                    curr = curr.right;
+                    break;
+                }
+                TreeNode pred = curr.left;
+                while (pred.right != null && pred.right != curr) pred = pred.right;
+                if (pred.right == null) {
+                    pred.right = curr;
+                    curr = curr.left;
+                } else {
+                    pred.right = null;
+                    val = curr.val;
+                    curr = curr.right;
+                    break;
+                }
+            }
+            return val;
+        }
+    }
 }
