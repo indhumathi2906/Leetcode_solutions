@@ -98,6 +98,7 @@ public class BST_P5_UniqueBSTsII {
         if (n <= 0) return 0;
         long catalan = 1;
         for (int i = 0; i < n; i++) {
+            // Iterative recurrence C_{i+1} = C_i * 2(2i + 1) / (i + 2) computes exact Nth Catalan in O(N)
             catalan = catalan * 2 * (2L * i + 1) / (i + 2);
         }
         return (int) catalan;
