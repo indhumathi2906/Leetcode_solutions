@@ -159,4 +159,24 @@ public class BST_P3_BSTIterator {
         }
         return false;
     }
+
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(7);
+        root.left = new TreeNode(3);
+        root.right = new TreeNode(15);
+        root.right.left = new TreeNode(9);
+        root.right.right = new TreeNode(20);
+
+        BST_P3_BSTIterator stackIt = new BST_P3_BSTIterator(root);
+        List<Integer> out = new ArrayList<>();
+        while (stackIt.hasNext()) out.add(stackIt.next());
+        System.out.println("Lazy Stack Inorder: " + out);
+
+        MorrisBSTIterator morrisIt = new MorrisBSTIterator(root);
+        List<Integer> morrisOut = new ArrayList<>();
+        while (morrisIt.hasNext()) morrisOut.add(morrisIt.next());
+        System.out.println("Morris O(1) Inorder: " + morrisOut);
+
+        System.out.println("TwoSum == 24 (9 + 15): " + findTargetTwoSum(root, 24));
+    }
 }
