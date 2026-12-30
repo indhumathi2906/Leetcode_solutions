@@ -19,7 +19,17 @@ public class BST_P3_BSTIterator {
         }
     }
 
+    private final Deque<TreeNode> stack = new ArrayDeque<>();
+
     public BST_P3_BSTIterator(TreeNode root) {
+        pushLeftSpine(root);
+    }
+
+    private void pushLeftSpine(TreeNode node) {
+        while (node != null) {
+            stack.push(node);
+            node = node.left;
+        }
     }
 
     public int next() {
@@ -27,6 +37,6 @@ public class BST_P3_BSTIterator {
     }
 
     public boolean hasNext() {
-        return false;
+        return !stack.isEmpty();
     }
 }
