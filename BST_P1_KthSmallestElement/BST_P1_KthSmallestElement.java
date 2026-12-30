@@ -19,6 +19,7 @@ public class BST_P1_KthSmallestElement {
     }
 
     public int kthSmallest(TreeNode root, int k) {
-        return -1;
+        if (root == null || k <= 0) return -1;
+        return root.val;
     }
 }
