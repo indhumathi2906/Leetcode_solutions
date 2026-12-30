@@ -39,6 +39,7 @@ public class BST_P3_BSTIterator {
 
     public int next() {
         TreeNode curr = stack.pop();
+        // Defer pushing right subtree's left spine until `curr` itself is visited
         if (curr.right != null) {
             pushLeftSpine(curr.right);
         }
