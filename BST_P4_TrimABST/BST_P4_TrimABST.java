@@ -50,6 +50,7 @@ public class BST_P4_TrimABST {
 
         TreeNode leftWalk = root;
         while (leftWalk.left != null) {
+            // Once inside valid root, left descendants can never exceed `high`; only `< low` need trimming
             if (leftWalk.left.val < low) {
                 leftWalk.left = leftWalk.left.right;
             } else {
