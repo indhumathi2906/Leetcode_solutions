@@ -74,4 +74,44 @@ public class BST_P1_KthSmallestElement {
         }
         return ans;
     }
+
+    /**
+     * Approach 3: Augmented Order-Statistic BST Node Storing Subtree Size (`O(H)` Queries).
+     * Ideal for dynamic BSTs with frequent inserts/deletes interleaved with kth queries.
+     */
+    public static class RankedBstNode {
+        int val;
+        int size = 1;
+        RankedBstNode left, right;
+
+        RankedBstNode(int val) {
+            this.val = val;
+        }
+
+        static RankedBstNode insert(RankedBstNode root, int val) {
+            if (root == null) return new RankedBstNode(val);
+            if (val < root.val) root.left = insert(root.left, val);
+            else root.right = insert(root.right, val);
+            root.size = 1 + sizeOf(root.left) + sizeOf(root.right);
+            return root;
+        }
+
+        static int kth(RankedBstNode node, int k) {
+            while (node != null) {
+                int leftSize = sizeOf(node.left);
+                if (k == leftSize + 1) return node.val;
+                if (k <= leftSize) {
+                    node = node.left;
+                } else {
+                    k -= leftSize + 1;
+                    node = node.right;
+                }
+            }
+            return -1;
+        }
+
+        private static int sizeOf(RankedBstNode n) {
+            return n == null ? 0 : n.size;
+        }
+    }
 }
