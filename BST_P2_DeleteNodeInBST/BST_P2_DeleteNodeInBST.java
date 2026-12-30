@@ -132,4 +132,20 @@ public class BST_P2_DeleteNodeInBST {
         out.add(n.val);
         inorderDfs(n.right, out);
     }
+
+    private TreeNode buildSample() {
+        TreeNode r = null;
+        for (int v : new int[]{5, 3, 6, 2, 4, 7}) r = insert(r, v);
+        return r;
+    }
+
+    public static void main(String[] args) {
+        BST_P2_DeleteNodeInBST solver = new BST_P2_DeleteNodeInBST();
+        TreeNode a = solver.deleteNode(solver.buildSample(), 3);
+        TreeNode b = solver.deleteNodeIterative(solver.buildSample(), 5);
+        TreeNode c = solver.deleteNodeWithPredecessor(solver.buildSample(), 3);
+        System.out.println("Recursive Delete(3): " + solver.inorder(a));
+        System.out.println("Iterative Delete Root(5): " + solver.inorder(b));
+        System.out.println("Predecessor Delete(3): " + solver.inorder(c));
+    }
 }
