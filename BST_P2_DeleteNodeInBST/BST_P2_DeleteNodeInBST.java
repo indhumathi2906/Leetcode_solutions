@@ -106,4 +106,30 @@ public class BST_P2_DeleteNodeInBST {
         }
         return root;
     }
+
+    /**
+     * Helper: Insert a key into a BST recursively (useful for building test trees).
+     */
+    public TreeNode insert(TreeNode root, int val) {
+        if (root == null) return new TreeNode(val);
+        if (val < root.val) root.left = insert(root.left, val);
+        else if (val > root.val) root.right = insert(root.right, val);
+        return root;
+    }
+
+    /**
+     * Helper: Return sorted inorder values to confirm valid BST structure after deletion.
+     */
+    public List<Integer> inorder(TreeNode root) {
+        List<Integer> list = new ArrayList<>();
+        inorderDfs(root, list);
+        return list;
+    }
+
+    private void inorderDfs(TreeNode n, List<Integer> out) {
+        if (n == null) return;
+        inorderDfs(n.left, out);
+        out.add(n.val);
+        inorderDfs(n.right, out);
+    }
 }
