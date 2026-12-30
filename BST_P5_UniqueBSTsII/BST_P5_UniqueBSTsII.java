@@ -19,6 +19,15 @@ public class BST_P5_UniqueBSTsII {
     }
 
     public List<TreeNode> generateTrees(int n) {
-        return new ArrayList<>();
+        if (n <= 0) return new ArrayList<>();
+        return buildRange(1, n);
+    }
+
+    private List<TreeNode> buildRange(int start, int end) {
+        List<TreeNode> list = new ArrayList<>();
+        if (start > end) {
+            list.add(null);
+        }
+        return list;
     }
 }
