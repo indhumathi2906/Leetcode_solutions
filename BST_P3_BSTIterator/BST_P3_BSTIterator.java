@@ -152,6 +152,7 @@ public class BST_P3_BSTIterator {
         BidirectionalBSTIterator it = new BidirectionalBSTIterator(root);
         int left = it.next();
         int right = it.prev();
+        // Strict `left < right` avoids pairing a single BST node with itself
         while (left < right) {
             int sum = left + right;
             if (sum == target) return true;
