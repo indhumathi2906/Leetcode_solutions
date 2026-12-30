@@ -142,4 +142,21 @@ public class BST_P3_BSTIterator {
             return val;
         }
     }
+
+    /**
+     * Helper: Solve Two Sum IV (LeetCode 653) in O(N) time and O(H) space using BidirectionalBSTIterator.
+     */
+    public static boolean findTargetTwoSum(TreeNode root, int target) {
+        if (root == null) return false;
+        BidirectionalBSTIterator it = new BidirectionalBSTIterator(root);
+        int left = it.next();
+        int right = it.prev();
+        while (left < right) {
+            int sum = left + right;
+            if (sum == target) return true;
+            if (sum < target) left = it.next();
+            else right = it.prev();
+        }
+        return false;
+    }
 }
