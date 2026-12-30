@@ -42,4 +42,36 @@ public class BST_P1_KthSmallestElement {
         }
         return -1;
     }
+
+    /**
+     * Approach 2: Morris O(1)-Space Inorder Traversal.
+     * Finds kth smallest using temporary predecessor threads (restoring every link before exit).
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public int kthSmallestMorris(TreeNode root, int k) {
+        TreeNode curr = root;
+        int count = 0;
+        int ans = -1;
+
+        while (curr != null) {
+            if (curr.left == null) {
+                if (++count == k) ans = curr.val;
+                curr = curr.right;
+            } else {
+                TreeNode pred = curr.left;
+                while (pred.right != null && pred.right != curr) {
+                    pred = pred.right;
+                }
+                if (pred.right == null) {
+                    pred.right = curr;
+                    curr = curr.left;
+                } else {
+                    pred.right = null;
+                    if (++count == k) ans = curr.val;
+                    curr = curr.right;
+                }
+            }
+        }
+        return ans;
+    }
 }
