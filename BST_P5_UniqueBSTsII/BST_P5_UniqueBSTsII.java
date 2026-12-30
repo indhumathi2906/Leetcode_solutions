@@ -110,4 +110,16 @@ public class BST_P5_UniqueBSTsII {
         return node.val + "(" + preorderSignature(node.left)
                 + "," + preorderSignature(node.right) + ")";
     }
+
+    public static void main(String[] args) {
+        BST_P5_UniqueBSTsII solver = new BST_P5_UniqueBSTsII();
+        List<TreeNode> memoTrees = solver.generateTrees(3);
+        List<TreeNode> dpTrees = solver.generateTreesDP(3);
+        System.out.println("Memo Unique BSTs (n=3): " + memoTrees.size()
+                + ", Bottom-Up DP: " + dpTrees.size()
+                + ", Catalan(3): " + solver.numTreesCatalan(3));
+        for (TreeNode t : memoTrees) {
+            System.out.println("  " + solver.preorderSignature(t));
+        }
+    }
 }
