@@ -85,4 +85,25 @@ public class BST_P2_DeleteNodeInBST {
         successor.left = target.left;
         return successor;
     }
+
+    /**
+     * Approach 3: Symmetric Inorder Predecessor Deletion Variant (Max of Left Subtree).
+     */
+    public TreeNode deleteNodeWithPredecessor(TreeNode root, int key) {
+        if (root == null) return null;
+        if (key < root.val) {
+            root.left = deleteNodeWithPredecessor(root.left, key);
+        } else if (key > root.val) {
+            root.right = deleteNodeWithPredecessor(root.right, key);
+        } else {
+            if (root.left == null) return root.right;
+            if (root.right == null) return root.left;
+
+            TreeNode pred = root.left;
+            while (pred.right != null) pred = pred.right;
+            root.val = pred.val;
+            root.left = deleteNodeWithPredecessor(root.left, pred.val);
+        }
+        return root;
+    }
 }
