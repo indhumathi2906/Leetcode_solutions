@@ -36,4 +36,35 @@ public class BST_P4_TrimABST {
         root.right = trimBST(root.right, low, high);
         return root;
     }
+
+    /**
+     * Approach 2: True Iterative O(1)-Space BST Trimming.
+     * First locates the valid root inside [low, high], then iteratively trims left & right spines.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
+    public TreeNode trimBSTIterative(TreeNode root, int low, int high) {
+        while (root != null && (root.val < low || root.val > high)) {
+            root = (root.val < low) ? root.right : root.left;
+        }
+        if (root == null) return null;
+
+        TreeNode leftWalk = root;
+        while (leftWalk.left != null) {
+            if (leftWalk.left.val < low) {
+                leftWalk.left = leftWalk.left.right;
+            } else {
+                leftWalk = leftWalk.left;
+            }
+        }
+
+        TreeNode rightWalk = root;
+        while (rightWalk.right != null) {
+            if (rightWalk.right.val > high) {
+                rightWalk.right = rightWalk.right.left;
+            } else {
+                rightWalk = rightWalk.right;
+            }
+        }
+        return root;
+    }
 }
