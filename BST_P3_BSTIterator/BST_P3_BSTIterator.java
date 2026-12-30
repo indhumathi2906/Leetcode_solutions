@@ -21,6 +21,11 @@ public class BST_P3_BSTIterator {
 
     private final Deque<TreeNode> stack = new ArrayDeque<>();
 
+    /**
+     * Approach 1: Controlled Lazy-Inorder Stack Iterator.
+     * Every tree node is pushed and popped once total -> O(1) amortized next().
+     * Space Complexity: O(H).
+     */
     public BST_P3_BSTIterator(TreeNode root) {
         pushLeftSpine(root);
     }
@@ -33,7 +38,11 @@ public class BST_P3_BSTIterator {
     }
 
     public int next() {
-        return -1;
+        TreeNode curr = stack.pop();
+        if (curr.right != null) {
+            pushLeftSpine(curr.right);
+        }
+        return curr.val;
     }
 
     public boolean hasNext() {
