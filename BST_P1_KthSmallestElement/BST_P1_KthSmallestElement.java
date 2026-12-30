@@ -99,6 +99,7 @@ public class BST_P1_KthSmallestElement {
 
         static int kth(RankedBstNode node, int k) {
             while (node != null) {
+                // Left subtree size directly determines whether k-th element lies left, at root, or right
                 int leftSize = sizeOf(node.left);
                 if (k == leftSize + 1) return node.val;
                 if (k <= leftSize) {
