@@ -20,6 +20,7 @@ public class BST_P4_TrimABST {
     }
 
     public TreeNode trimBST(TreeNode root, int low, int high) {
+        if (root == null || low > high) return null;
         return root;
     }
 }
