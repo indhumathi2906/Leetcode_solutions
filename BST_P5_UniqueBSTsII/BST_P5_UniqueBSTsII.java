@@ -101,4 +101,13 @@ public class BST_P5_UniqueBSTsII {
         }
         return (int) catalan;
     }
+
+    /**
+     * Helper: Serialize any BST in preorder ("1(#,2(#,#))") to verify structural uniqueness.
+     */
+    public String preorderSignature(TreeNode node) {
+        if (node == null) return "#";
+        return node.val + "(" + preorderSignature(node.left)
+                + "," + preorderSignature(node.right) + ")";
+    }
 }
