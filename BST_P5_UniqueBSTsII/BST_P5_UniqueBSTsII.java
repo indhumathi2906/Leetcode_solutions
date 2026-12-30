@@ -52,4 +52,40 @@ public class BST_P5_UniqueBSTsII {
         memo[start][end] = trees;
         return trees;
     }
+
+    /**
+     * Approach 2: Bottom-Up DP with Offset Cloning (`cloneWithOffset`).
+     * Reuses structural solutions of size `1..j` shifted by `+ rootVal` for right subtrees.
+     */
+    public List<TreeNode> generateTreesDP(int n) {
+        if (n <= 0) return new ArrayList<>();
+        @SuppressWarnings("unchecked")
+        List<TreeNode>[] dp = new List[n + 1];
+        dp[0] = Collections.singletonList(null);
+
+        for (int len = 1; len <= n; len++) {
+            dp[len] = new ArrayList<>();
+            for (int rootVal = 1; rootVal <= len; rootVal++) {
+                int leftLen = rootVal - 1;
+                int rightLen = len - rootVal;
+                for (TreeNode left : dp[leftLen]) {
+                    for (TreeNode rightTemplate : dp[rightLen]) {
+                        TreeNode root = new TreeNode(rootVal);
+                        root.left = left;
+                        root.right = cloneWithOffset(rightTemplate, rootVal);
+                        dp[len].add(root);
+                    }
+                }
+            }
+        }
+        return dp[n];
+    }
+
+    private TreeNode cloneWithOffset(TreeNode node, int offset) {
+        if (node == null) return null;
+        TreeNode copy = new TreeNode(node.val + offset);
+        copy.left = cloneWithOffset(node.left, offset);
+        copy.right = cloneWithOffset(node.right, offset);
+        return copy;
+    }
 }
