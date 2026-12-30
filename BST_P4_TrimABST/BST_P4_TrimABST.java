@@ -90,4 +90,20 @@ public class BST_P4_TrimABST {
         return 1 + verifyAndCountRange(root.left, low, high)
                 + verifyAndCountRange(root.right, low, high);
     }
+
+    public static void main(String[] args) {
+        BST_P4_TrimABST solver = new BST_P4_TrimABST();
+        TreeNode root = new TreeNode(3);
+        root.left = new TreeNode(0);
+        root.right = new TreeNode(4);
+        root.left.right = new TreeNode(2);
+        root.left.right.left = new TreeNode(1);
+
+        TreeNode t1 = solver.trimBST(solver.cloneTree(root), 1, 3);
+        TreeNode t2 = solver.trimBSTIterative(solver.cloneTree(root), 1, 3);
+        System.out.println("Recursive Retained Count [1..3]: "
+                + solver.verifyAndCountRange(t1, 1, 3));
+        System.out.println("Iterative Retained Count [1..3]: "
+                + solver.verifyAndCountRange(t2, 1, 3));
+    }
 }
