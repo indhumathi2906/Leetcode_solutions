@@ -93,4 +93,17 @@ public class SubarrayHash_P4_MakeSumDivisibleByP {
         }
         return bestLen == n ? new int[0] : new int[]{bestL, bestR};
     }
+
+    /**
+     * Helper: Return total remaining sum after removing the minimal target subarray.
+     */
+    public long remainingDivisibleSum(int[] nums, int p) {
+        int[] bounds = shortestRemovalBounds(nums, p);
+        long total = 0;
+        for (int x : nums) total += x;
+        if (bounds.length == 0) return total % p == 0 ? total : -1L;
+        long removed = 0;
+        for (int i = bounds[0]; i <= bounds[1]; i++) removed += nums[i];
+        return total - removed;
+    }
 }
