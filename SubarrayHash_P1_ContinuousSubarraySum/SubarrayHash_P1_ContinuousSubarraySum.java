@@ -95,4 +95,16 @@ public class SubarrayHash_P1_ContinuousSubarraySum {
         }
         return new int[0];
     }
+
+    public static void main(String[] args) {
+        SubarrayHash_P1_ContinuousSubarraySum solver =
+                new SubarrayHash_P1_ContinuousSubarraySum();
+        int[] nums = {23, 2, 4, 6, 7};
+        System.out.println("HashMap (k=6): " + solver.checkSubarraySum(nums, 6));
+        System.out.println("Delayed Set (k=6): " + solver.checkSubarraySumDelayedSet(nums, 6));
+        System.out.println("Generalized Neg ([-1,-5], k=6): "
+                + solver.checkSubarraySumGeneralized(new int[]{-1, -5}, 6));
+        System.out.println("Good Subarray Bounds: "
+                + Arrays.toString(solver.findGoodSubarrayBounds(nums, 6)));
+    }
 }
