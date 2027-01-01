@@ -71,4 +71,25 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
         }
         return ans;
     }
+
+    /**
+     * Helper: Find the length of the LONGEST contiguous subarray divisible by k.
+     */
+    public int longestDivisibleSubarrayLength(int[] nums, int k) {
+        int absK = Math.abs(k);
+        int[] firstPos = new int[absK];
+        Arrays.fill(firstPos, Integer.MIN_VALUE);
+        firstPos[0] = -1;
+        int mod = 0;
+        int maxLen = 0;
+        for (int i = 0; i < nums.length; i++) {
+            mod = positiveMod(mod + nums[i], absK);
+            if (firstPos[mod] != Integer.MIN_VALUE) {
+                maxLen = Math.max(maxLen, i - firstPos[mod]);
+            } else {
+                firstPos[mod] = i;
+            }
+        }
+        return maxLen;
+    }
 }
