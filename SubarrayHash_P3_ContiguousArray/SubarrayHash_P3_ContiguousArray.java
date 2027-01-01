@@ -19,6 +19,7 @@ public class SubarrayHash_P3_ContiguousArray {
         int n = nums.length;
         int[] firstIndex = new int[2 * n + 1];
         Arrays.fill(firstIndex, -2);
+        // -2 marks unvisited balance states since valid prefix index -1 represents empty prefix
         firstIndex[n] = -1;
 
         int balance = n;
