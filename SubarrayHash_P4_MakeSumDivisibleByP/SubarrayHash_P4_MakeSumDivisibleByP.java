@@ -67,4 +67,30 @@ public class SubarrayHash_P4_MakeSumDivisibleByP {
         }
         return minLen == nums.length ? -1 : minLen;
     }
+
+    /**
+     * Helper: Return [start, end] index bounds of the shortest subarray to delete, or empty if none/0.
+     */
+    public int[] shortestRemovalBounds(int[] nums, int p) {
+        int rem = 0;
+        for (int x : nums) rem = (rem + x) % p;
+        if (rem == 0) return new int[0];
+
+        Map<Integer, Integer> lastSeen = new HashMap<>();
+        lastSeen.put(0, -1);
+        int cur = 0, n = nums.length, bestLen = n, bestL = -1, bestR = -1;
+
+        for (int i = 0; i < n; i++) {
+            cur = (cur + nums[i]) % p;
+            int needed = (cur - rem + p) % p;
+            Integer prev = lastSeen.get(needed);
+            if (prev != null && i - prev < bestLen) {
+                bestLen = i - prev;
+                bestL = prev + 1;
+                bestR = i;
+            }
+            lastSeen.put(cur, i);
+        }
+        return bestLen == n ? new int[0] : new int[]{bestL, bestR};
+    }
 }
