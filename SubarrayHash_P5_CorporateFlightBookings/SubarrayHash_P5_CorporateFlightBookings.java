@@ -34,4 +34,25 @@ public class SubarrayHash_P5_CorporateFlightBookings {
         }
         return result;
     }
+
+    /**
+     * Approach 2: Sparse Event TreeMap Sweep (Optimal When `N >> Bookings`).
+     * Supports billions of flight IDs if querying only booked breakpoints or small ranges.
+     */
+    public int[] corpFlightBookingsSparse(int[][] bookings, int n) {
+        TreeMap<Integer, Integer> events = new TreeMap<>();
+        for (int[] b : bookings) {
+            events.merge(b[0] - 1, b[2], Integer::sum);
+            if (b[1] < n) {
+                events.merge(b[1], -b[2], Integer::sum);
+            }
+        }
+        int[] ans = new int[n];
+        int running = 0;
+        for (int i = 0; i < n; i++) {
+            running += events.getOrDefault(i, 0);
+            ans[i] = running;
+        }
+        return ans;
+    }
 }
