@@ -30,6 +30,7 @@ public class SubarrayHash_P5_CorporateFlightBookings {
             }
         }
 
+        // Cumulative prefix sum reconstructs exact per-flight totals from delta markers in O(N)
         for (int i = 1; i < n; i++) {
             result[i] += result[i - 1];
         }
