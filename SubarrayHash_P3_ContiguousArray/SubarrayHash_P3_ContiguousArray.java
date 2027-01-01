@@ -10,6 +10,7 @@ import java.util.*;
 public class SubarrayHash_P3_ContiguousArray {
 
     public int findMaxLength(int[] nums) {
+        if (nums == null || nums.length < 2) return 0;
         return 0;
     }
 }
