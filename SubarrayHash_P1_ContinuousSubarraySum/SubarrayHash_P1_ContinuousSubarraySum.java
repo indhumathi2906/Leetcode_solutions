@@ -27,6 +27,7 @@ public class SubarrayHash_P1_ContinuousSubarraySum {
                     return true;
                 }
             } else {
+                // Only insert on first encounter so future matches maximize (i - prevIdx) length
                 firstSeen.put(runningMod, i);
             }
         }
