@@ -10,6 +10,11 @@ import java.util.*;
 public class SubarrayHash_P4_MakeSumDivisibleByP {
 
     public int minSubarray(int[] nums, int p) {
-        return -1;
+        if (nums == null || nums.length == 0) return 0;
+        int totalMod = 0;
+        for (int num : nums) {
+            totalMod = (totalMod + num) % p;
+        }
+        return totalMod == 0 ? 0 : -1;
     }
 }
