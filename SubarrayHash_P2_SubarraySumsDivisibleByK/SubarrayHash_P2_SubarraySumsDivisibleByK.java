@@ -92,4 +92,15 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
         }
         return maxLen;
     }
+
+    public static void main(String[] args) {
+        SubarrayHash_P2_SubarraySumsDivisibleByK solver =
+                new SubarrayHash_P2_SubarraySumsDivisibleByK();
+        int[] nums = {4, 5, 0, -2, -3, 1};
+        System.out.println("Freq Array (k=5): " + solver.subarraysDivByK(nums, 5));
+        System.out.println("Combinatorial (k=5): " + solver.subarraysDivByKCombinatorial(nums, 5));
+        System.out.println("Sparse Map (k=5): " + solver.subarraysDivByKSparseMap(nums, 5));
+        System.out.println("Longest Divisible Len (k=5): "
+                + solver.longestDivisibleSubarrayLength(nums, 5));
+    }
 }
