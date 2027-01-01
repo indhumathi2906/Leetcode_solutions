@@ -54,4 +54,26 @@ public class SubarrayHash_P1_ContinuousSubarraySum {
         }
         return false;
     }
+
+    /**
+     * Approach 3: HashSet Delayed-Insertion Strategy (Enforces Length >= 2 Automatically).
+     * Delays inserting `prevMod` by one step so adjacent single-element matches are skipped.
+     */
+    public boolean checkSubarraySumDelayedSet(int[] nums, int k) {
+        if (nums == null || nums.length < 2) return false;
+        Set<Integer> seenTwoStepsBack = new HashSet<>();
+        int prevMod = 0;
+        int curSum = 0;
+
+        for (int num : nums) {
+            curSum += num;
+            int curMod = (k == 0) ? curSum : curSum % k;
+            if (seenTwoStepsBack.contains(curMod)) {
+                return true;
+            }
+            seenTwoStepsBack.add(prevMod);
+            prevMod = curMod;
+        }
+        return false;
+    }
 }
