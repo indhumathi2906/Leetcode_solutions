@@ -106,4 +106,17 @@ public class SubarrayHash_P4_MakeSumDivisibleByP {
         for (int i = bounds[0]; i <= bounds[1]; i++) removed += nums[i];
         return total - removed;
     }
+
+    public static void main(String[] args) {
+        SubarrayHash_P4_MakeSumDivisibleByP solver =
+                new SubarrayHash_P4_MakeSumDivisibleByP();
+        int[] nums1 = {3, 1, 4, 2};
+        int[] nums2 = {6, 3, 5, 2};
+        System.out.println("Min Subarray [3,1,4,2], p=6: " + solver.minSubarray(nums1, 6));
+        System.out.println("Long Sum [6,3,5,2], p=9: " + solver.minSubarrayLongSum(nums2, 9));
+        System.out.println("Removal Bounds [3,1,4,2], p=6: "
+                + Arrays.toString(solver.shortestRemovalBounds(nums1, 6)));
+        System.out.println("Remaining Divisible Sum: "
+                + solver.remainingDivisibleSum(nums1, 6));
+    }
 }
