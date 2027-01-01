@@ -10,6 +10,9 @@ import java.util.*;
 public class SubarrayHash_P5_CorporateFlightBookings {
 
     public int[] corpFlightBookings(int[][] bookings, int n) {
-        return new int[n];
+        if (n <= 0) return new int[0];
+        int[] answer = new int[n];
+        if (bookings == null || bookings.length == 0) return answer;
+        return answer;
     }
 }
