@@ -53,4 +53,22 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
         }
         return (int) count;
     }
+
+    /**
+     * Approach 3: Sparse Remainder HashMap Variant (Better Memory When `k >> N`).
+     */
+    public int subarraysDivByKSparseMap(int[] nums, int k) {
+        int absK = Math.abs(k);
+        Map<Integer, Integer> counts = new HashMap<>();
+        counts.put(0, 1);
+        int mod = 0;
+        int ans = 0;
+        for (int x : nums) {
+            mod = positiveMod(mod + x, absK);
+            int seen = counts.getOrDefault(mod, 0);
+            ans += seen;
+            counts.put(mod, seen + 1);
+        }
+        return ans;
+    }
 }
