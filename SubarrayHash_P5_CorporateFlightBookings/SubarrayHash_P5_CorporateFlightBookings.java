@@ -24,6 +24,7 @@ public class SubarrayHash_P5_CorporateFlightBookings {
             int endIdx = b[1] - 1;
             int seats = b[2];
             result[startIdx] += seats;
+            // Closing boundary at endIdx + 1 cancels `seats` starting immediately after endIdx
             if (endIdx + 1 < n) {
                 result[endIdx + 1] -= seats;
             }
