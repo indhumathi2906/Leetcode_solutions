@@ -8,9 +8,27 @@ import java.util.*;
  */
 public class SubarrayHash_P1_ContinuousSubarraySum {
 
+    /**
+     * Approach 1: Prefix Sum Remainder HashMap Storing Earliest Index.
+     * Seeds remainder 0 at index -1 so subarrays starting at 0 satisfy (i - (-1)) >= 2.
+     * Time Complexity: O(N), Space Complexity: O(min(N, k)).
+     */
     public boolean checkSubarraySum(int[] nums, int k) {
-        if (nums == null || nums.length < 2) {
-            return false;
+        if (nums == null || nums.length < 2) return false;
+        Map<Integer, Integer> firstSeen = new HashMap<>();
+        firstSeen.put(0, -1);
+
+        int runningMod = 0;
+        for (int i = 0; i < nums.length; i++) {
+            runningMod = (runningMod + nums[i]) % k;
+            Integer prevIdx = firstSeen.get(runningMod);
+            if (prevIdx != null) {
+                if (i - prevIdx >= 2) {
+                    return true;
+                }
+            } else {
+                firstSeen.put(runningMod, i);
+            }
         }
         return false;
     }
