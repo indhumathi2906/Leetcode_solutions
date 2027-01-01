@@ -84,4 +84,18 @@ public class SubarrayHash_P5_CorporateFlightBookings {
             return sum;
         }
     }
+
+    /**
+     * Helper: Find the 1-indexed flight ID experiencing peak total seat reservations.
+     */
+    public int peakBookedFlight(int[][] bookings, int n) {
+        int[] totals = corpFlightBookings(bookings, n);
+        int bestIdx = 0;
+        for (int i = 1; i < n; i++) {
+            if (totals[i] > totals[bestIdx]) {
+                bestIdx = i;
+            }
+        }
+        return bestIdx + 1;
+    }
 }
