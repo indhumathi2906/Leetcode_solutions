@@ -56,4 +56,21 @@ public class SubarrayHash_P3_ContiguousArray {
         }
         return best;
     }
+
+    /**
+     * Helper: Count total contiguous subarrays having equal numbers of 0s and 1s.
+     */
+    public long countBalancedSubarrays(int[] nums) {
+        int n = nums.length;
+        int[] freq = new int[2 * n + 1];
+        freq[n] = 1;
+        int balance = n;
+        long total = 0;
+        for (int bit : nums) {
+            balance += (bit == 1) ? 1 : -1;
+            total += freq[balance];
+            freq[balance]++;
+        }
+        return total;
+    }
 }
