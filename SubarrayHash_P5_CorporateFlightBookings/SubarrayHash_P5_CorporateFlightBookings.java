@@ -98,4 +98,19 @@ public class SubarrayHash_P5_CorporateFlightBookings {
         }
         return bestIdx + 1;
     }
+
+    public static void main(String[] args) {
+        SubarrayHash_P5_CorporateFlightBookings solver =
+                new SubarrayHash_P5_CorporateFlightBookings();
+        int[][] bookings = {{1, 2, 10}, {2, 3, 20}, {2, 5, 25}};
+        System.out.println("Difference Array (n=5): "
+                + Arrays.toString(solver.corpFlightBookings(bookings, 5)));
+        System.out.println("Sparse Sweep (n=5): "
+                + Arrays.toString(solver.corpFlightBookingsSparse(bookings, 5)));
+
+        RangeUpdateBIT onlineBit = new RangeUpdateBIT(5);
+        for (int[] b : bookings) onlineBit.rangeAdd(b[0], b[1], b[2]);
+        System.out.println("Online BIT Query Flight 2: " + onlineBit.queryFlight(2)
+                + ", Peak Flight=" + solver.peakBookedFlight(bookings, 5));
+    }
 }
