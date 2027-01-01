@@ -37,6 +37,7 @@ public class SubarrayHash_P4_MakeSumDivisibleByP {
             if (prevIdx != null) {
                 minLen = Math.min(minLen, i - prevIdx);
             }
+            // Always overwrite with latest index `i` so any future match produces the shortest window
             latestIdx.put(curMod, i);
         }
         return minLen == n ? -1 : minLen;
