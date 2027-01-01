@@ -72,6 +72,7 @@ public class SubarrayHash_P1_ContinuousSubarraySum {
             if (seenTwoStepsBack.contains(curMod)) {
                 return true;
             }
+            // Adding prevMod after checking curMod automatically ensures distance >= 2
             seenTwoStepsBack.add(prevMod);
             prevMod = curMod;
         }
