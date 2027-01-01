@@ -73,4 +73,27 @@ public class SubarrayHash_P3_ContiguousArray {
         }
         return total;
     }
+
+    /**
+     * Helper: Return [start, end] bounds of a longest equal-0/1 subarray.
+     */
+    public int[] longestBalancedBounds(int[] nums) {
+        Map<Integer, Integer> first = new HashMap<>();
+        first.put(0, -1);
+        int bal = 0, bestLen = 0, bestL = -1, bestR = -1;
+        for (int i = 0; i < nums.length; i++) {
+            bal += (nums[i] == 1) ? 1 : -1;
+            Integer prev = first.get(bal);
+            if (prev != null) {
+                if (i - prev > bestLen) {
+                    bestLen = i - prev;
+                    bestL = prev + 1;
+                    bestR = i;
+                }
+            } else {
+                first.put(bal, i);
+            }
+        }
+        return bestLen == 0 ? new int[0] : new int[]{bestL, bestR};
+    }
 }
