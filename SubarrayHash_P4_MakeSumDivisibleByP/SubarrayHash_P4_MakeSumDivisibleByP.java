@@ -31,6 +31,7 @@ public class SubarrayHash_P4_MakeSumDivisibleByP {
 
         for (int i = 0; i < n; i++) {
             curMod = (curMod + nums[i]) % p;
+            // Solving (curMod - prevMod) % p == targetRem yields needed prevMod = (curMod - targetRem + p) % p
             int neededMod = (curMod - targetRem + p) % p;
             Integer prevIdx = latestIdx.get(neededMod);
             if (prevIdx != null) {
