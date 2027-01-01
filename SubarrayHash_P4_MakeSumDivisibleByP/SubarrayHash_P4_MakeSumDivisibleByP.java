@@ -40,4 +40,31 @@ public class SubarrayHash_P4_MakeSumDivisibleByP {
         }
         return minLen == n ? -1 : minLen;
     }
+
+    /**
+     * Approach 2: Long-Accumulated Prefix Sum Variant (Reduces Modulo Operations Per Element).
+     */
+    public int minSubarrayLongSum(int[] nums, int p) {
+        long total = 0;
+        for (int x : nums) total += x;
+        int rem = (int) (total % p);
+        if (rem == 0) return 0;
+
+        Map<Integer, Integer> map = new HashMap<>();
+        map.put(0, -1);
+        long prefix = 0;
+        int minLen = nums.length;
+
+        for (int i = 0; i < nums.length; i++) {
+            prefix += nums[i];
+            int curMod = (int) (prefix % p);
+            int want = (curMod - rem + p) % p;
+            Integer idx = map.get(want);
+            if (idx != null) {
+                minLen = Math.min(minLen, i - idx);
+            }
+            map.put(curMod, i);
+        }
+        return minLen == nums.length ? -1 : minLen;
+    }
 }
