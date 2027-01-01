@@ -10,6 +10,7 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
 
     private int positiveMod(int value, int k) {
         int rem = value % k;
+        // Java `%` preserves negative sign on negative dividends, so fold into [0 .. k-1]
         return rem < 0 ? rem + k : rem;
     }
 
