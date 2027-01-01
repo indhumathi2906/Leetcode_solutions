@@ -25,6 +25,7 @@ public class SubarrayHash_P3_ContiguousArray {
         int balance = n;
         int maxLen = 0;
         for (int i = 0; i < n; i++) {
+            // Mapping 0 -> -1 and 1 -> +1 transforms equal count into zero-sum subarray detection
             balance += (nums[i] == 1) ? 1 : -1;
             if (firstIndex[balance] != -2) {
                 maxLen = Math.max(maxLen, i - firstIndex[balance]);
