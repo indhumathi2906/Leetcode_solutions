@@ -50,6 +50,7 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
         }
         long count = 0;
         for (int freq : buckets) {
+            // Any pair of prefix indices sharing the same remainder mod k yields a divisible subarray
             count += (long) freq * (freq - 1) / 2;
         }
         return (int) count;
