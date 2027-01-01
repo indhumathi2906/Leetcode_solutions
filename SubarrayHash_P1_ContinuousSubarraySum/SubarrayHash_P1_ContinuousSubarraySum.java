@@ -76,4 +76,23 @@ public class SubarrayHash_P1_ContinuousSubarraySum {
         }
         return false;
     }
+
+    /**
+     * Helper: Return the earliest [start, end] index bounds of a valid subarray, or empty array.
+     */
+    public int[] findGoodSubarrayBounds(int[] nums, int k) {
+        if (nums == null || nums.length < 2) return new int[0];
+        Map<Integer, Integer> firstIdx = new HashMap<>();
+        firstIdx.put(0, -1);
+        int mod = 0;
+        for (int i = 0; i < nums.length; i++) {
+            mod = (mod + nums[i]) % k;
+            Integer prev = firstIdx.get(mod);
+            if (prev != null && i - prev >= 2) {
+                return new int[]{prev + 1, i};
+            }
+            firstIdx.putIfAbsent(mod, i);
+        }
+        return new int[0];
+    }
 }
