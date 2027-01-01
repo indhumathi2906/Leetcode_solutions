@@ -96,4 +96,14 @@ public class SubarrayHash_P3_ContiguousArray {
         }
         return bestLen == 0 ? new int[0] : new int[]{bestL, bestR};
     }
+
+    public static void main(String[] args) {
+        SubarrayHash_P3_ContiguousArray solver = new SubarrayHash_P3_ContiguousArray();
+        int[] nums = {0, 1, 0, 0, 1, 1, 0};
+        System.out.println("Offset Array MaxLen: " + solver.findMaxLength(nums));
+        System.out.println("HashMap MaxLen: " + solver.findMaxLengthHashMap(nums));
+        System.out.println("Total Balanced Subarrays: " + solver.countBalancedSubarrays(nums));
+        System.out.println("Longest Span Bounds: "
+                + Arrays.toString(solver.longestBalancedBounds(nums)));
+    }
 }
