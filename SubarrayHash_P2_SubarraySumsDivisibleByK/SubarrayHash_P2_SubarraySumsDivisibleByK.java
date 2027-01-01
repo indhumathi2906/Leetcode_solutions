@@ -8,7 +8,13 @@ import java.util.*;
  */
 public class SubarrayHash_P2_SubarraySumsDivisibleByK {
 
+    private int positiveMod(int value, int k) {
+        int rem = value % k;
+        return rem < 0 ? rem + k : rem;
+    }
+
     public int subarraysDivByK(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k == 0) return 0;
         return 0;
     }
 }
