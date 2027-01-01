@@ -51,4 +51,46 @@ public class SubarrayHash_Solutions {
         }
         return maxLen;
     }
+
+    // 4. LC 1590: Make Sum Divisible by P
+    public static int minSubarray(int[] nums, int p) {
+        int targetRem = 0;
+        for (int x : nums) targetRem = (targetRem + x) % p;
+        if (targetRem == 0) return 0;
+        Map<Integer, Integer> last = new HashMap<>();
+        last.put(0, -1);
+        int cur = 0, minLen = nums.length;
+        for (int i = 0; i < nums.length; i++) {
+            cur = (cur + nums[i]) % p;
+            int need = (cur - targetRem + p) % p;
+            Integer prev = last.get(need);
+            if (prev != null) minLen = Math.min(minLen, i - prev);
+            last.put(cur, i);
+        }
+        return minLen == nums.length ? -1 : minLen;
+    }
+
+    // 5. LC 1109: Corporate Flight Bookings
+    public static int[] corpFlightBookings(int[][] bookings, int n) {
+        int[] res = new int[n];
+        for (int[] b : bookings) {
+            res[b[0] - 1] += b[2];
+            if (b[1] < n) res[b[1]] -= b[2];
+        }
+        for (int i = 1; i < n; i++) res[i] += res[i - 1];
+        return res;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Continuous Subarray (k=6): "
+                + checkSubarraySum(new int[]{23, 2, 4, 6, 7}, 6));
+        System.out.println("Subarrays Div by 5: "
+                + subarraysDivByK(new int[]{4, 5, 0, -2, -3, 1}, 5));
+        System.out.println("Contiguous Array: "
+                + findMaxLength(new int[]{0, 1, 0, 0, 1, 1, 0}));
+        System.out.println("Make Sum Divisible by 6: "
+                + minSubarray(new int[]{3, 1, 4, 2}, 6));
+        System.out.println("Flight Bookings: "
+                + Arrays.toString(corpFlightBookings(new int[][]{{1, 2, 10}, {2, 3, 20}, {2, 5, 25}}, 5)));
+    }
 }
