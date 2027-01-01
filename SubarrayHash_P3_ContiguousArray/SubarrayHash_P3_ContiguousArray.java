@@ -9,8 +9,28 @@ import java.util.*;
  */
 public class SubarrayHash_P3_ContiguousArray {
 
+    /**
+     * Approach 1: Fixed Offset Array `int[2 * N + 1]` Tracking Zero-One Balance.
+     * Replaces HashMap boxing with direct O(1) array indexing centered at `offset = N`.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
     public int findMaxLength(int[] nums) {
         if (nums == null || nums.length < 2) return 0;
-        return 0;
+        int n = nums.length;
+        int[] firstIndex = new int[2 * n + 1];
+        Arrays.fill(firstIndex, -2);
+        firstIndex[n] = -1;
+
+        int balance = n;
+        int maxLen = 0;
+        for (int i = 0; i < n; i++) {
+            balance += (nums[i] == 1) ? 1 : -1;
+            if (firstIndex[balance] != -2) {
+                maxLen = Math.max(maxLen, i - firstIndex[balance]);
+            } else {
+                firstIndex[balance] = i;
+            }
+        }
+        return maxLen;
     }
 }
