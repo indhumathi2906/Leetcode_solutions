@@ -33,4 +33,24 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
         }
         return totalSubarrays;
     }
+
+    /**
+     * Approach 2: Combinatorial Two-Pass Bucket Sum (`count * (count - 1) / 2`).
+     * Builds full prefix remainder histogram first, then sums combinations per bucket.
+     */
+    public int subarraysDivByKCombinatorial(int[] nums, int k) {
+        int absK = Math.abs(k);
+        int[] buckets = new int[absK];
+        buckets[0] = 1;
+        int mod = 0;
+        for (int num : nums) {
+            mod = positiveMod(mod + num, absK);
+            buckets[mod]++;
+        }
+        long count = 0;
+        for (int freq : buckets) {
+            count += (long) freq * (freq - 1) / 2;
+        }
+        return (int) count;
+    }
 }
