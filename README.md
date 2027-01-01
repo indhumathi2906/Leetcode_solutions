@@ -495,6 +495,23 @@ A structured collection of 5 classic BST Operations, Controlled Inorder Iterator
 
 ---
 
+## Prefix Modulo Hashing & Difference Arrays Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Modular Prefix Sum, Balance Hashing, and 1D Difference Array problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **SubarrayHash P1** | [523. Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) | [`SubarrayHash_P1_ContinuousSubarraySum/SubarrayHash_P1_ContinuousSubarraySum.java`](./SubarrayHash_P1_ContinuousSubarraySum/SubarrayHash_P1_ContinuousSubarraySum.java) | Earliest Mod Map, Delayed Set, Bounds |
+| **SubarrayHash P2** | [974. Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/) | [`SubarrayHash_P2_SubarraySumsDivisibleByK/SubarrayHash_P2_SubarraySumsDivisibleByK.java`](./SubarrayHash_P2_SubarraySumsDivisibleByK/SubarrayHash_P2_SubarraySumsDivisibleByK.java) | Fixed `int[k]`, Combinatorial, Sparse Map |
+| **SubarrayHash P3** | [525. Contiguous Array](https://leetcode.com/problems/contiguous-array/) | [`SubarrayHash_P3_ContiguousArray/SubarrayHash_P3_ContiguousArray.java`](./SubarrayHash_P3_ContiguousArray/SubarrayHash_P3_ContiguousArray.java) | `2N+1` Offset Array, HashMap, Total Count |
+| **SubarrayHash P4** | [1590. Make Sum Divisible by P](https://leetcode.com/problems/make-sum-divisible-by-p/) | [`SubarrayHash_P4_MakeSumDivisibleByP/SubarrayHash_P4_MakeSumDivisibleByP.java`](./SubarrayHash_P4_MakeSumDivisibleByP/SubarrayHash_P4_MakeSumDivisibleByP.java) | Latest Mod Map, Long Prefix, Bounds Trace |
+| **SubarrayHash P5** | [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) | [`SubarrayHash_P5_CorporateFlightBookings/SubarrayHash_P5_CorporateFlightBookings.java`](./SubarrayHash_P5_CorporateFlightBookings/SubarrayHash_P5_CorporateFlightBookings.java) | Difference Array, Sparse Map, Range BIT |
+
+- **Combined Master Java File:** [`SubarrayHash_Solutions.java`](./SubarrayHash_Solutions.java)
+- **Full Documentation & Guide:** [`SubarrayHash_Collection.md`](./SubarrayHash_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
