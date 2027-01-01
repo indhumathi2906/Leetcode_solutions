@@ -55,4 +55,33 @@ public class SubarrayHash_P5_CorporateFlightBookings {
         }
         return ans;
     }
+
+    /**
+     * Approach 3: Point-Query Binary Indexed Tree (Fenwick Range-Update Variant).
+     * Useful when flight queries are interleaved dynamically with online booking updates.
+     */
+    public static class RangeUpdateBIT {
+        private final int n;
+        private final int[] bit;
+
+        public RangeUpdateBIT(int n) {
+            this.n = n;
+            this.bit = new int[n + 2];
+        }
+
+        public void rangeAdd(int l1Based, int r1Based, int delta) {
+            add(l1Based, delta);
+            add(r1Based + 1, -delta);
+        }
+
+        private void add(int idx, int val) {
+            for (int i = idx; i <= n; i += i & -i) bit[i] += val;
+        }
+
+        public int queryFlight(int flight1Based) {
+            int sum = 0;
+            for (int i = flight1Based; i > 0; i -= i & -i) sum += bit[i];
+            return sum;
+        }
+    }
 }
