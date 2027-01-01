@@ -9,6 +9,9 @@ import java.util.*;
 public class SubarrayHash_P1_ContinuousSubarraySum {
 
     public boolean checkSubarraySum(int[] nums, int k) {
+        if (nums == null || nums.length < 2) {
+            return false;
+        }
         return false;
     }
 }
