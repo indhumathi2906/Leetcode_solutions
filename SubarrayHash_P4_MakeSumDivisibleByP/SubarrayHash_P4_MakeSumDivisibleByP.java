@@ -9,12 +9,35 @@ import java.util.*;
  */
 public class SubarrayHash_P4_MakeSumDivisibleByP {
 
+    /**
+     * Approach 1: Prefix Remainder Latest-Index HashMap.
+     * Finds shortest subarray with sum == (totalSum % p) mod p without removing the whole array.
+     * Time Complexity: O(N), Space Complexity: O(min(N, p)).
+     */
     public int minSubarray(int[] nums, int p) {
         if (nums == null || nums.length == 0) return 0;
-        int totalMod = 0;
+        int targetRem = 0;
         for (int num : nums) {
-            totalMod = (totalMod + num) % p;
+            targetRem = (targetRem + num) % p;
         }
-        return totalMod == 0 ? 0 : -1;
+        if (targetRem == 0) return 0;
+
+        Map<Integer, Integer> latestIdx = new HashMap<>();
+        latestIdx.put(0, -1);
+
+        int n = nums.length;
+        int curMod = 0;
+        int minLen = n;
+
+        for (int i = 0; i < n; i++) {
+            curMod = (curMod + nums[i]) % p;
+            int neededMod = (curMod - targetRem + p) % p;
+            Integer prevIdx = latestIdx.get(neededMod);
+            if (prevIdx != null) {
+                minLen = Math.min(minLen, i - prevIdx);
+            }
+            latestIdx.put(curMod, i);
+        }
+        return minLen == n ? -1 : minLen;
     }
 }
