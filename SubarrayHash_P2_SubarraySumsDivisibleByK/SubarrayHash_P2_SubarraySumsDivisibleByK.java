@@ -13,8 +13,24 @@ public class SubarrayHash_P2_SubarraySumsDivisibleByK {
         return rem < 0 ? rem + k : rem;
     }
 
+    /**
+     * Approach 1: Fixed-Size Remainder Frequency Array `int[k]` (Zero HashMap Overhead).
+     * Pairs matching prefix remainders in [0 .. k-1] on the fly.
+     * Time Complexity: O(N), Space Complexity: O(k).
+     */
     public int subarraysDivByK(int[] nums, int k) {
         if (nums == null || nums.length == 0 || k == 0) return 0;
-        return 0;
+        int absK = Math.abs(k);
+        int[] remCount = new int[absK];
+        remCount[0] = 1;
+
+        int mod = 0;
+        int totalSubarrays = 0;
+        for (int num : nums) {
+            mod = positiveMod(mod + num, absK);
+            totalSubarrays += remCount[mod];
+            remCount[mod]++;
+        }
+        return totalSubarrays;
     }
 }
