@@ -33,4 +33,27 @@ public class SubarrayHash_P3_ContiguousArray {
         }
         return maxLen;
     }
+
+    /**
+     * Approach 2: HashMap Earliest Balance Index Tracker.
+     * Extends naturally to non-binary inputs without fixing a [-N..N] bound.
+     */
+    public int findMaxLengthHashMap(int[] nums) {
+        if (nums == null || nums.length < 2) return 0;
+        Map<Integer, Integer> seen = new HashMap<>();
+        seen.put(0, -1);
+
+        int balance = 0;
+        int best = 0;
+        for (int i = 0; i < nums.length; i++) {
+            balance += (nums[i] == 1) ? 1 : -1;
+            Integer prev = seen.get(balance);
+            if (prev != null) {
+                best = Math.max(best, i - prev);
+            } else {
+                seen.put(balance, i);
+            }
+        }
+        return best;
+    }
 }
