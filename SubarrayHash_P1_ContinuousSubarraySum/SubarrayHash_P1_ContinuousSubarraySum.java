@@ -32,4 +32,26 @@ public class SubarrayHash_P1_ContinuousSubarraySum {
         }
         return false;
     }
+
+    /**
+     * Approach 2: Generalized Signed-Safe Remainder HashMap (Handles Negative Elements & Zero k).
+     */
+    public boolean checkSubarraySumGeneralized(int[] nums, int k) {
+        if (nums == null || nums.length < 2) return false;
+        Map<Integer, Integer> earliest = new HashMap<>();
+        earliest.put(0, -1);
+        int sum = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+            int key = (k == 0) ? sum : ((sum % k) + Math.abs(k)) % Math.abs(k);
+            Integer prev = earliest.get(key);
+            if (prev != null) {
+                if (i - prev >= 2) return true;
+            } else {
+                earliest.put(key, i);
+            }
+        }
+        return false;
+    }
 }
