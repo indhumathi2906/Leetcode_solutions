@@ -18,6 +18,7 @@ public class Palindrome_P5_MinimumInsertionsPalindrome {
         for (int i = n - 2; i >= 0; i--) {
             int prevDiag = 0;
             for (int j = i + 1; j < n; j++) {
+                // Save dp[i+1][j] before overwrite so next j iteration reads it as dp[i+1][j-1] (prevDiag)
                 int oldTop = dp[j];
                 if (s.charAt(i) == s.charAt(j)) {
                     dp[j] = prevDiag;
