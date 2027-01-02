@@ -79,6 +79,7 @@ public class Palindrome_P2_PalindromicSubstrings {
         int count = 0;
 
         for (int i = n - 1; i >= 0; i--) {
+            // Reverse j traversal reads dp[j - 1] from row i + 1 before overwriting it
             for (int j = n - 1; j >= i; j--) {
                 dp[j] = (s.charAt(i) == s.charAt(j)) && (j - i <= 2 || dp[j - 1]);
                 if (dp[j]) count++;
