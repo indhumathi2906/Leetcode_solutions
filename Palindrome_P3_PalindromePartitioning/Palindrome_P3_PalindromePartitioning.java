@@ -51,4 +51,36 @@ public class Palindrome_P3_PalindromePartitioning {
             }
         }
     }
+
+    /**
+     * Approach 2: On-the-Fly Two-Pointer Backtracking (O(N) Auxiliary Space Without N^2 Table).
+     */
+    public List<List<String>> partitionLowSpace(String s) {
+        List<List<String>> res = new ArrayList<>();
+        if (s == null || s.isEmpty()) return res;
+        dfsTwoPointer(s, 0, new ArrayList<>(), res);
+        return res;
+    }
+
+    private void dfsTwoPointer(
+            String s, int start, List<String> path, List<List<String>> res) {
+        if (start == s.length()) {
+            res.add(new ArrayList<>(path));
+            return;
+        }
+        for (int end = start; end < s.length(); end++) {
+            if (isPalindromeRange(s, start, end)) {
+                path.add(s.substring(start, end + 1));
+                dfsTwoPointer(s, end + 1, path, res);
+                path.remove(path.size() - 1);
+            }
+        }
+    }
+
+    private boolean isPalindromeRange(String s, int l, int r) {
+        while (l < r) {
+            if (s.charAt(l++) != s.charAt(r--)) return false;
+        }
+        return true;
+    }
 }
