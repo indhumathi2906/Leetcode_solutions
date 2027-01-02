@@ -80,4 +80,39 @@ public class Palindrome_P5_MinimumInsertionsPalindrome {
         memo[l][r] = ans;
         return ans;
     }
+
+    /**
+     * Helper: Construct an actual shortest resulting palindrome string after minimum insertions.
+     */
+    public String buildMinimalPalindrome(String s) {
+        if (s == null || s.length() <= 1) return s == null ? "" : s;
+        int n = s.length();
+        int[][] dp = new int[n][n];
+        for (int i = n - 2; i >= 0; i--) {
+            for (int j = i + 1; j < n; j++) {
+                if (s.charAt(i) == s.charAt(j)) dp[i][j] = dp[i + 1][j - 1];
+                else dp[i][j] = 1 + Math.min(dp[i + 1][j], dp[i][j - 1]);
+            }
+        }
+
+        StringBuilder leftHalf = new StringBuilder();
+        StringBuilder rightHalf = new StringBuilder();
+        int l = 0, r = n - 1;
+        while (l < r) {
+            if (s.charAt(l) == s.charAt(r)) {
+                leftHalf.append(s.charAt(l++));
+                rightHalf.append(s.charAt(r--));
+            } else if (dp[l + 1][r] <= dp[l][r - 1]) {
+                char c = s.charAt(l++);
+                leftHalf.append(c);
+                rightHalf.append(c);
+            } else {
+                char c = s.charAt(r--);
+                leftHalf.append(c);
+                rightHalf.append(c);
+            }
+        }
+        if (l == r) leftHalf.append(s.charAt(l));
+        return leftHalf.toString() + rightHalf.reverse().toString();
+    }
 }
