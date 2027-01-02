@@ -21,8 +21,34 @@ public class Palindrome_P3_PalindromePartitioning {
         return isPal;
     }
 
+    /**
+     * Approach 1: DP Palindrome Precomputation + O(1) Cut Validation Backtracking.
+     * Time Complexity: O(N * 2^N), Space Complexity: O(N^2) for DP table + path.
+     */
     public List<List<String>> partition(String s) {
-        if (s == null || s.isEmpty()) return new ArrayList<>();
-        return new ArrayList<>();
+        List<List<String>> results = new ArrayList<>();
+        if (s == null || s.isEmpty()) return results;
+        boolean[][] isPal = buildPalindromeTable(s);
+        backtrack(s, 0, isPal, new ArrayList<>(), results);
+        return results;
+    }
+
+    private void backtrack(
+            String s,
+            int start,
+            boolean[][] isPal,
+            List<String> current,
+            List<List<String>> results) {
+        if (start == s.length()) {
+            results.add(new ArrayList<>(current));
+            return;
+        }
+        for (int end = start; end < s.length(); end++) {
+            if (isPal[start][end]) {
+                current.add(s.substring(start, end + 1));
+                backtrack(s, end + 1, isPal, current, results);
+                current.remove(current.size() - 1);
+            }
+        }
     }
 }
