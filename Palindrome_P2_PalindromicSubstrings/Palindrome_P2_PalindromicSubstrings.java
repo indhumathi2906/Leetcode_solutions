@@ -63,6 +63,7 @@ public class Palindrome_P2_PalindromicSubstrings {
                 center = i;
                 right = i + p[i];
             }
+            // Integer division (p[i] + 1) / 2 maps sentinel-padded radius to real palindrome count
             total += (p[i] + 1) / 2;
         }
         return total;
