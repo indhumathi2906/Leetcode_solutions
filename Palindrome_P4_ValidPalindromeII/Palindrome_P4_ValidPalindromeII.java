@@ -58,4 +58,26 @@ public class Palindrome_P4_ValidPalindromeII {
         }
         return dp[n - 1] <= k;
     }
+
+    /**
+     * Approach 3: Recursive Bounded Deletion Search (Clean for Small K <= 5).
+     */
+    public boolean validPalindromeRecursiveK(String s, int maxSkips) {
+        return checkBounded(s, 0, s.length() - 1, maxSkips);
+    }
+
+    private boolean checkBounded(String s, int l, int r, int skipsLeft) {
+        while (l < r) {
+            if (s.charAt(l) == s.charAt(r)) {
+                l++;
+                r--;
+            } else if (skipsLeft == 0) {
+                return false;
+            } else {
+                return checkBounded(s, l + 1, r, skipsLeft - 1)
+                        || checkBounded(s, l, r - 1, skipsLeft - 1);
+            }
+        }
+        return true;
+    }
 }
