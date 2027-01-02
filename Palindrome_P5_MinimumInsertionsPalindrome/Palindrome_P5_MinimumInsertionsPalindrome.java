@@ -57,4 +57,27 @@ public class Palindrome_P5_MinimumInsertionsPalindrome {
         }
         return n - prev[n];
     }
+
+    /**
+     * Approach 3: Top-Down Memoized Interval DP.
+     */
+    public int minInsertionsMemo(String s) {
+        if (s == null || s.length() <= 1) return 0;
+        int n = s.length();
+        Integer[][] memo = new Integer[n][n];
+        return solve(s, 0, n - 1, memo);
+    }
+
+    private int solve(String s, int l, int r, Integer[][] memo) {
+        if (l >= r) return 0;
+        if (memo[l][r] != null) return memo[l][r];
+        int ans;
+        if (s.charAt(l) == s.charAt(r)) {
+            ans = solve(s, l + 1, r - 1, memo);
+        } else {
+            ans = 1 + Math.min(solve(s, l + 1, r, memo), solve(s, l, r - 1, memo));
+        }
+        memo[l][r] = ans;
+        return ans;
+    }
 }
