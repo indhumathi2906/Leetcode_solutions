@@ -37,4 +37,46 @@ public class Palindrome_P1_LongestPalindromicSubstring {
         }
         return s.substring(bestStart, bestStart + bestLen);
     }
+
+    /**
+     * Approach 2: Manacher's Linear O(N) Algorithm Using Transformed Sentinels.
+     * Transforms `s` into `^#a#b#c#$` to handle odd and even lengths uniformly.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
+    public String longestPalindromeManacher(String s) {
+        if (s == null || s.length() <= 1) return s == null ? "" : s;
+        StringBuilder t = new StringBuilder(2 * s.length() + 3);
+        t.append('^');
+        for (int i = 0; i < s.length(); i++) {
+            t.append('#').append(s.charAt(i));
+        }
+        t.append("#$");
+
+        int m = t.length();
+        int[] p = new int[m];
+        int center = 0;
+        int right = 0;
+        int bestCenter = 0;
+        int maxRadius = 0;
+
+        for (int i = 1; i < m - 1; i++) {
+            int mirror = 2 * center - i;
+            if (i < right) {
+                p[i] = Math.min(right - i, p[mirror]);
+            }
+            while (t.charAt(i + 1 + p[i]) == t.charAt(i - 1 - p[i])) {
+                p[i]++;
+            }
+            if (i + p[i] > right) {
+                center = i;
+                right = i + p[i];
+            }
+            if (p[i] > maxRadius) {
+                maxRadius = p[i];
+                bestCenter = i;
+            }
+        }
+        int start = (bestCenter - maxRadius) / 2;
+        return s.substring(start, start + maxRadius);
+    }
 }
