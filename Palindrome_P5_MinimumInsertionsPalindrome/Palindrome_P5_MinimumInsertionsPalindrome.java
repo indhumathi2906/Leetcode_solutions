@@ -55,6 +55,7 @@ public class Palindrome_P5_MinimumInsertionsPalindrome {
             prev = curr;
             curr = tmp;
         }
+        // Keeping Longest Palindromic Subsequence fixed requires inserting mirrors for all n - LPS chars
         return n - prev[n];
     }
 
