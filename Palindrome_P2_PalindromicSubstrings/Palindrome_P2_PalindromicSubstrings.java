@@ -93,4 +93,14 @@ public class Palindrome_P2_PalindromicSubstrings {
         if (s == null || s.isEmpty()) return 0;
         return countSubstringsManacher(s) - s.length();
     }
+
+    public static void main(String[] args) {
+        Palindrome_P2_PalindromicSubstrings solver = new Palindrome_P2_PalindromicSubstrings();
+        System.out.println("Center Expand ('aaa'): " + solver.countSubstrings("aaa"));
+        System.out.println("Manacher O(N) ('abccba'): "
+                + solver.countSubstringsManacher("abccba"));
+        System.out.println("1D Rolling DP ('aaa'): " + solver.countSubstrings1DDP("aaa"));
+        System.out.println("Non-trivial ('aaa'): "
+                + solver.countNonTrivialPalindromes("aaa"));
+    }
 }
