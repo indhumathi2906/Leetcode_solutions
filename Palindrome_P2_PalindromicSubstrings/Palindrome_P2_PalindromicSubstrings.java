@@ -18,8 +18,17 @@ public class Palindrome_P2_PalindromicSubstrings {
         return count;
     }
 
+    /**
+     * Approach 1: Expand Around All 2N - 1 Centers.
+     * Time Complexity: O(N^2), Space Complexity: O(1).
+     */
     public int countSubstrings(String s) {
         if (s == null || s.isEmpty()) return 0;
-        return s.length();
+        int total = 0;
+        for (int i = 0; i < s.length(); i++) {
+            total += countFromCenter(s, i, i);
+            total += countFromCenter(s, i, i + 1);
+        }
+        return total;
     }
 }
