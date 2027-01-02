@@ -34,4 +34,28 @@ public class Palindrome_P4_ValidPalindromeII {
         }
         return true;
     }
+
+    /**
+     * Approach 2: Generalized K-Deletions Palindrome Check (LeetCode 1216 - Valid Palindrome III).
+     * Checks if `s` becomes a palindrome with at most `k` character deletions using 1D LPS DP.
+     * Time Complexity: O(N^2), Space Complexity: O(N).
+     */
+    public boolean isValidKPalindrome(String s, int k) {
+        if (s == null || s.length() <= k + 1) return true;
+        int n = s.length();
+        int[] dp = new int[n];
+        for (int i = n - 2; i >= 0; i--) {
+            int prev = 0;
+            for (int j = i + 1; j < n; j++) {
+                int temp = dp[j];
+                if (s.charAt(i) == s.charAt(j)) {
+                    dp[j] = prev;
+                } else {
+                    dp[j] = 1 + Math.min(dp[j], dp[j - 1]);
+                }
+                prev = temp;
+            }
+        }
+        return dp[n - 1] <= k;
+    }
 }
