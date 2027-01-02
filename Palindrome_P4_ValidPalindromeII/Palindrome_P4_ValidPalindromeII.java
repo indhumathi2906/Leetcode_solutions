@@ -98,4 +98,15 @@ public class Palindrome_P4_ValidPalindromeII {
         }
         return -1;
     }
+
+    public static void main(String[] args) {
+        Palindrome_P4_ValidPalindromeII solver = new Palindrome_P4_ValidPalindromeII();
+        System.out.println("Valid Palindrome II ('abca'): " + solver.validPalindrome("abca"));
+        System.out.println("Index to delete ('abca'): "
+                + solver.indexToDeleteForPalindrome("abca"));
+        System.out.println("K-Palindrome ('abcdeca', k=2): "
+                + solver.isValidKPalindrome("abcdeca", 2));
+        System.out.println("Recursive Bounded ('abca', k=1): "
+                + solver.validPalindromeRecursiveK("abca", 1));
+    }
 }
