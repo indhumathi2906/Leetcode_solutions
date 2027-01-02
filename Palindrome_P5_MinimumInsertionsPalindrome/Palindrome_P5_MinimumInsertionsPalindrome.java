@@ -7,6 +7,7 @@ package Palindrome_P5_MinimumInsertionsPalindrome;
 public class Palindrome_P5_MinimumInsertionsPalindrome {
 
     public int minInsertions(String s) {
+        if (s == null || s.length() <= 1) return 0;
         return 0;
     }
 }
