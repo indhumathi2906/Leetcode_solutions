@@ -83,4 +83,29 @@ public class Palindrome_P3_PalindromePartitioning {
         }
         return true;
     }
+
+    /**
+     * Approach 3: Minimum Cuts Needed for Palindrome Partitioning (LeetCode 132) in O(N^2).
+     */
+    public int minCut(String s) {
+        if (s == null || s.length() <= 1) return 0;
+        int n = s.length();
+        boolean[][] isPal = buildPalindromeTable(s);
+        int[] cuts = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            if (isPal[0][i]) {
+                cuts[i] = 0;
+            } else {
+                int minCuts = i;
+                for (int j = 1; j <= i; j++) {
+                    if (isPal[j][i]) {
+                        minCuts = Math.min(minCuts, cuts[j - 1] + 1);
+                    }
+                }
+                cuts[i] = minCuts;
+            }
+        }
+        return cuts[n - 1];
+    }
 }
