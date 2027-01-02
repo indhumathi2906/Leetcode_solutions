@@ -67,4 +67,22 @@ public class Palindrome_P2_PalindromicSubstrings {
         }
         return total;
     }
+
+    /**
+     * Approach 3: Space-Optimized 1D Rolling Boolean DP (`O(N)` Extra Space).
+     */
+    public int countSubstrings1DDP(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        int n = s.length();
+        boolean[] dp = new boolean[n];
+        int count = 0;
+
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = n - 1; j >= i; j--) {
+                dp[j] = (s.charAt(i) == s.charAt(j)) && (j - i <= 2 || dp[j - 1]);
+                if (dp[j]) count++;
+            }
+        }
+        return count;
+    }
 }
