@@ -25,6 +25,7 @@ public class Palindrome_P4_ValidPalindromeII {
         int left = 0;
         int right = s.length() - 1;
         while (left < right) {
+            // Matching outer characters need not be deleted; first mismatch forces skipping left or right
             if (s.charAt(left) != s.charAt(right)) {
                 return isStrictPalindrome(s, left + 1, right)
                         || isStrictPalindrome(s, left, right - 1);
