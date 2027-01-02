@@ -80,4 +80,22 @@ public class Palindrome_P4_ValidPalindromeII {
         }
         return true;
     }
+
+    /**
+     * Helper: Return index of a single character to delete for a palindrome,
+     * or -1 if already palindromic or impossible in <= 1 deletion.
+     */
+    public int indexToDeleteForPalindrome(String s) {
+        int l = 0, r = s.length() - 1;
+        while (l < r) {
+            if (s.charAt(l) != s.charAt(r)) {
+                if (isStrictPalindrome(s, l + 1, r)) return l;
+                if (isStrictPalindrome(s, l, r - 1)) return r;
+                return -1;
+            }
+            l++;
+            r--;
+        }
+        return -1;
+    }
 }
