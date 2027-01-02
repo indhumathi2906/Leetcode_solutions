@@ -115,4 +115,15 @@ public class Palindrome_P5_MinimumInsertionsPalindrome {
         if (l == r) leftHalf.append(s.charAt(l));
         return leftHalf.toString() + rightHalf.reverse().toString();
     }
+
+    public static void main(String[] args) {
+        Palindrome_P5_MinimumInsertionsPalindrome solver =
+                new Palindrome_P5_MinimumInsertionsPalindrome();
+        String s1 = "mbadm";
+        String s2 = "leetcode";
+        System.out.println("1D DP ('mbadm'): " + solver.minInsertions(s1));
+        System.out.println("Via LPS ('leetcode'): " + solver.minInsertionsViaLPS(s2));
+        System.out.println("Memo ('leetcode'): " + solver.minInsertionsMemo(s2));
+        System.out.println("Constructed ('mbadm'): " + solver.buildMinimalPalindrome(s1));
+    }
 }
