@@ -84,4 +84,45 @@ public class Palindrome_Solutions {
             }
         }
     }
+
+    // 4. LC 680: Valid Palindrome II
+    public static boolean validPalindrome(String s) {
+        int l = 0, r = s.length() - 1;
+        while (l < r) {
+            if (s.charAt(l) != s.charAt(r)) {
+                return isPal(s, l + 1, r) || isPal(s, l, r - 1);
+            }
+            l++;
+            r--;
+        }
+        return true;
+    }
+
+    private static boolean isPal(String s, int l, int r) {
+        while (l < r) if (s.charAt(l++) != s.charAt(r--)) return false;
+        return true;
+    }
+
+    // 5. LC 1312: Minimum Insertion Steps to Make a String Palindrome
+    public static int minInsertions(String s) {
+        int n = s.length();
+        int[] dp = new int[n];
+        for (int i = n - 2; i >= 0; i--) {
+            int prev = 0;
+            for (int j = i + 1; j < n; j++) {
+                int tmp = dp[j];
+                dp[j] = s.charAt(i) == s.charAt(j) ? prev : 1 + Math.min(dp[j], dp[j - 1]);
+                prev = tmp;
+            }
+        }
+        return dp[n - 1];
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Longest Pal ('babad'): " + longestPalindrome("babad"));
+        System.out.println("Count Palindromes ('aaa'): " + countSubstrings("aaa"));
+        System.out.println("Partitions ('aab'): " + partition("aab"));
+        System.out.println("Valid Pal II ('abca'): " + validPalindrome("abca"));
+        System.out.println("Min Insertions ('mbadm'): " + minInsertions("mbadm"));
+    }
 }
