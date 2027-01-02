@@ -31,4 +31,40 @@ public class Palindrome_P2_PalindromicSubstrings {
         }
         return total;
     }
+
+    /**
+     * Approach 2: Manacher's O(N) Palindrome Counter.
+     * Each transformed center `i` contributes `(p[i] + 1) / 2` original palindromic substrings.
+     * Time Complexity: O(N), Space Complexity: O(N).
+     */
+    public int countSubstringsManacher(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        char[] t = new char[2 * s.length() + 3];
+        t[0] = '^';
+        int idx = 1;
+        for (int i = 0; i < s.length(); i++) {
+            t[idx++] = '#';
+            t[idx++] = s.charAt(i);
+        }
+        t[idx++] = '#';
+        t[idx] = '$';
+
+        int m = t.length;
+        int[] p = new int[m];
+        int center = 0, right = 0, total = 0;
+        for (int i = 1; i < m - 1; i++) {
+            if (i < right) {
+                p[i] = Math.min(right - i, p[2 * center - i]);
+            }
+            while (t[i + 1 + p[i]] == t[i - 1 - p[i]]) {
+                p[i]++;
+            }
+            if (i + p[i] > right) {
+                center = i;
+                right = i + p[i];
+            }
+            total += (p[i] + 1) / 2;
+        }
+        return total;
+    }
 }
