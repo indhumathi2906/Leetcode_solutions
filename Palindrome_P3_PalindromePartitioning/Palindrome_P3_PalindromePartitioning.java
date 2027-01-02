@@ -127,4 +127,14 @@ public class Palindrome_P3_PalindromePartitioning {
         }
         return ways[n];
     }
+
+    public static void main(String[] args) {
+        Palindrome_P3_PalindromePartitioning solver =
+                new Palindrome_P3_PalindromePartitioning();
+        String s = "aab";
+        System.out.println("DP + Backtrack ('aab'): " + solver.partition(s));
+        System.out.println("Low-Space ('aab'): " + solver.partitionLowSpace(s));
+        System.out.println("Min Cuts ('aab'): " + solver.minCut(s));
+        System.out.println("Total Partition Ways ('aab'): " + solver.countAllPartitions(s));
+    }
 }
