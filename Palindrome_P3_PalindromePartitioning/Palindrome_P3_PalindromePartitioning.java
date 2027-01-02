@@ -95,6 +95,7 @@ public class Palindrome_P3_PalindromePartitioning {
         int[] cuts = new int[n];
 
         for (int i = 0; i < n; i++) {
+            // Whole prefix [0..i] is already a palindrome -> requires 0 cuts
             if (isPal[0][i]) {
                 cuts[i] = 0;
             } else {
