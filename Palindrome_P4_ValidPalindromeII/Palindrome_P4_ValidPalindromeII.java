@@ -15,8 +15,23 @@ public class Palindrome_P4_ValidPalindromeII {
         return true;
     }
 
+    /**
+     * Approach 1: Greedy Two-Pointer Check with Two-Branch Single Skip.
+     * Upon first mismatch (l, r), check strictly if either s[l+1..r] or s[l..r-1] is palindromic.
+     * Time Complexity: O(N), Space Complexity: O(1).
+     */
     public boolean validPalindrome(String s) {
         if (s == null || s.length() <= 2) return true;
-        return isStrictPalindrome(s, 0, s.length() - 1);
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return isStrictPalindrome(s, left + 1, right)
+                        || isStrictPalindrome(s, left, right - 1);
+            }
+            left++;
+            right--;
+        }
+        return true;
     }
 }
