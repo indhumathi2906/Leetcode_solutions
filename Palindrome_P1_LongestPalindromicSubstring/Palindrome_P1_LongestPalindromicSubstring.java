@@ -62,6 +62,7 @@ public class Palindrome_P1_LongestPalindromicSubstring {
         for (int i = 1; i < m - 1; i++) {
             int mirror = 2 * center - i;
             if (i < right) {
+                // Exploit symmetry inside [center - p[center], right] to skip redundant comparisons
                 p[i] = Math.min(right - i, p[mirror]);
             }
             while (t.charAt(i + 1 + p[i]) == t.charAt(i - 1 - p[i])) {
