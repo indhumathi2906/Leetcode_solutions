@@ -121,4 +121,17 @@ public class Palindrome_P1_LongestPalindromicSubstring {
         }
         return new ArrayList<>(set);
     }
+
+    public static void main(String[] args) {
+        Palindrome_P1_LongestPalindromicSubstring solver =
+                new Palindrome_P1_LongestPalindromicSubstring();
+        String s = "babad";
+        System.out.println("Center Expand ('babad'): " + solver.longestPalindrome(s));
+        System.out.println("Manacher O(N) ('cbbd'): "
+                + solver.longestPalindromeManacher("cbbd"));
+        System.out.println("2D DP ('forgeeksskeegfor'): "
+                + solver.longestPalindromeDP("forgeeksskeegfor"));
+        System.out.println("Distinct Palindromes ('ababa'): "
+                + solver.collectDistinctPalindromes("ababa"));
+    }
 }
