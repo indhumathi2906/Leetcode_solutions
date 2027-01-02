@@ -79,4 +79,28 @@ public class Palindrome_P1_LongestPalindromicSubstring {
         int start = (bestCenter - maxRadius) / 2;
         return s.substring(start, start + maxRadius);
     }
+
+    /**
+     * Approach 3: Bottom-Up 2D Interval Boolean DP (`dp[i][j]`).
+     * Time Complexity: O(N^2), Space Complexity: O(N^2).
+     */
+    public String longestPalindromeDP(String s) {
+        if (s == null || s.length() <= 1) return s == null ? "" : s;
+        int n = s.length();
+        boolean[][] dp = new boolean[n][n];
+        int start = 0, maxLen = 1;
+
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = i; j < n; j++) {
+                if (s.charAt(i) == s.charAt(j) && (j - i <= 2 || dp[i + 1][j - 1])) {
+                    dp[i][j] = true;
+                    if (j - i + 1 > maxLen) {
+                        maxLen = j - i + 1;
+                        start = i;
+                    }
+                }
+            }
+        }
+        return s.substring(start, start + maxLen);
+    }
 }
