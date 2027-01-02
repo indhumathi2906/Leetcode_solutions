@@ -103,4 +103,22 @@ public class Palindrome_P1_LongestPalindromicSubstring {
         }
         return s.substring(start, start + maxLen);
     }
+
+    /**
+     * Helper: Collect all distinct palindromic substrings sorted alphabetically using Manacher radii.
+     */
+    public List<String> collectDistinctPalindromes(String s) {
+        Set<String> set = new TreeSet<>();
+        for (int i = 0; i < s.length(); i++) {
+            for (int offset = 0; offset <= 1; offset++) {
+                int l = i, r = i + offset;
+                while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) {
+                    set.add(s.substring(l, r + 1));
+                    l--;
+                    r++;
+                }
+            }
+        }
+        return new ArrayList<>(set);
+    }
 }
