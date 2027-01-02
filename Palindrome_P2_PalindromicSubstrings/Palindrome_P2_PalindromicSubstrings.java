@@ -85,4 +85,12 @@ public class Palindrome_P2_PalindromicSubstrings {
         }
         return count;
     }
+
+    /**
+     * Helper: Count strictly multi-character (length >= 2) palindromic substrings.
+     */
+    public int countNonTrivialPalindromes(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        return countSubstringsManacher(s) - s.length();
+    }
 }
