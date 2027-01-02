@@ -32,6 +32,7 @@ public class Palindrome_P1_LongestPalindromicSubstring {
             int curMax = Math.max(oddLen, evenLen);
             if (curMax > bestLen) {
                 bestLen = curMax;
+                // `(curMax - 1) / 2` aligns starting offset cleanly for both odd and even lengths
                 bestStart = i - (curMax - 1) / 2;
             }
         }
