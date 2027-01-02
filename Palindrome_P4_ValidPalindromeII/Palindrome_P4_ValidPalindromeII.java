@@ -52,6 +52,7 @@ public class Palindrome_P4_ValidPalindromeII {
                 if (s.charAt(i) == s.charAt(j)) {
                     dp[j] = prev;
                 } else {
+                    // Minimum deletions for s[i..j] is 1 + min(drop s[i], drop s[j])
                     dp[j] = 1 + Math.min(dp[j], dp[j - 1]);
                 }
                 prev = temp;
