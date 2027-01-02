@@ -512,6 +512,23 @@ A structured collection of 5 classic Modular Prefix Sum, Balance Hashing, and 1D
 
 ---
 
+## Palindrome Algorithms & Manacher String DP Series (5 Problems - 9 Commits Each)
+
+A structured collection of 5 classic Palindrome Detection, Manacher's Linear `O(N)` Radius Reflection, Partition Backtracking, and Insertion DP problems in Java, each built across 9 incremental commits plus a combined master file and study guide.
+
+| Problem # | Problem Name | Java Solution File | Approaches Implemented |
+|---|---|---|---|
+| **Palindrome P1** | [5. Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | [`Palindrome_P1_LongestPalindromicSubstring/Palindrome_P1_LongestPalindromicSubstring.java`](./Palindrome_P1_LongestPalindromicSubstring/Palindrome_P1_LongestPalindromicSubstring.java) | Expand Center, Manacher $O(N)$, 2D DP |
+| **Palindrome P2** | [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/) | [`Palindrome_P2_PalindromicSubstrings/Palindrome_P2_PalindromicSubstrings.java`](./Palindrome_P2_PalindromicSubstrings/Palindrome_P2_PalindromicSubstrings.java) | Center Count, Manacher $O(N)$, 1D DP |
+| **Palindrome P3** | [131. Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | [`Palindrome_P3_PalindromePartitioning/Palindrome_P3_PalindromePartitioning.java`](./Palindrome_P3_PalindromePartitioning/Palindrome_P3_PalindromePartitioning.java) | DP Backtrack, $O(N)$ Space, LC 132 MinCut |
+| **Palindrome P4** | [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/) | [`Palindrome_P4_ValidPalindromeII/Palindrome_P4_ValidPalindromeII.java`](./Palindrome_P4_ValidPalindromeII/Palindrome_P4_ValidPalindromeII.java) | Two-Pointer 1-Skip, LC 1216 $K$-Skip DP |
+| **Palindrome P5** | [1312. Min Insertions Palindrome](https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/) | [`Palindrome_P5_MinimumInsertionsPalindrome/Palindrome_P5_MinimumInsertionsPalindrome.java`](./Palindrome_P5_MinimumInsertionsPalindrome/Palindrome_P5_MinimumInsertionsPalindrome.java) | 1D Interval DP, `N - LPS`, Construct |
+
+- **Combined Master Java File:** [`Palindrome_Solutions.java`](./Palindrome_Solutions.java)
+- **Full Documentation & Guide:** [`Palindrome_Collection.md`](./Palindrome_Collection.md)
+
+---
+
 A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
 <!---LeetCode Topics Start-->
 # LeetCode Topics
