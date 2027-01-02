@@ -8,7 +8,18 @@ import java.util.*;
  */
 public class Palindrome_P1_LongestPalindromicSubstring {
 
+    private int expandAroundCenter(String s, int left, int right) {
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+            left--;
+            right++;
+        }
+        return right - left - 1;
+    }
+
     public String longestPalindrome(String s) {
-        return "";
+        if (s == null || s.length() <= 1) {
+            return s == null ? "" : s;
+        }
+        return s.substring(0, 1);
     }
 }
