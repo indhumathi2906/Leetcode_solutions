@@ -29,4 +29,32 @@ public class Palindrome_P5_MinimumInsertionsPalindrome {
         }
         return dp[n - 1];
     }
+
+    /**
+     * Approach 2: Longest Palindromic Subsequence (LCS with `reverse(s)`) Reduction.
+     * Minimum insertions == N - LPS(s), computed with O(N) space.
+     * Time Complexity: O(N^2), Space Complexity: O(N).
+     */
+    public int minInsertionsViaLPS(String s) {
+        if (s == null || s.length() <= 1) return 0;
+        int n = s.length();
+        String rev = new StringBuilder(s).reverse().toString();
+        int[] prev = new int[n + 1];
+        int[] curr = new int[n + 1];
+
+        for (int i = 1; i <= n; i++) {
+            char c1 = s.charAt(i - 1);
+            for (int j = 1; j <= n; j++) {
+                if (c1 == rev.charAt(j - 1)) {
+                    curr[j] = 1 + prev[j - 1];
+                } else {
+                    curr[j] = Math.max(prev[j], curr[j - 1]);
+                }
+            }
+            int[] tmp = prev;
+            prev = curr;
+            curr = tmp;
+        }
+        return n - prev[n];
+    }
 }
