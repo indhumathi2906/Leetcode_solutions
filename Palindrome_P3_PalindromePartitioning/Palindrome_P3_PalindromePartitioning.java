@@ -108,4 +108,23 @@ public class Palindrome_P3_PalindromePartitioning {
         }
         return cuts[n - 1];
     }
+
+    /**
+     * Helper: Count total distinct valid palindrome partitionings without constructing lists.
+     */
+    public int countAllPartitions(String s) {
+        if (s == null || s.isEmpty()) return 0;
+        int n = s.length();
+        boolean[][] isPal = buildPalindromeTable(s);
+        int[] ways = new int[n + 1];
+        ways[0] = 1;
+        for (int i = 1; i <= n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (isPal[j][i - 1]) {
+                    ways[i] += ways[j];
+                }
+            }
+        }
+        return ways[n];
+    }
 }
