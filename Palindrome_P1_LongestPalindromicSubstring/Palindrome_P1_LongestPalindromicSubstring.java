@@ -16,10 +16,25 @@ public class Palindrome_P1_LongestPalindromicSubstring {
         return right - left - 1;
     }
 
+    /**
+     * Approach 1: Expand Around All 2N - 1 Centers (Odd & Even Lengths).
+     * Time Complexity: O(N^2), Space Complexity: O(1).
+     */
     public String longestPalindrome(String s) {
         if (s == null || s.length() <= 1) {
             return s == null ? "" : s;
         }
-        return s.substring(0, 1);
+        int bestStart = 0;
+        int bestLen = 1;
+        for (int i = 0; i < s.length(); i++) {
+            int oddLen = expandAroundCenter(s, i, i);
+            int evenLen = expandAroundCenter(s, i, i + 1);
+            int curMax = Math.max(oddLen, evenLen);
+            if (curMax > bestLen) {
+                bestLen = curMax;
+                bestStart = i - (curMax - 1) / 2;
+            }
+        }
+        return s.substring(bestStart, bestStart + bestLen);
     }
 }
