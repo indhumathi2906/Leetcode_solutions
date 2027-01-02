@@ -44,6 +44,7 @@ public class Palindrome_P3_PalindromePartitioning {
             return;
         }
         for (int end = start; end < s.length(); end++) {
+            // Precomputed O(1) lookup avoids re-scanning substrings inside deep backtracking branches
             if (isPal[start][end]) {
                 current.add(s.substring(start, end + 1));
                 backtrack(s, end + 1, isPal, current, results);
